@@ -531,7 +531,7 @@ NTSTATUS IVRSystem_IVRSystem_026_PollNextEvent( void *args )
 {
     struct IVRSystem_IVRSystem_026_PollNextEvent_params *params = (struct IVRSystem_IVRSystem_026_PollNextEvent_params *)args;
     struct u_IVRSystem_IVRSystem_026 *iface = (struct u_IVRSystem_IVRSystem_026 *)params->u_iface;
-    u_VREvent_t_223 u_pEvent;
+    u_VREvent_t_2184 u_pEvent;
     if (params->pEvent) u_pEvent = *params->pEvent;
     uint32_t u_uncbVREvent = params->uncbVREvent ? sizeof(u_pEvent) : 0;
     params->_ret = iface->PollNextEvent( params->pEvent ? &u_pEvent : nullptr, u_uncbVREvent );
@@ -544,7 +544,7 @@ NTSTATUS wow64_IVRSystem_IVRSystem_026_PollNextEvent( void *args )
 {
     struct wow64_IVRSystem_IVRSystem_026_PollNextEvent_params *params = (struct wow64_IVRSystem_IVRSystem_026_PollNextEvent_params *)args;
     struct u_IVRSystem_IVRSystem_026 *iface = (struct u_IVRSystem_IVRSystem_026 *)params->u_iface;
-    u_VREvent_t_223 u_pEvent;
+    u_VREvent_t_2184 u_pEvent;
     if (params->pEvent) u_pEvent = *params->pEvent;
     uint32_t u_uncbVREvent = params->uncbVREvent ? sizeof(u_pEvent) : 0;
     params->_ret = iface->PollNextEvent( params->pEvent ? &u_pEvent : nullptr, u_uncbVREvent );
@@ -557,7 +557,7 @@ NTSTATUS IVRSystem_IVRSystem_026_PollNextEventWithPose( void *args )
 {
     struct IVRSystem_IVRSystem_026_PollNextEventWithPose_params *params = (struct IVRSystem_IVRSystem_026_PollNextEventWithPose_params *)args;
     struct u_IVRSystem_IVRSystem_026 *iface = (struct u_IVRSystem_IVRSystem_026 *)params->u_iface;
-    u_VREvent_t_223 u_pEvent;
+    u_VREvent_t_2184 u_pEvent;
     if (params->pEvent) u_pEvent = *params->pEvent;
     uint32_t u_uncbVREvent = params->uncbVREvent ? sizeof(u_pEvent) : 0;
     params->_ret = iface->PollNextEventWithPose( params->eOrigin, params->pEvent ? &u_pEvent : nullptr, u_uncbVREvent, params->pTrackedDevicePose );
@@ -570,7 +570,7 @@ NTSTATUS wow64_IVRSystem_IVRSystem_026_PollNextEventWithPose( void *args )
 {
     struct wow64_IVRSystem_IVRSystem_026_PollNextEventWithPose_params *params = (struct wow64_IVRSystem_IVRSystem_026_PollNextEventWithPose_params *)args;
     struct u_IVRSystem_IVRSystem_026 *iface = (struct u_IVRSystem_IVRSystem_026 *)params->u_iface;
-    u_VREvent_t_223 u_pEvent;
+    u_VREvent_t_2184 u_pEvent;
     if (params->pEvent) u_pEvent = *params->pEvent;
     uint32_t u_uncbVREvent = params->uncbVREvent ? sizeof(u_pEvent) : 0;
     params->_ret = iface->PollNextEventWithPose( params->eOrigin, params->pEvent ? &u_pEvent : nullptr, u_uncbVREvent, params->pTrackedDevicePose );
@@ -583,7 +583,7 @@ NTSTATUS IVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays( void *args )
 {
     struct IVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays_params *params = (struct IVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays_params *)args;
     struct u_IVRSystem_IVRSystem_026 *iface = (struct u_IVRSystem_IVRSystem_026 *)params->u_iface;
-    u_VREvent_t_223 u_pEvent;
+    u_VREvent_t_2184 u_pEvent;
     if (params->pEvent) u_pEvent = *params->pEvent;
     uint32_t u_uncbVREvent = params->uncbVREvent ? sizeof(u_pEvent) : 0;
     params->_ret = iface->PollNextEventWithPoseAndOverlays( params->eOrigin, params->pEvent ? &u_pEvent : nullptr, u_uncbVREvent, params->pTrackedDevicePose, params->pulOverlayHandle );
@@ -596,7 +596,7 @@ NTSTATUS wow64_IVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays( void *a
 {
     struct wow64_IVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays_params *params = (struct wow64_IVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays_params *)args;
     struct u_IVRSystem_IVRSystem_026 *iface = (struct u_IVRSystem_IVRSystem_026 *)params->u_iface;
-    u_VREvent_t_223 u_pEvent;
+    u_VREvent_t_2184 u_pEvent;
     if (params->pEvent) u_pEvent = *params->pEvent;
     uint32_t u_uncbVREvent = params->uncbVREvent ? sizeof(u_pEvent) : 0;
     params->_ret = iface->PollNextEventWithPoseAndOverlays( params->eOrigin, params->pEvent ? &u_pEvent : nullptr, u_uncbVREvent, params->pTrackedDevicePose, params->pulOverlayHandle );

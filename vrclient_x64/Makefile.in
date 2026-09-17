@@ -37,6 +37,7 @@ SOURCES = \
 	winIVROverlayView.c \
 	winIVRRenderModels.c \
 	winIVRResources.c \
+	winIVRRuntimeInformation.c \
 	winIVRScreenshots.c \
 	winIVRSettings.c \
 	winIVRSystem.c \
@@ -55,6 +56,7 @@ SOURCES = \
 	cppIVRChaperoneSetup_IVRChaperoneSetup_004.cpp \
 	cppIVRChaperoneSetup_IVRChaperoneSetup_005.cpp \
 	cppIVRChaperoneSetup_IVRChaperoneSetup_006.cpp \
+	cppIVRChaperoneSetup_IVRChaperoneSetup_007.cpp \
 	cppIVRClientCore_IVRClientCore_002.cpp \
 	cppIVRClientCore_IVRClientCore_003.cpp \
 	cppIVRCompositor_IVRCompositor_005.cpp \
@@ -91,6 +93,7 @@ SOURCES = \
 	cppIVRInput_IVRInput_007.cpp \
 	cppIVRInput_IVRInput_010.cpp \
 	cppIVRInput_IVRInput_011.cpp \
+	cppIVRInput_IVRInput_012.cpp \
 	cppIVRIOBuffer_IVRIOBuffer_001.cpp \
 	cppIVRIOBuffer_IVRIOBuffer_002.cpp \
 	cppIVRMailbox_IVRMailbox_001.cpp \
@@ -121,6 +124,7 @@ SOURCES = \
 	cppIVROverlay_IVROverlay_026.cpp \
 	cppIVROverlay_IVROverlay_027.cpp \
 	cppIVROverlay_IVROverlay_028.cpp \
+	cppIVROverlay_IVROverlay_029.cpp \
 	cppIVROverlayView_IVROverlayView_003.cpp \
 	cppIVRRenderModels_IVRRenderModels_001.cpp \
 	cppIVRRenderModels_IVRRenderModels_002.cpp \
@@ -128,6 +132,7 @@ SOURCES = \
 	cppIVRRenderModels_IVRRenderModels_005.cpp \
 	cppIVRRenderModels_IVRRenderModels_006.cpp \
 	cppIVRResources_IVRResources_001.cpp \
+	cppIVRRuntimeInformation_IVRRuntimeInformation_001.cpp \
 	cppIVRScreenshots_IVRScreenshots_001.cpp \
 	cppIVRSettings_IVRSettings_001.cpp \
 	cppIVRSettings_IVRSettings_002.cpp \

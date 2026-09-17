@@ -23,6 +23,15 @@ struct VREvent_AudioVolumeControl_t
 };
 #pragma pack( pop )
 
+typedef struct VREvent_Capabilities_t VREvent_Capabilities_t;
+#pragma pack( push, 1 )
+struct VREvent_Capabilities_t
+{
+    int8_t bLocalChanged;
+    int8_t bRemoteChanged;
+};
+#pragma pack( pop )
+
 typedef struct VREvent_Chaperone_t VREvent_Chaperone_t;
 #pragma pack( push, 8 )
 struct VREvent_Chaperone_t
@@ -386,9 +395,18 @@ struct VREvent_Scroll_t_0915
 };
 #pragma pack( pop )
 
-typedef struct VREvent_SeatedZeroPoseReset_t VREvent_SeatedZeroPoseReset_t;
+typedef struct VREvent_SeatedZeroPoseReset_t_2184 VREvent_SeatedZeroPoseReset_t_2184;
 #pragma pack( push, 1 )
-struct VREvent_SeatedZeroPoseReset_t
+struct VREvent_SeatedZeroPoseReset_t_2184
+{
+    int8_t bResetBySystemMenu;
+    int8_t bResetManually;
+};
+#pragma pack( pop )
+
+typedef struct VREvent_SeatedZeroPoseReset_t_0918 VREvent_SeatedZeroPoseReset_t_0918;
+#pragma pack( push, 1 )
+struct VREvent_SeatedZeroPoseReset_t_0918
 {
     int8_t bResetBySystemMenu;
 };
@@ -415,6 +433,14 @@ typedef struct VREvent_SpatialAnchor_t VREvent_SpatialAnchor_t;
 struct VREvent_SpatialAnchor_t
 {
     uint32_t unHandle;
+};
+#pragma pack( pop )
+
+typedef struct VREvent_StandingZeroPoseReset_t VREvent_StandingZeroPoseReset_t;
+#pragma pack( push, 1 )
+struct VREvent_StandingZeroPoseReset_t
+{
+    int8_t bResetManually;
 };
 #pragma pack( pop )
 
@@ -462,6 +488,46 @@ struct TrackedDevicePose_t
 };
 #pragma pack( pop )
 
+typedef union VREvent_Data_t_2184 VREvent_Data_t_2184;
+#pragma pack( push, 8 )
+union VREvent_Data_t_2184
+{
+    VREvent_Reserved_t_113b reserved;
+    VREvent_Controller_t controller;
+    VREvent_Mouse_t_2010 mouse;
+    VREvent_Scroll_t_2010 scroll;
+    VREvent_Process_t_1210 process;
+    VREvent_Notification_t_093 notification;
+    VREvent_Overlay_t_2010 overlay;
+    VREvent_Status_t status;
+    VREvent_Keyboard_t_2010 keyboard;
+    VREvent_Ipd_t ipd;
+    VREvent_Chaperone_t chaperone;
+    VREvent_PerformanceTest_t performanceTest;
+    VREvent_TouchPadMove_t touchPadMove;
+    VREvent_SeatedZeroPoseReset_t_2184 seatedZeroPoseReset;
+    VREvent_StandingZeroPoseReset_t standingZeroPoseReset;
+    VREvent_Screenshot_t screenshot;
+    VREvent_ScreenshotProgress_t screenshotProgress;
+    VREvent_ApplicationLaunch_t applicationLaunch;
+    VREvent_EditingCameraSurface_t cameraSurface;
+    VREvent_MessageOverlay_t messageOverlay;
+    VREvent_Property_t property;
+    VREvent_HapticVibration_t hapticVibration;
+    VREvent_WebConsole_t webConsole;
+    VREvent_InputBindingLoad_t_1016 inputBinding;
+    VREvent_InputActionManifestLoad_t actionManifest;
+    VREvent_SpatialAnchor_t spatialAnchor;
+    VREvent_ProgressUpdate_t progressUpdate;
+    VREvent_ShowUI_t showUi;
+    VREvent_ShowDevTools_t showDevTools;
+    VREvent_HDCPError_t hdcpError;
+    VREvent_AudioVolumeControl_t audioVolumeControl;
+    VREvent_AudioMuteControl_t audioMuteControl;
+    VREvent_Capabilities_t capabilities;
+};
+#pragma pack( pop )
+
 typedef union VREvent_Data_t_223 VREvent_Data_t_223;
 #pragma pack( push, 8 )
 union VREvent_Data_t_223
@@ -479,7 +545,7 @@ union VREvent_Data_t_223
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -517,7 +583,7 @@ union VREvent_Data_t_2010
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -553,7 +619,7 @@ union VREvent_Data_t_1168
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -589,7 +655,7 @@ union VREvent_Data_t_11030
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -625,7 +691,7 @@ union VREvent_Data_t_1322
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -662,7 +728,7 @@ union VREvent_Data_t_1210
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -697,7 +763,7 @@ union VREvent_Data_t_113b
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -732,7 +798,7 @@ union VREvent_Data_t_1016
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -765,7 +831,7 @@ union VREvent_Data_t_1015
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -796,7 +862,7 @@ union VREvent_Data_t_1014
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -826,7 +892,7 @@ union VREvent_Data_t_1013
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -855,7 +921,7 @@ union VREvent_Data_t_1012
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -884,7 +950,7 @@ union VREvent_Data_t_1011
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -912,7 +978,7 @@ union VREvent_Data_t_106
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -939,7 +1005,7 @@ union VREvent_Data_t_105
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -965,7 +1031,7 @@ union VREvent_Data_t_103
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -990,7 +1056,7 @@ union VREvent_Data_t_102
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
     VREvent_ScreenshotProgress_t screenshotProgress;
     VREvent_ApplicationLaunch_t applicationLaunch;
@@ -1014,7 +1080,7 @@ union VREvent_Data_t_101
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
     VREvent_Screenshot_t screenshot;
 };
 #pragma pack( pop )
@@ -1036,7 +1102,7 @@ union VREvent_Data_t_0918
     VREvent_Chaperone_t chaperone;
     VREvent_PerformanceTest_t performanceTest;
     VREvent_TouchPadMove_t touchPadMove;
-    VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+    VREvent_SeatedZeroPoseReset_t_0918 seatedZeroPoseReset;
 };
 #pragma pack( pop )
 
@@ -1520,9 +1586,25 @@ struct VRControllerAxis_t
 };
 #pragma pack( pop )
 
-typedef struct VREyeTrackingData_t VREyeTrackingData_t;
+typedef struct VREyeTrackingData_t_2184 VREyeTrackingData_t_2184;
 #pragma pack( push, 4 )
-struct VREyeTrackingData_t
+struct VREyeTrackingData_t_2184
+{
+    int8_t bActive;
+    int8_t bValid;
+    int8_t bTracked;
+    uint8_t __pad_3[1];
+    HmdVector3_t vGazeOrigin;
+    HmdVector3_t vGazeTarget;
+    float (flEyeOpenness)[2];
+    int8_t bEyeOpennessValid;
+    uint8_t __pad_37[3];
+};
+#pragma pack( pop )
+
+typedef struct VREyeTrackingData_t_21214 VREyeTrackingData_t_21214;
+#pragma pack( push, 4 )
+struct VREyeTrackingData_t_21214
 {
     int8_t bActive;
     int8_t bValid;
@@ -1611,6 +1693,10 @@ typedef struct w64_AppOverrideKeys_t u64_AppOverrideKeys_t;
 typedef struct w64_AppOverrideKeys_t w64_AppOverrideKeys_t;
 typedef struct w32_AppOverrideKeys_t u32_AppOverrideKeys_t;
 typedef struct w32_AppOverrideKeys_t w32_AppOverrideKeys_t;
+typedef struct w64_COpenVRContext_2184 u64_COpenVRContext_2184;
+typedef struct w64_COpenVRContext_2184 w64_COpenVRContext_2184;
+typedef struct w32_COpenVRContext_2184 u32_COpenVRContext_2184;
+typedef struct w32_COpenVRContext_2184 w32_COpenVRContext_2184;
 typedef struct w64_COpenVRContext_271 u64_COpenVRContext_271;
 typedef struct w64_COpenVRContext_271 w64_COpenVRContext_271;
 typedef struct w32_COpenVRContext_271 u32_COpenVRContext_271;
@@ -1797,6 +1883,10 @@ typedef struct u64_VRControllerState001_t u64_VRControllerState001_t;
 typedef struct w64_VRControllerState001_t w64_VRControllerState001_t;
 typedef struct u32_VRControllerState001_t u32_VRControllerState001_t;
 typedef struct w32_VRControllerState001_t w32_VRControllerState001_t;
+typedef struct u64_VREvent_t_2184 u64_VREvent_t_2184;
+typedef struct w64_VREvent_t_2184 w64_VREvent_t_2184;
+typedef struct u32_VREvent_t_2184 u32_VREvent_t_2184;
+typedef struct w32_VREvent_t_2184 w32_VREvent_t_2184;
 typedef struct u64_VREvent_t_223 u64_VREvent_t_223;
 typedef struct w64_VREvent_t_223 w64_VREvent_t_223;
 typedef struct u32_VREvent_t_223 u32_VREvent_t_223;
@@ -2179,7 +2269,7 @@ typedef u64_VRTextureDepthInfo_t u_VRTextureDepthInfo_t;
 struct w64_VRTextureMotionInfo_t
 {
     W64_PTR(void *handle, handle, void *);
-    HmdMatrix44_t mDeltaPose;
+    HmdMatrix34_t mDeltaPose;
 #ifdef __cplusplus
     operator w32_VRTextureMotionInfo_t() const;
 #endif /* __cplusplus */
@@ -2190,7 +2280,7 @@ struct w64_VRTextureMotionInfo_t
 struct w32_VRTextureMotionInfo_t
 {
     W32_PTR(void *handle, handle, void *);
-    HmdMatrix44_t mDeltaPose;
+    HmdMatrix34_t mDeltaPose;
 #ifdef __cplusplus
     operator u64_VRTextureMotionInfo_t() const;
 #endif /* __cplusplus */
@@ -2235,6 +2325,77 @@ typedef u32_AppOverrideKeys_t u_AppOverrideKeys_t;
 #if defined(__x86_64__) || defined(__aarch64__)
 typedef w64_AppOverrideKeys_t w_AppOverrideKeys_t;
 typedef u64_AppOverrideKeys_t u_AppOverrideKeys_t;
+#endif
+
+#pragma pack( push, 8 )
+struct w64_COpenVRContext_2184
+{
+    W64_PTR(void /*IVRSystem*/ *m_pVRSystem, m_pVRSystem, void /*IVRSystem*/ *);
+    W64_PTR(void /*IVRChaperone*/ *m_pVRChaperone, m_pVRChaperone, void /*IVRChaperone*/ *);
+    W64_PTR(void /*IVRChaperoneSetup*/ *m_pVRChaperoneSetup, m_pVRChaperoneSetup, void /*IVRChaperoneSetup*/ *);
+    W64_PTR(void /*IVRCompositor*/ *m_pVRCompositor, m_pVRCompositor, void /*IVRCompositor*/ *);
+    W64_PTR(void /*IVRHeadsetView*/ *m_pVRHeadsetView, m_pVRHeadsetView, void /*IVRHeadsetView*/ *);
+    W64_PTR(void /*IVROverlay*/ *m_pVROverlay, m_pVROverlay, void /*IVROverlay*/ *);
+    W64_PTR(void /*IVROverlayView*/ *m_pVROverlayView, m_pVROverlayView, void /*IVROverlayView*/ *);
+    W64_PTR(void /*IVRResources*/ *m_pVRResources, m_pVRResources, void /*IVRResources*/ *);
+    W64_PTR(void /*IVRRenderModels*/ *m_pVRRenderModels, m_pVRRenderModels, void /*IVRRenderModels*/ *);
+    W64_PTR(void /*IVRExtendedDisplay*/ *m_pVRExtendedDisplay, m_pVRExtendedDisplay, void /*IVRExtendedDisplay*/ *);
+    W64_PTR(void /*IVRSettings*/ *m_pVRSettings, m_pVRSettings, void /*IVRSettings*/ *);
+    W64_PTR(void /*IVRApplications*/ *m_pVRApplications, m_pVRApplications, void /*IVRApplications*/ *);
+    W64_PTR(void /*IVRTrackedCamera*/ *m_pVRTrackedCamera, m_pVRTrackedCamera, void /*IVRTrackedCamera*/ *);
+    W64_PTR(void /*IVRScreenshots*/ *m_pVRScreenshots, m_pVRScreenshots, void /*IVRScreenshots*/ *);
+    W64_PTR(void /*IVRDriverManager*/ *m_pVRDriverManager, m_pVRDriverManager, void /*IVRDriverManager*/ *);
+    W64_PTR(void /*IVRInput*/ *m_pVRInput, m_pVRInput, void /*IVRInput*/ *);
+    W64_PTR(void /*IVRIOBuffer*/ *m_pVRIOBuffer, m_pVRIOBuffer, void /*IVRIOBuffer*/ *);
+    W64_PTR(void /*IVRSpatialAnchors*/ *m_pVRSpatialAnchors, m_pVRSpatialAnchors, void /*IVRSpatialAnchors*/ *);
+    W64_PTR(void /*IVRDebug*/ *m_pVRDebug, m_pVRDebug, void /*IVRDebug*/ *);
+    W64_PTR(void /*IVRNotifications*/ *m_pVRNotifications, m_pVRNotifications, void /*IVRNotifications*/ *);
+    W64_PTR(void /*IVRIPCResourceManagerClient*/ *m_pVRIPCResourceManagerClient, m_pVRIPCResourceManagerClient, void /*IVRIPCResourceManagerClient*/ *);
+    W64_PTR(void /*IVRRuntimeInformation*/ *m_pVRRuntimeInformation, m_pVRRuntimeInformation, void /*IVRRuntimeInformation*/ *);
+#ifdef __cplusplus
+    operator w32_COpenVRContext_2184() const;
+#endif /* __cplusplus */
+};
+#pragma pack( pop )
+
+#pragma pack( push, 4 )
+struct w32_COpenVRContext_2184
+{
+    W32_PTR(void /*IVRSystem*/ *m_pVRSystem, m_pVRSystem, void /*IVRSystem*/ *);
+    W32_PTR(void /*IVRChaperone*/ *m_pVRChaperone, m_pVRChaperone, void /*IVRChaperone*/ *);
+    W32_PTR(void /*IVRChaperoneSetup*/ *m_pVRChaperoneSetup, m_pVRChaperoneSetup, void /*IVRChaperoneSetup*/ *);
+    W32_PTR(void /*IVRCompositor*/ *m_pVRCompositor, m_pVRCompositor, void /*IVRCompositor*/ *);
+    W32_PTR(void /*IVRHeadsetView*/ *m_pVRHeadsetView, m_pVRHeadsetView, void /*IVRHeadsetView*/ *);
+    W32_PTR(void /*IVROverlay*/ *m_pVROverlay, m_pVROverlay, void /*IVROverlay*/ *);
+    W32_PTR(void /*IVROverlayView*/ *m_pVROverlayView, m_pVROverlayView, void /*IVROverlayView*/ *);
+    W32_PTR(void /*IVRResources*/ *m_pVRResources, m_pVRResources, void /*IVRResources*/ *);
+    W32_PTR(void /*IVRRenderModels*/ *m_pVRRenderModels, m_pVRRenderModels, void /*IVRRenderModels*/ *);
+    W32_PTR(void /*IVRExtendedDisplay*/ *m_pVRExtendedDisplay, m_pVRExtendedDisplay, void /*IVRExtendedDisplay*/ *);
+    W32_PTR(void /*IVRSettings*/ *m_pVRSettings, m_pVRSettings, void /*IVRSettings*/ *);
+    W32_PTR(void /*IVRApplications*/ *m_pVRApplications, m_pVRApplications, void /*IVRApplications*/ *);
+    W32_PTR(void /*IVRTrackedCamera*/ *m_pVRTrackedCamera, m_pVRTrackedCamera, void /*IVRTrackedCamera*/ *);
+    W32_PTR(void /*IVRScreenshots*/ *m_pVRScreenshots, m_pVRScreenshots, void /*IVRScreenshots*/ *);
+    W32_PTR(void /*IVRDriverManager*/ *m_pVRDriverManager, m_pVRDriverManager, void /*IVRDriverManager*/ *);
+    W32_PTR(void /*IVRInput*/ *m_pVRInput, m_pVRInput, void /*IVRInput*/ *);
+    W32_PTR(void /*IVRIOBuffer*/ *m_pVRIOBuffer, m_pVRIOBuffer, void /*IVRIOBuffer*/ *);
+    W32_PTR(void /*IVRSpatialAnchors*/ *m_pVRSpatialAnchors, m_pVRSpatialAnchors, void /*IVRSpatialAnchors*/ *);
+    W32_PTR(void /*IVRDebug*/ *m_pVRDebug, m_pVRDebug, void /*IVRDebug*/ *);
+    W32_PTR(void /*IVRNotifications*/ *m_pVRNotifications, m_pVRNotifications, void /*IVRNotifications*/ *);
+    W32_PTR(void /*IVRIPCResourceManagerClient*/ *m_pVRIPCResourceManagerClient, m_pVRIPCResourceManagerClient, void /*IVRIPCResourceManagerClient*/ *);
+    W32_PTR(void /*IVRRuntimeInformation*/ *m_pVRRuntimeInformation, m_pVRRuntimeInformation, void /*IVRRuntimeInformation*/ *);
+#ifdef __cplusplus
+    operator u64_COpenVRContext_2184() const;
+#endif /* __cplusplus */
+};
+#pragma pack( pop )
+
+#ifdef __i386__
+typedef w32_COpenVRContext_2184 w_COpenVRContext_2184;
+typedef u32_COpenVRContext_2184 u_COpenVRContext_2184;
+#endif
+#if defined(__x86_64__) || defined(__aarch64__)
+typedef w64_COpenVRContext_2184 w_COpenVRContext_2184;
+typedef u64_COpenVRContext_2184 u_COpenVRContext_2184;
 #endif
 
 #pragma pack( push, 8 )
@@ -4476,10 +4637,10 @@ struct u_IVRDebug_IVRDebug_001
 #endif /* __cplusplus */
 };
 
-struct w_IVRIPCResourceManagerClient_IVRIPCResourceManagerClient_003
+struct w_IVRIPCResourceManagerClient_IVRIPCResourceManagerClient_004
 {
 #ifdef __cplusplus
-    virtual int8_t NewSharedVulkanImage( uint32_t, uint32_t, uint32_t, int8_t, int8_t, int8_t, uint32_t, uint32_t, uint32_t, uint32_t, uint64_t * ) = 0;
+    virtual int8_t NewSharedVulkanImage( uint32_t, uint32_t, uint32_t, int8_t, int8_t, int8_t, int8_t, int8_t, uint32_t, uint32_t, uint32_t, uint32_t, uint64_t * ) = 0;
     virtual int8_t NewSharedVulkanBuffer( uint32_t, uint32_t, uint64_t * ) = 0;
     virtual int8_t NewSharedVulkanSemaphore( int8_t, uint64_t * ) = 0;
     virtual int8_t RefResource( uint64_t, uint64_t * ) = 0;
@@ -4488,14 +4649,14 @@ struct w_IVRIPCResourceManagerClient_IVRIPCResourceManagerClient_003
     virtual int8_t GetDmabufModifiers( uint32_t, uint32_t, uint32_t *, uint64_t * ) = 0;
     virtual int8_t ImportDmabuf( uint32_t, w_DmabufAttributes_t *, uint64_t * ) = 0;
     virtual int8_t ReceiveSharedFd( uint64_t, int32_t * ) = 0;
-    virtual ~w_IVRIPCResourceManagerClient_IVRIPCResourceManagerClient_003(  ) = 0;
+    virtual ~w_IVRIPCResourceManagerClient_IVRIPCResourceManagerClient_004(  ) = 0;
 #endif /* __cplusplus */
 };
 
-struct u_IVRIPCResourceManagerClient_IVRIPCResourceManagerClient_003
+struct u_IVRIPCResourceManagerClient_IVRIPCResourceManagerClient_004
 {
 #ifdef __cplusplus
-    virtual int8_t NewSharedVulkanImage( uint32_t, uint32_t, uint32_t, int8_t, int8_t, int8_t, uint32_t, uint32_t, uint32_t, uint32_t, uint64_t * ) = 0;
+    virtual int8_t NewSharedVulkanImage( uint32_t, uint32_t, uint32_t, int8_t, int8_t, int8_t, int8_t, int8_t, uint32_t, uint32_t, uint32_t, uint32_t, uint64_t * ) = 0;
     virtual int8_t NewSharedVulkanBuffer( uint32_t, uint32_t, uint64_t * ) = 0;
     virtual int8_t NewSharedVulkanSemaphore( int8_t, uint64_t * ) = 0;
     virtual int8_t RefResource( uint64_t, uint64_t * ) = 0;
@@ -4504,7 +4665,7 @@ struct u_IVRIPCResourceManagerClient_IVRIPCResourceManagerClient_003
     virtual int8_t GetDmabufModifiers( uint32_t, uint32_t, uint32_t *, uint64_t * ) = 0;
     virtual int8_t ImportDmabuf( uint32_t, u_DmabufAttributes_t *, uint64_t * ) = 0;
     virtual int8_t ReceiveSharedFd( uint64_t, int32_t * ) = 0;
-    virtual ~u_IVRIPCResourceManagerClient_IVRIPCResourceManagerClient_003(  ) = 0;
+    virtual ~u_IVRIPCResourceManagerClient_IVRIPCResourceManagerClient_004(  ) = 0;
 #endif /* __cplusplus */
 };
 
@@ -5162,6 +5323,75 @@ typedef u32_VRControllerState001_t u_VRControllerState001_t;
 #if defined(__x86_64__) || defined(__aarch64__)
 typedef w64_VRControllerState001_t w_VRControllerState001_t;
 typedef u64_VRControllerState001_t u_VRControllerState001_t;
+#endif
+
+#pragma pack( push, 8 )
+struct w64_VREvent_t_2184
+{
+    uint32_t eventType;
+    uint32_t trackedDeviceIndex;
+    float eventAgeSeconds;
+    uint8_t __pad_12[4];
+    VREvent_Data_t_2184 data;
+#ifdef __cplusplus
+    operator u64_VREvent_t_2184() const;
+#endif /* __cplusplus */
+};
+#pragma pack( pop )
+
+#pragma pack( push, 4 )
+struct u64_VREvent_t_2184
+{
+    uint32_t eventType;
+    uint32_t trackedDeviceIndex;
+    float eventAgeSeconds;
+    VREvent_Data_t_2184 data;
+#ifdef __cplusplus
+    operator w64_VREvent_t_2184() const;
+#endif /* __cplusplus */
+#ifdef __cplusplus
+    operator w32_VREvent_t_2184() const;
+#endif /* __cplusplus */
+};
+#pragma pack( pop )
+
+#pragma pack( push, 8 )
+struct w32_VREvent_t_2184
+{
+    uint32_t eventType;
+    uint32_t trackedDeviceIndex;
+    float eventAgeSeconds;
+    uint8_t __pad_12[4];
+    VREvent_Data_t_2184 data;
+#ifdef __cplusplus
+    operator u32_VREvent_t_2184() const;
+#endif /* __cplusplus */
+#ifdef __cplusplus
+    operator u64_VREvent_t_2184() const;
+#endif /* __cplusplus */
+};
+#pragma pack( pop )
+
+#pragma pack( push, 4 )
+struct u32_VREvent_t_2184
+{
+    uint32_t eventType;
+    uint32_t trackedDeviceIndex;
+    float eventAgeSeconds;
+    VREvent_Data_t_2184 data;
+#ifdef __cplusplus
+    operator w32_VREvent_t_2184() const;
+#endif /* __cplusplus */
+};
+#pragma pack( pop )
+
+#ifdef __i386__
+typedef w32_VREvent_t_2184 w_VREvent_t_2184;
+typedef u32_VREvent_t_2184 u_VREvent_t_2184;
+#endif
+#if defined(__x86_64__) || defined(__aarch64__)
+typedef w64_VREvent_t_2184 w_VREvent_t_2184;
+typedef u64_VREvent_t_2184 u_VREvent_t_2184;
 #endif
 
 #pragma pack( push, 8 )

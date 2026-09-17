@@ -3905,6 +3905,290 @@ struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_006_RoomSetupStarting_params
     struct u_iface u_iface;
 };
 
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_CommitWorkingCopy_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint32_t configFile;
+    int8_t bSaveSetupStandingUsingStanding;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_CommitWorkingCopy_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint32_t configFile;
+    int8_t bSaveSetupStandingUsingStanding;
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_RevertWorkingCopy_params
+{
+    struct u_iface u_iface;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_RevertWorkingCopy_params
+{
+    struct u_iface u_iface;
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingPlayAreaSize_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    float *pSizeX;
+    float *pSizeZ;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingPlayAreaSize_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    W32_PTR(float *pSizeX, pSizeX, float *);
+    W32_PTR(float *pSizeZ, pSizeZ, float *);
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingPlayAreaRect_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    HmdQuad_t *rect;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingPlayAreaRect_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    W32_PTR(HmdQuad_t *rect, rect, HmdQuad_t *);
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingCollisionBoundsInfo_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    HmdQuad_t *pQuadsBuffer;
+    uint32_t *punQuadsCount;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingCollisionBoundsInfo_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    W32_PTR(HmdQuad_t *pQuadsBuffer, pQuadsBuffer, HmdQuad_t *);
+    W32_PTR(uint32_t *punQuadsCount, punQuadsCount, uint32_t *);
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_GetLiveCollisionBoundsInfo_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    HmdQuad_t *pQuadsBuffer;
+    uint32_t *punQuadsCount;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetLiveCollisionBoundsInfo_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    W32_PTR(HmdQuad_t *pQuadsBuffer, pQuadsBuffer, HmdQuad_t *);
+    W32_PTR(uint32_t *punQuadsCount, punQuadsCount, uint32_t *);
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingSeatedZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    HmdMatrix34_t *pmatSeatedZeroPoseToRawTrackingPose;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingSeatedZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    W32_PTR(HmdMatrix34_t *pmatSeatedZeroPoseToRawTrackingPose, pmatSeatedZeroPoseToRawTrackingPose, HmdMatrix34_t *);
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingStandingZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    HmdMatrix34_t *pmatStandingZeroPoseToRawTrackingPose;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingStandingZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    W32_PTR(HmdMatrix34_t *pmatStandingZeroPoseToRawTrackingPose, pmatStandingZeroPoseToRawTrackingPose, HmdMatrix34_t *);
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingPlayAreaSize_params
+{
+    struct u_iface u_iface;
+    float sizeX;
+    float sizeZ;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingPlayAreaSize_params
+{
+    struct u_iface u_iface;
+    float sizeX;
+    float sizeZ;
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingCollisionBoundsInfo_params
+{
+    struct u_iface u_iface;
+    HmdQuad_t *pQuadsBuffer;
+    uint32_t unQuadsCount;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingCollisionBoundsInfo_params
+{
+    struct u_iface u_iface;
+    W32_PTR(HmdQuad_t *pQuadsBuffer, pQuadsBuffer, HmdQuad_t *);
+    uint32_t unQuadsCount;
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingPerimeter_params
+{
+    struct u_iface u_iface;
+    const HmdVector2_t *pPointBuffer;
+    uint32_t unPointCount;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingPerimeter_params
+{
+    struct u_iface u_iface;
+    W32_PTR(const HmdVector2_t *pPointBuffer, pPointBuffer, const HmdVector2_t *);
+    uint32_t unPointCount;
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingSeatedZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    const HmdMatrix34_t *pMatSeatedZeroPoseToRawTrackingPose;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingSeatedZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    W32_PTR(const HmdMatrix34_t *pMatSeatedZeroPoseToRawTrackingPose, pMatSeatedZeroPoseToRawTrackingPose, const HmdMatrix34_t *);
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingStandingZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    const HmdMatrix34_t *pMatStandingZeroPoseToRawTrackingPose;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingStandingZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    W32_PTR(const HmdMatrix34_t *pMatStandingZeroPoseToRawTrackingPose, pMatStandingZeroPoseToRawTrackingPose, const HmdMatrix34_t *);
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingSetupStandingZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    const HmdMatrix34_t *pMatSetupStandingZeroPoseToRawTrackingPose;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingSetupStandingZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    W32_PTR(const HmdMatrix34_t *pMatSetupStandingZeroPoseToRawTrackingPose, pMatSetupStandingZeroPoseToRawTrackingPose, const HmdMatrix34_t *);
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_ReloadFromDisk_params
+{
+    struct u_iface u_iface;
+    uint32_t configFile;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_ReloadFromDisk_params
+{
+    struct u_iface u_iface;
+    uint32_t configFile;
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_GetLiveSeatedZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    HmdMatrix34_t *pmatSeatedZeroPoseToRawTrackingPose;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetLiveSeatedZeroPoseToRawTrackingPose_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    W32_PTR(HmdMatrix34_t *pmatSeatedZeroPoseToRawTrackingPose, pmatSeatedZeroPoseToRawTrackingPose, HmdMatrix34_t *);
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_ExportLiveToBuffer_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    char *pBuffer;
+    uint32_t *pnBufferLength;
+    int8_t bSaveSetupStandingUsingStanding;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_ExportLiveToBuffer_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    W32_PTR(char *pBuffer, pBuffer, char *);
+    W32_PTR(uint32_t *pnBufferLength, pnBufferLength, uint32_t *);
+    int8_t bSaveSetupStandingUsingStanding;
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_ImportFromBufferToWorking_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    const char *pBuffer;
+    uint32_t nImportFlags;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_ImportFromBufferToWorking_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    W32_PTR(const char *pBuffer, pBuffer, const char *);
+    uint32_t nImportFlags;
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_ShowWorkingSetPreview_params
+{
+    struct u_iface u_iface;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_ShowWorkingSetPreview_params
+{
+    struct u_iface u_iface;
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_HideWorkingSetPreview_params
+{
+    struct u_iface u_iface;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_HideWorkingSetPreview_params
+{
+    struct u_iface u_iface;
+};
+
+struct IVRChaperoneSetup_IVRChaperoneSetup_007_RoomSetupStarting_params
+{
+    struct u_iface u_iface;
+};
+
+struct wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_RoomSetupStarting_params
+{
+    struct u_iface u_iface;
+};
+
 struct IVRChaperone_IVRChaperone_002_GetCalibrationState_params
 {
     struct u_iface u_iface;
@@ -19224,7 +19508,7 @@ struct IVRInput_IVRInput_011_GetEyeTrackingDataRelativeToNow_params
     uint64_t action;
     uint32_t eOrigin;
     float fPredictedSecondsFromNow;
-    VREyeTrackingData_t *pEyeTrackingData;
+    VREyeTrackingData_t_21214 *pEyeTrackingData;
     uint32_t ulEyeTrackingDataSize;
 };
 
@@ -19235,7 +19519,7 @@ struct wow64_IVRInput_IVRInput_011_GetEyeTrackingDataRelativeToNow_params
     uint64_t action;
     uint32_t eOrigin;
     float fPredictedSecondsFromNow;
-    W32_PTR(VREyeTrackingData_t *pEyeTrackingData, pEyeTrackingData, VREyeTrackingData_t *);
+    W32_PTR(VREyeTrackingData_t_21214 *pEyeTrackingData, pEyeTrackingData, VREyeTrackingData_t_21214 *);
     uint32_t ulEyeTrackingDataSize;
 };
 
@@ -19245,7 +19529,7 @@ struct IVRInput_IVRInput_011_GetEyeTrackingDataForNextFrame_params
     uint32_t _ret;
     uint64_t action;
     uint32_t eOrigin;
-    VREyeTrackingData_t *pEyeTrackingData;
+    VREyeTrackingData_t_21214 *pEyeTrackingData;
     uint32_t ulEyeTrackingDataSize;
 };
 
@@ -19255,7 +19539,7 @@ struct wow64_IVRInput_IVRInput_011_GetEyeTrackingDataForNextFrame_params
     uint32_t _ret;
     uint64_t action;
     uint32_t eOrigin;
-    W32_PTR(VREyeTrackingData_t *pEyeTrackingData, pEyeTrackingData, VREyeTrackingData_t *);
+    W32_PTR(VREyeTrackingData_t_21214 *pEyeTrackingData, pEyeTrackingData, VREyeTrackingData_t_21214 *);
     uint32_t ulEyeTrackingDataSize;
 };
 
@@ -19649,6 +19933,650 @@ struct wow64_IVRInput_IVRInput_011_GetBindingVariant_params
     uint32_t unVariantArraySize;
 };
 
+struct IVRInput_IVRInput_012_SetActionManifestPath_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const char *pchActionManifestPath;
+};
+
+struct wow64_IVRInput_IVRInput_012_SetActionManifestPath_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const char *pchActionManifestPath, pchActionManifestPath, const char *);
+};
+
+struct IVRInput_IVRInput_012_GetActionSetHandle_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const char *pchActionSetName;
+    uint64_t *pHandle;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetActionSetHandle_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const char *pchActionSetName, pchActionSetName, const char *);
+    W32_PTR(uint64_t *pHandle, pHandle, uint64_t *);
+};
+
+struct IVRInput_IVRInput_012_GetActionHandle_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const char *pchActionName;
+    uint64_t *pHandle;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetActionHandle_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const char *pchActionName, pchActionName, const char *);
+    W32_PTR(uint64_t *pHandle, pHandle, uint64_t *);
+};
+
+struct IVRInput_IVRInput_012_GetInputSourceHandle_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const char *pchInputSourcePath;
+    uint64_t *pHandle;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetInputSourceHandle_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const char *pchInputSourcePath, pchInputSourcePath, const char *);
+    W32_PTR(uint64_t *pHandle, pHandle, uint64_t *);
+};
+
+struct IVRInput_IVRInput_012_UpdateActionState_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    VRActiveActionSet_t_1016 *pSets;
+    uint32_t unSizeOfVRSelectedActionSet_t;
+    uint32_t unSetCount;
+};
+
+struct wow64_IVRInput_IVRInput_012_UpdateActionState_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(VRActiveActionSet_t_1016 *pSets, pSets, VRActiveActionSet_t_1016 *);
+    uint32_t unSizeOfVRSelectedActionSet_t;
+    uint32_t unSetCount;
+};
+
+struct IVRInput_IVRInput_012_GetDigitalActionData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    w_InputDigitalActionData_t *pActionData;
+    uint32_t unActionDataSize;
+    uint64_t ulRestrictToDevice;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetDigitalActionData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    W32_PTR(w32_InputDigitalActionData_t *pActionData, pActionData, w32_InputDigitalActionData_t *);
+    uint32_t unActionDataSize;
+    uint64_t ulRestrictToDevice;
+};
+
+struct IVRInput_IVRInput_012_GetAnalogActionData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    w_InputAnalogActionData_t *pActionData;
+    uint32_t unActionDataSize;
+    uint64_t ulRestrictToDevice;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetAnalogActionData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    W32_PTR(w32_InputAnalogActionData_t *pActionData, pActionData, w32_InputAnalogActionData_t *);
+    uint32_t unActionDataSize;
+    uint64_t ulRestrictToDevice;
+};
+
+struct IVRInput_IVRInput_012_GetPoseActionDataRelativeToNow_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eOrigin;
+    float fPredictedSecondsFromNow;
+    w_InputPoseActionData_t *pActionData;
+    uint32_t unActionDataSize;
+    uint64_t ulRestrictToDevice;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetPoseActionDataRelativeToNow_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eOrigin;
+    float fPredictedSecondsFromNow;
+    W32_PTR(w32_InputPoseActionData_t *pActionData, pActionData, w32_InputPoseActionData_t *);
+    uint32_t unActionDataSize;
+    uint64_t ulRestrictToDevice;
+};
+
+struct IVRInput_IVRInput_012_GetPoseActionDataForNextFrame_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eOrigin;
+    w_InputPoseActionData_t *pActionData;
+    uint32_t unActionDataSize;
+    uint64_t ulRestrictToDevice;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetPoseActionDataForNextFrame_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eOrigin;
+    W32_PTR(w32_InputPoseActionData_t *pActionData, pActionData, w32_InputPoseActionData_t *);
+    uint32_t unActionDataSize;
+    uint64_t ulRestrictToDevice;
+};
+
+struct IVRInput_IVRInput_012_GetSkeletalActionData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    w_InputSkeletalActionData_t_113b *pActionData;
+    uint32_t unActionDataSize;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetSkeletalActionData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    W32_PTR(w32_InputSkeletalActionData_t_113b *pActionData, pActionData, w32_InputSkeletalActionData_t_113b *);
+    uint32_t unActionDataSize;
+};
+
+struct IVRInput_IVRInput_012_GetDominantHand_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint32_t *peDominantHand;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetDominantHand_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(uint32_t *peDominantHand, peDominantHand, uint32_t *);
+};
+
+struct IVRInput_IVRInput_012_SetDominantHand_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint32_t eDominantHand;
+};
+
+struct wow64_IVRInput_IVRInput_012_SetDominantHand_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint32_t eDominantHand;
+};
+
+struct IVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eOrigin;
+    float fPredictedSecondsFromNow;
+    VREyeTrackingData_t_2184 *pEyeTrackingData;
+    uint32_t ulEyeTrackingDataSize;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eOrigin;
+    float fPredictedSecondsFromNow;
+    W32_PTR(VREyeTrackingData_t_2184 *pEyeTrackingData, pEyeTrackingData, VREyeTrackingData_t_2184 *);
+    uint32_t ulEyeTrackingDataSize;
+};
+
+struct IVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eOrigin;
+    VREyeTrackingData_t_2184 *pEyeTrackingData;
+    uint32_t ulEyeTrackingDataSize;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eOrigin;
+    W32_PTR(VREyeTrackingData_t_2184 *pEyeTrackingData, pEyeTrackingData, VREyeTrackingData_t_2184 *);
+    uint32_t ulEyeTrackingDataSize;
+};
+
+struct IVRInput_IVRInput_012_GetBoneCount_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t *pBoneCount;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetBoneCount_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    W32_PTR(uint32_t *pBoneCount, pBoneCount, uint32_t *);
+};
+
+struct IVRInput_IVRInput_012_GetBoneHierarchy_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    int32_t *pParentIndices;
+    uint32_t unIndexArayCount;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetBoneHierarchy_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    W32_PTR(int32_t *pParentIndices, pParentIndices, int32_t *);
+    uint32_t unIndexArayCount;
+};
+
+struct IVRInput_IVRInput_012_GetBoneName_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    int32_t nBoneIndex;
+    char *pchBoneName;
+    uint32_t unNameBufferSize;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetBoneName_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    int32_t nBoneIndex;
+    W32_PTR(char *pchBoneName, pchBoneName, char *);
+    uint32_t unNameBufferSize;
+};
+
+struct IVRInput_IVRInput_012_GetSkeletalReferenceTransforms_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eTransformSpace;
+    uint32_t eReferencePose;
+    VRBoneTransform_t *pTransformArray;
+    uint32_t unTransformArrayCount;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetSkeletalReferenceTransforms_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eTransformSpace;
+    uint32_t eReferencePose;
+    W32_PTR(VRBoneTransform_t *pTransformArray, pTransformArray, VRBoneTransform_t *);
+    uint32_t unTransformArrayCount;
+};
+
+struct IVRInput_IVRInput_012_GetSkeletalTrackingLevel_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t *pSkeletalTrackingLevel;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetSkeletalTrackingLevel_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    W32_PTR(uint32_t *pSkeletalTrackingLevel, pSkeletalTrackingLevel, uint32_t *);
+};
+
+struct IVRInput_IVRInput_012_GetSkeletalBoneData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eTransformSpace;
+    uint32_t eMotionRange;
+    VRBoneTransform_t *pTransformArray;
+    uint32_t unTransformArrayCount;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetSkeletalBoneData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eTransformSpace;
+    uint32_t eMotionRange;
+    W32_PTR(VRBoneTransform_t *pTransformArray, pTransformArray, VRBoneTransform_t *);
+    uint32_t unTransformArrayCount;
+};
+
+struct IVRInput_IVRInput_012_GetSkeletalSummaryData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eSummaryType;
+    VRSkeletalSummaryData_t *pSkeletalSummaryData;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetSkeletalSummaryData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eSummaryType;
+    W32_PTR(VRSkeletalSummaryData_t *pSkeletalSummaryData, pSkeletalSummaryData, VRSkeletalSummaryData_t *);
+};
+
+struct IVRInput_IVRInput_012_GetSkeletalBoneDataCompressed_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eMotionRange;
+    void *pvCompressedData;
+    uint32_t unCompressedSize;
+    uint32_t *punRequiredCompressedSize;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetSkeletalBoneDataCompressed_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    uint32_t eMotionRange;
+    W32_PTR(void *pvCompressedData, pvCompressedData, void *);
+    uint32_t unCompressedSize;
+    W32_PTR(uint32_t *punRequiredCompressedSize, punRequiredCompressedSize, uint32_t *);
+};
+
+struct IVRInput_IVRInput_012_DecompressSkeletalBoneData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const void *pvCompressedBuffer;
+    uint32_t unCompressedBufferSize;
+    uint32_t eTransformSpace;
+    VRBoneTransform_t *pTransformArray;
+    uint32_t unTransformArrayCount;
+};
+
+struct wow64_IVRInput_IVRInput_012_DecompressSkeletalBoneData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const void *pvCompressedBuffer, pvCompressedBuffer, const void *);
+    uint32_t unCompressedBufferSize;
+    uint32_t eTransformSpace;
+    W32_PTR(VRBoneTransform_t *pTransformArray, pTransformArray, VRBoneTransform_t *);
+    uint32_t unTransformArrayCount;
+};
+
+struct IVRInput_IVRInput_012_TriggerHapticVibrationAction_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    float fStartSecondsFromNow;
+    float fDurationSeconds;
+    float fFrequency;
+    float fAmplitude;
+    uint64_t ulRestrictToDevice;
+};
+
+struct wow64_IVRInput_IVRInput_012_TriggerHapticVibrationAction_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    float fStartSecondsFromNow;
+    float fDurationSeconds;
+    float fFrequency;
+    float fAmplitude;
+    uint64_t ulRestrictToDevice;
+};
+
+struct IVRInput_IVRInput_012_GetActionOrigins_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t actionSetHandle;
+    uint64_t digitalActionHandle;
+    uint64_t *originsOut;
+    uint32_t originOutCount;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetActionOrigins_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t actionSetHandle;
+    uint64_t digitalActionHandle;
+    W32_PTR(uint64_t *originsOut, originsOut, uint64_t *);
+    uint32_t originOutCount;
+};
+
+struct IVRInput_IVRInput_012_GetOriginLocalizedName_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t origin;
+    char *pchNameArray;
+    uint32_t unNameArraySize;
+    int32_t unStringSectionsToInclude;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetOriginLocalizedName_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t origin;
+    W32_PTR(char *pchNameArray, pchNameArray, char *);
+    uint32_t unNameArraySize;
+    int32_t unStringSectionsToInclude;
+};
+
+struct IVRInput_IVRInput_012_GetOriginTrackedDeviceInfo_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t origin;
+    w_InputOriginInfo_t *pOriginInfo;
+    uint32_t unOriginInfoSize;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetOriginTrackedDeviceInfo_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t origin;
+    W32_PTR(w32_InputOriginInfo_t *pOriginInfo, pOriginInfo, w32_InputOriginInfo_t *);
+    uint32_t unOriginInfoSize;
+};
+
+struct IVRInput_IVRInput_012_GetActionBindingInfo_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    InputBindingInfo_t_11030 *pOriginInfo;
+    uint32_t unBindingInfoSize;
+    uint32_t unBindingInfoCount;
+    uint32_t *punReturnedBindingInfoCount;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetActionBindingInfo_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t action;
+    W32_PTR(InputBindingInfo_t_11030 *pOriginInfo, pOriginInfo, InputBindingInfo_t_11030 *);
+    uint32_t unBindingInfoSize;
+    uint32_t unBindingInfoCount;
+    W32_PTR(uint32_t *punReturnedBindingInfoCount, punReturnedBindingInfoCount, uint32_t *);
+};
+
+struct IVRInput_IVRInput_012_ShowActionOrigins_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t actionSetHandle;
+    uint64_t ulActionHandle;
+};
+
+struct wow64_IVRInput_IVRInput_012_ShowActionOrigins_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t actionSetHandle;
+    uint64_t ulActionHandle;
+};
+
+struct IVRInput_IVRInput_012_ShowBindingsForActionSet_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    VRActiveActionSet_t_1016 *pSets;
+    uint32_t unSizeOfVRSelectedActionSet_t;
+    uint32_t unSetCount;
+    uint64_t originToHighlight;
+};
+
+struct wow64_IVRInput_IVRInput_012_ShowBindingsForActionSet_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(VRActiveActionSet_t_1016 *pSets, pSets, VRActiveActionSet_t_1016 *);
+    uint32_t unSizeOfVRSelectedActionSet_t;
+    uint32_t unSetCount;
+    uint64_t originToHighlight;
+};
+
+struct IVRInput_IVRInput_012_GetComponentStateForBinding_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const char *pchRenderModelName;
+    const char *pchComponentName;
+    const InputBindingInfo_t_11030 *pOriginInfo;
+    uint32_t unBindingInfoSize;
+    uint32_t unBindingInfoCount;
+    RenderModel_ComponentState_t *pComponentState;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetComponentStateForBinding_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const char *pchRenderModelName, pchRenderModelName, const char *);
+    W32_PTR(const char *pchComponentName, pchComponentName, const char *);
+    W32_PTR(const InputBindingInfo_t_11030 *pOriginInfo, pOriginInfo, const InputBindingInfo_t_11030 *);
+    uint32_t unBindingInfoSize;
+    uint32_t unBindingInfoCount;
+    W32_PTR(RenderModel_ComponentState_t *pComponentState, pComponentState, RenderModel_ComponentState_t *);
+};
+
+struct IVRInput_IVRInput_012_IsUsingLegacyInput_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+};
+
+struct wow64_IVRInput_IVRInput_012_IsUsingLegacyInput_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+};
+
+struct IVRInput_IVRInput_012_OpenBindingUI_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const char *pchAppKey;
+    uint64_t ulActionSetHandle;
+    uint64_t ulDeviceHandle;
+    int8_t bShowOnDesktop;
+};
+
+struct wow64_IVRInput_IVRInput_012_OpenBindingUI_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const char *pchAppKey, pchAppKey, const char *);
+    uint64_t ulActionSetHandle;
+    uint64_t ulDeviceHandle;
+    int8_t bShowOnDesktop;
+};
+
+struct IVRInput_IVRInput_012_GetBindingVariant_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulDevicePath;
+    char *pchVariantArray;
+    uint32_t unVariantArraySize;
+};
+
+struct wow64_IVRInput_IVRInput_012_GetBindingVariant_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulDevicePath;
+    W32_PTR(char *pchVariantArray, pchVariantArray, char *);
+    uint32_t unVariantArraySize;
+};
+
 struct IVRMailbox_IVRMailbox_001_undoc1_params
 {
     struct u_iface u_iface;
@@ -19853,14 +20781,14 @@ struct IVROverlayView_IVROverlayView_003_PostOverlayEvent_params
 {
     struct u_iface u_iface;
     uint64_t ulOverlayHandle;
-    const w_VREvent_t_223 *pvrEvent;
+    const w_VREvent_t_2184 *pvrEvent;
 };
 
 struct wow64_IVROverlayView_IVROverlayView_003_PostOverlayEvent_params
 {
     struct u_iface u_iface;
     uint64_t ulOverlayHandle;
-    W32_PTR(const w32_VREvent_t_223 *pvrEvent, pvrEvent, const w32_VREvent_t_223 *);
+    W32_PTR(const w32_VREvent_t_2184 *pvrEvent, pvrEvent, const w32_VREvent_t_2184 *);
 };
 
 struct IVROverlayView_IVROverlayView_003_IsViewingPermitted_params
@@ -48685,6 +49613,1424 @@ struct wow64_IVROverlay_IVROverlay_028_CloseMessageOverlay_params
     struct u_iface u_iface;
 };
 
+struct IVROverlay_IVROverlay_029_FindOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const char *pchOverlayKey;
+    uint64_t *pOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_FindOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const char *pchOverlayKey, pchOverlayKey, const char *);
+    W32_PTR(uint64_t *pOverlayHandle, pOverlayHandle, uint64_t *);
+};
+
+struct IVROverlay_IVROverlay_029_CreateOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const char *pchOverlayKey;
+    const char *pchOverlayName;
+    uint64_t *pOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_CreateOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const char *pchOverlayKey, pchOverlayKey, const char *);
+    W32_PTR(const char *pchOverlayName, pchOverlayName, const char *);
+    W32_PTR(uint64_t *pOverlayHandle, pOverlayHandle, uint64_t *);
+};
+
+struct IVROverlay_IVROverlay_029_CreateSubviewOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t parentOverlayHandle;
+    const char *pchSubviewOverlayKey;
+    const char *pchSubviewOverlayName;
+    uint64_t *pSubviewOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_CreateSubviewOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t parentOverlayHandle;
+    W32_PTR(const char *pchSubviewOverlayKey, pchSubviewOverlayKey, const char *);
+    W32_PTR(const char *pchSubviewOverlayName, pchSubviewOverlayName, const char *);
+    W32_PTR(uint64_t *pSubviewOverlayHandle, pSubviewOverlayHandle, uint64_t *);
+};
+
+struct IVROverlay_IVROverlay_029_DestroyOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_DestroyOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayKey_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    char *pchValue;
+    uint32_t unBufferSize;
+    uint32_t *pError;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayKey_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(char *pchValue, pchValue, char *);
+    uint32_t unBufferSize;
+    W32_PTR(uint32_t *pError, pError, uint32_t *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayName_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    char *pchValue;
+    uint32_t unBufferSize;
+    uint32_t *pError;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayName_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(char *pchValue, pchValue, char *);
+    uint32_t unBufferSize;
+    W32_PTR(uint32_t *pError, pError, uint32_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayName_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    const char *pchName;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayName_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(const char *pchName, pchName, const char *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayImageData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    void *pvBuffer;
+    uint32_t unBufferSize;
+    uint32_t *punWidth;
+    uint32_t *punHeight;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayImageData_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(void *pvBuffer, pvBuffer, void *);
+    uint32_t unBufferSize;
+    W32_PTR(uint32_t *punWidth, punWidth, uint32_t *);
+    W32_PTR(uint32_t *punHeight, punHeight, uint32_t *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum_params
+{
+    struct u_iface u_iface;
+    struct u_buffer _ret;
+    uint32_t error;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum_params
+{
+    struct u_iface u_iface;
+    struct u_buffer _ret;
+    uint32_t error;
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayRenderingPid_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t unPID;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayRenderingPid_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t unPID;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayRenderingPid_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayRenderingPid_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayFlag_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eOverlayFlag;
+    int8_t bEnabled;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayFlag_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eOverlayFlag;
+    int8_t bEnabled;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayFlag_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eOverlayFlag;
+    int8_t *pbEnabled;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayFlag_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eOverlayFlag;
+    W32_PTR(int8_t *pbEnabled, pbEnabled, int8_t *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayFlags_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t *pFlags;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayFlags_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint32_t *pFlags, pFlags, uint32_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayColor_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fRed;
+    float fGreen;
+    float fBlue;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayColor_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fRed;
+    float fGreen;
+    float fBlue;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayColor_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float *pfRed;
+    float *pfGreen;
+    float *pfBlue;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayColor_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(float *pfRed, pfRed, float *);
+    W32_PTR(float *pfGreen, pfGreen, float *);
+    W32_PTR(float *pfBlue, pfBlue, float *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayAlpha_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fAlpha;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayAlpha_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fAlpha;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayAlpha_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float *pfAlpha;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayAlpha_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(float *pfAlpha, pfAlpha, float *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayTexelAspect_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fTexelAspect;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayTexelAspect_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fTexelAspect;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayTexelAspect_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float *pfTexelAspect;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayTexelAspect_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(float *pfTexelAspect, pfTexelAspect, float *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlaySortOrder_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t unSortOrder;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlaySortOrder_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t unSortOrder;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlaySortOrder_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t *punSortOrder;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlaySortOrder_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint32_t *punSortOrder, punSortOrder, uint32_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayWidthInMeters_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fWidthInMeters;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayWidthInMeters_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fWidthInMeters;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayWidthInMeters_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float *pfWidthInMeters;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayWidthInMeters_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(float *pfWidthInMeters, pfWidthInMeters, float *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayCurvature_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fCurvature;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayCurvature_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fCurvature;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayCurvature_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float *pfCurvature;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayCurvature_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(float *pfCurvature, pfCurvature, float *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayPreCurvePitch_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fRadians;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayPreCurvePitch_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fRadians;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayPreCurvePitch_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float *pfRadians;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayPreCurvePitch_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(float *pfRadians, pfRadians, float *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayTextureColorSpace_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eTextureColorSpace;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayTextureColorSpace_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eTextureColorSpace;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayTextureColorSpace_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t *peTextureColorSpace;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayTextureColorSpace_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint32_t *peTextureColorSpace, peTextureColorSpace, uint32_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayTextureBounds_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    const VRTextureBounds_t *pOverlayTextureBounds;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayTextureBounds_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(const VRTextureBounds_t *pOverlayTextureBounds, pOverlayTextureBounds, const VRTextureBounds_t *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayTextureBounds_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    VRTextureBounds_t *pOverlayTextureBounds;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayTextureBounds_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(VRTextureBounds_t *pOverlayTextureBounds, pOverlayTextureBounds, VRTextureBounds_t *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayTransformType_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t *peTransformType;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayTransformType_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint32_t *peTransformType, peTransformType, uint32_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayTransformAbsolute_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eTrackingOrigin;
+    const HmdMatrix34_t *pmatTrackingOriginToOverlayTransform;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayTransformAbsolute_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eTrackingOrigin;
+    W32_PTR(const HmdMatrix34_t *pmatTrackingOriginToOverlayTransform, pmatTrackingOriginToOverlayTransform, const HmdMatrix34_t *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayTransformAbsolute_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t *peTrackingOrigin;
+    HmdMatrix34_t *pmatTrackingOriginToOverlayTransform;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayTransformAbsolute_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint32_t *peTrackingOrigin, peTrackingOrigin, uint32_t *);
+    W32_PTR(HmdMatrix34_t *pmatTrackingOriginToOverlayTransform, pmatTrackingOriginToOverlayTransform, HmdMatrix34_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t unTrackedDevice;
+    const HmdMatrix34_t *pmatTrackedDeviceToOverlayTransform;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t unTrackedDevice;
+    W32_PTR(const HmdMatrix34_t *pmatTrackedDeviceToOverlayTransform, pmatTrackedDeviceToOverlayTransform, const HmdMatrix34_t *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t *punTrackedDevice;
+    HmdMatrix34_t *pmatTrackedDeviceToOverlayTransform;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint32_t *punTrackedDevice, punTrackedDevice, uint32_t *);
+    W32_PTR(HmdMatrix34_t *pmatTrackedDeviceToOverlayTransform, pmatTrackedDeviceToOverlayTransform, HmdMatrix34_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t unDeviceIndex;
+    const char *pchComponentName;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t unDeviceIndex;
+    W32_PTR(const char *pchComponentName, pchComponentName, const char *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t *punDeviceIndex;
+    char *pchComponentName;
+    uint32_t unComponentNameSize;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint32_t *punDeviceIndex, punDeviceIndex, uint32_t *);
+    W32_PTR(char *pchComponentName, pchComponentName, char *);
+    uint32_t unComponentNameSize;
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayTransformCursor_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulCursorOverlayHandle;
+    const HmdVector2_t *pvHotspot;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayTransformCursor_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulCursorOverlayHandle;
+    W32_PTR(const HmdVector2_t *pvHotspot, pvHotspot, const HmdVector2_t *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayTransformCursor_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    HmdVector2_t *pvHotspot;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayTransformCursor_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(HmdVector2_t *pvHotspot, pvHotspot, HmdVector2_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayTransformProjection_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eTrackingOrigin;
+    const HmdMatrix34_t *pmatTrackingOriginToOverlayTransform;
+    const VROverlayProjection_t *pProjection;
+    uint32_t eEye;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayTransformProjection_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eTrackingOrigin;
+    W32_PTR(const HmdMatrix34_t *pmatTrackingOriginToOverlayTransform, pmatTrackingOriginToOverlayTransform, const HmdMatrix34_t *);
+    W32_PTR(const VROverlayProjection_t *pProjection, pProjection, const VROverlayProjection_t *);
+    uint32_t eEye;
+};
+
+struct IVROverlay_IVROverlay_029_SetSubviewPosition_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fX;
+    float fY;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetSubviewPosition_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fX;
+    float fY;
+};
+
+struct IVROverlay_IVROverlay_029_ShowOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_ShowOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct IVROverlay_IVROverlay_029_HideOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_HideOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct IVROverlay_IVROverlay_029_IsOverlayVisible_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_IsOverlayVisible_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct IVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eTrackingOrigin;
+    HmdVector2_t coordinatesInOverlay;
+    HmdMatrix34_t *pmatTransform;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eTrackingOrigin;
+    HmdVector2_t coordinatesInOverlay;
+    W32_PTR(HmdMatrix34_t *pmatTransform, pmatTransform, HmdMatrix34_t *);
+};
+
+struct IVROverlay_IVROverlay_029_WaitFrameSync_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint32_t nTimeoutMs;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_WaitFrameSync_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint32_t nTimeoutMs;
+};
+
+struct IVROverlay_IVROverlay_029_WaitLatchSync_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint32_t nTimeoutMs;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_WaitLatchSync_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint32_t nTimeoutMs;
+};
+
+struct IVROverlay_IVROverlay_029_PollNextOverlayEvent_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint64_t ulOverlayHandle;
+    w_VREvent_t_2184 *pEvent;
+    uint32_t uncbVREvent;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_PollNextOverlayEvent_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(w32_VREvent_t_2184 *pEvent, pEvent, w32_VREvent_t_2184 *);
+    uint32_t uncbVREvent;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayInputMethod_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t *peInputMethod;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayInputMethod_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint32_t *peInputMethod, peInputMethod, uint32_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayInputMethod_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eInputMethod;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayInputMethod_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eInputMethod;
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayMouseScale_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    HmdVector2_t *pvecMouseScale;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayMouseScale_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(HmdVector2_t *pvecMouseScale, pvecMouseScale, HmdVector2_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayMouseScale_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    const HmdVector2_t *pvecMouseScale;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayMouseScale_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(const HmdVector2_t *pvecMouseScale, pvecMouseScale, const HmdVector2_t *);
+};
+
+struct IVROverlay_IVROverlay_029_ComputeOverlayIntersection_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint64_t ulOverlayHandle;
+    const VROverlayIntersectionParams_t *pParams;
+    VROverlayIntersectionResults_t *pResults;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_ComputeOverlayIntersection_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(const VROverlayIntersectionParams_t *pParams, pParams, const VROverlayIntersectionParams_t *);
+    W32_PTR(VROverlayIntersectionResults_t *pResults, pResults, VROverlayIntersectionResults_t *);
+};
+
+struct IVROverlay_IVROverlay_029_IsHoverTargetOverlay_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_IsHoverTargetOverlay_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayIntersectionMask_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    VROverlayIntersectionMaskPrimitive_t *pMaskPrimitives;
+    uint32_t unNumMaskPrimitives;
+    uint32_t unPrimitiveSize;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayIntersectionMask_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(VROverlayIntersectionMaskPrimitive_t *pMaskPrimitives, pMaskPrimitives, VROverlayIntersectionMaskPrimitive_t *);
+    uint32_t unNumMaskPrimitives;
+    uint32_t unPrimitiveSize;
+};
+
+struct IVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fDurationSeconds;
+    float fFrequency;
+    float fAmplitude;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    float fDurationSeconds;
+    float fFrequency;
+    float fAmplitude;
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayCursor_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint64_t ulCursorHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayCursor_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint64_t ulCursorHandle;
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    const HmdVector2_t *pvCursor;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(const HmdVector2_t *pvCursor, pvCursor, const HmdVector2_t *);
+};
+
+struct IVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayTexture_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    const w_Texture_t *pTexture;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayTexture_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(const w32_Texture_t *pTexture, pTexture, const w32_Texture_t *);
+};
+
+struct IVROverlay_IVROverlay_029_ClearOverlayTexture_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_ClearOverlayTexture_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayRaw_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    void *pvBuffer;
+    uint32_t unWidth;
+    uint32_t unHeight;
+    uint32_t unBytesPerPixel;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayRaw_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(void *pvBuffer, pvBuffer, void *);
+    uint32_t unWidth;
+    uint32_t unHeight;
+    uint32_t unBytesPerPixel;
+};
+
+struct IVROverlay_IVROverlay_029_SetOverlayFromFile_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    const char *pchFilePath;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetOverlayFromFile_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(const char *pchFilePath, pchFilePath, const char *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayTexture_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    void **pNativeTextureHandle;
+    void *pNativeTextureRef;
+    uint32_t *pWidth;
+    uint32_t *pHeight;
+    uint32_t *pNativeFormat;
+    uint32_t *pAPIType;
+    uint32_t *pColorSpace;
+    VRTextureBounds_t *pTextureBounds;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayTexture_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(void **pNativeTextureHandle, pNativeTextureHandle, void **);
+    W32_PTR(void *pNativeTextureRef, pNativeTextureRef, void *);
+    W32_PTR(uint32_t *pWidth, pWidth, uint32_t *);
+    W32_PTR(uint32_t *pHeight, pHeight, uint32_t *);
+    W32_PTR(uint32_t *pNativeFormat, pNativeFormat, uint32_t *);
+    W32_PTR(uint32_t *pAPIType, pAPIType, uint32_t *);
+    W32_PTR(uint32_t *pColorSpace, pColorSpace, uint32_t *);
+    W32_PTR(VRTextureBounds_t *pTextureBounds, pTextureBounds, VRTextureBounds_t *);
+};
+
+struct IVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    void *pNativeTextureHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(void *pNativeTextureHandle, pNativeTextureHandle, void *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayTextureSize_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t *pWidth;
+    uint32_t *pHeight;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayTextureSize_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint32_t *pWidth, pWidth, uint32_t *);
+    W32_PTR(uint32_t *pHeight, pHeight, uint32_t *);
+};
+
+struct IVROverlay_IVROverlay_029_GetOverlayLatchedTexture_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint64_t *pSharedHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetOverlayLatchedTexture_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint64_t *pSharedHandle, pSharedHandle, uint64_t *);
+};
+
+struct IVROverlay_IVROverlay_029_CreateDashboardOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const char *pchOverlayKey;
+    const char *pchOverlayFriendlyName;
+    uint64_t *pMainHandle;
+    uint64_t *pThumbnailHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_CreateDashboardOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const char *pchOverlayKey, pchOverlayKey, const char *);
+    W32_PTR(const char *pchOverlayFriendlyName, pchOverlayFriendlyName, const char *);
+    W32_PTR(uint64_t *pMainHandle, pMainHandle, uint64_t *);
+    W32_PTR(uint64_t *pThumbnailHandle, pThumbnailHandle, uint64_t *);
+};
+
+struct IVROverlay_IVROverlay_029_IsDashboardVisible_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_IsDashboardVisible_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+};
+
+struct IVROverlay_IVROverlay_029_IsActiveDashboardOverlay_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_IsActiveDashboardOverlay_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint64_t ulOverlayHandle;
+};
+
+struct IVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t unProcessId;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t unProcessId;
+};
+
+struct IVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t *punProcessId;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    W32_PTR(uint32_t *punProcessId, punProcessId, uint32_t *);
+};
+
+struct IVROverlay_IVROverlay_029_ShowDashboard_params
+{
+    struct u_iface u_iface;
+    const char *pchOverlayToShow;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_ShowDashboard_params
+{
+    struct u_iface u_iface;
+    W32_PTR(const char *pchOverlayToShow, pchOverlayToShow, const char *);
+};
+
+struct IVROverlay_IVROverlay_029_GetPrimaryDashboardDevice_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetPrimaryDashboardDevice_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+};
+
+struct IVROverlay_IVROverlay_029_ShowKeyboard_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint32_t eInputMode;
+    uint32_t eLineInputMode;
+    uint32_t unFlags;
+    const char *pchDescription;
+    uint32_t unCharMax;
+    const char *pchExistingText;
+    uint64_t uUserValue;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_ShowKeyboard_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint32_t eInputMode;
+    uint32_t eLineInputMode;
+    uint32_t unFlags;
+    W32_PTR(const char *pchDescription, pchDescription, const char *);
+    uint32_t unCharMax;
+    W32_PTR(const char *pchExistingText, pchExistingText, const char *);
+    uint64_t uUserValue;
+};
+
+struct IVROverlay_IVROverlay_029_ShowKeyboardForOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eInputMode;
+    uint32_t eLineInputMode;
+    uint32_t unFlags;
+    const char *pchDescription;
+    uint32_t unCharMax;
+    const char *pchExistingText;
+    uint64_t uUserValue;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_ShowKeyboardForOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    uint64_t ulOverlayHandle;
+    uint32_t eInputMode;
+    uint32_t eLineInputMode;
+    uint32_t unFlags;
+    W32_PTR(const char *pchDescription, pchDescription, const char *);
+    uint32_t unCharMax;
+    W32_PTR(const char *pchExistingText, pchExistingText, const char *);
+    uint64_t uUserValue;
+};
+
+struct IVROverlay_IVROverlay_029_GetKeyboardText_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    char *pchText;
+    uint32_t cchText;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_GetKeyboardText_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(char *pchText, pchText, char *);
+    uint32_t cchText;
+};
+
+struct IVROverlay_IVROverlay_029_HideKeyboard_params
+{
+    struct u_iface u_iface;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_HideKeyboard_params
+{
+    struct u_iface u_iface;
+};
+
+struct IVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute_params
+{
+    struct u_iface u_iface;
+    uint32_t eTrackingOrigin;
+    const HmdMatrix34_t *pmatTrackingOriginToKeyboardTransform;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute_params
+{
+    struct u_iface u_iface;
+    uint32_t eTrackingOrigin;
+    W32_PTR(const HmdMatrix34_t *pmatTrackingOriginToKeyboardTransform, pmatTrackingOriginToKeyboardTransform, const HmdMatrix34_t *);
+};
+
+struct IVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay_params
+{
+    struct u_iface u_iface;
+    uint64_t ulOverlayHandle;
+    HmdRect2_t avoidRect;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay_params
+{
+    struct u_iface u_iface;
+    uint64_t ulOverlayHandle;
+    HmdRect2_t avoidRect;
+};
+
+struct IVROverlay_IVROverlay_029_ShowMessageOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    const char *pchText;
+    const char *pchCaption;
+    const char *pchButton0Text;
+    const char *pchButton1Text;
+    const char *pchButton2Text;
+    const char *pchButton3Text;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_ShowMessageOverlay_params
+{
+    struct u_iface u_iface;
+    uint32_t _ret;
+    W32_PTR(const char *pchText, pchText, const char *);
+    W32_PTR(const char *pchCaption, pchCaption, const char *);
+    W32_PTR(const char *pchButton0Text, pchButton0Text, const char *);
+    W32_PTR(const char *pchButton1Text, pchButton1Text, const char *);
+    W32_PTR(const char *pchButton2Text, pchButton2Text, const char *);
+    W32_PTR(const char *pchButton3Text, pchButton3Text, const char *);
+};
+
+struct IVROverlay_IVROverlay_029_CloseMessageOverlay_params
+{
+    struct u_iface u_iface;
+};
+
+struct wow64_IVROverlay_IVROverlay_029_CloseMessageOverlay_params
+{
+    struct u_iface u_iface;
+};
+
 struct IVRRenderModels_IVRRenderModels_001_LoadRenderModel_params
 {
     struct u_iface u_iface;
@@ -49895,6 +52241,46 @@ struct wow64_IVRResources_IVRResources_001_GetResourceFullPath_params
     W32_PTR(const char *pchResourceTypeDirectory, pchResourceTypeDirectory, const char *);
     W32_PTR(char *pchPathBuffer, pchPathBuffer, char *);
     uint32_t unBufferLen;
+};
+
+struct IVRRuntimeInformation_IVRRuntimeInformation_001_GetRequestedVulkanInstanceExtensions_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint32_t type;
+    uint32_t unBufferSize;
+    char *pchValue;
+    uint32_t *unRequiredSize;
+};
+
+struct wow64_IVRRuntimeInformation_IVRRuntimeInformation_001_GetRequestedVulkanInstanceExtensions_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint32_t type;
+    uint32_t unBufferSize;
+    W32_PTR(char *pchValue, pchValue, char *);
+    W32_PTR(uint32_t *unRequiredSize, unRequiredSize, uint32_t *);
+};
+
+struct IVRRuntimeInformation_IVRRuntimeInformation_001_GetRequestedVulkanDeviceExtensions_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint32_t type;
+    uint32_t unBufferSize;
+    char *pchValue;
+    uint32_t *unRequiredSize;
+};
+
+struct wow64_IVRRuntimeInformation_IVRRuntimeInformation_001_GetRequestedVulkanDeviceExtensions_params
+{
+    struct u_iface u_iface;
+    int8_t _ret;
+    uint32_t type;
+    uint32_t unBufferSize;
+    W32_PTR(char *pchValue, pchValue, char *);
+    W32_PTR(uint32_t *unRequiredSize, unRequiredSize, uint32_t *);
 };
 
 struct IVRScreenshots_IVRScreenshots_001_RequestScreenshot_params
@@ -63263,7 +65649,7 @@ struct IVRSystem_IVRSystem_026_PollNextEvent_params
 {
     struct u_iface u_iface;
     int8_t _ret;
-    w_VREvent_t_223 *pEvent;
+    w_VREvent_t_2184 *pEvent;
     uint32_t uncbVREvent;
 };
 
@@ -63271,7 +65657,7 @@ struct wow64_IVRSystem_IVRSystem_026_PollNextEvent_params
 {
     struct u_iface u_iface;
     int8_t _ret;
-    W32_PTR(w32_VREvent_t_223 *pEvent, pEvent, w32_VREvent_t_223 *);
+    W32_PTR(w32_VREvent_t_2184 *pEvent, pEvent, w32_VREvent_t_2184 *);
     uint32_t uncbVREvent;
 };
 
@@ -63280,7 +65666,7 @@ struct IVRSystem_IVRSystem_026_PollNextEventWithPose_params
     struct u_iface u_iface;
     int8_t _ret;
     uint32_t eOrigin;
-    w_VREvent_t_223 *pEvent;
+    w_VREvent_t_2184 *pEvent;
     uint32_t uncbVREvent;
     TrackedDevicePose_t *pTrackedDevicePose;
 };
@@ -63290,7 +65676,7 @@ struct wow64_IVRSystem_IVRSystem_026_PollNextEventWithPose_params
     struct u_iface u_iface;
     int8_t _ret;
     uint32_t eOrigin;
-    W32_PTR(w32_VREvent_t_223 *pEvent, pEvent, w32_VREvent_t_223 *);
+    W32_PTR(w32_VREvent_t_2184 *pEvent, pEvent, w32_VREvent_t_2184 *);
     uint32_t uncbVREvent;
     W32_PTR(TrackedDevicePose_t *pTrackedDevicePose, pTrackedDevicePose, TrackedDevicePose_t *);
 };
@@ -63300,7 +65686,7 @@ struct IVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays_params
     struct u_iface u_iface;
     int8_t _ret;
     uint32_t eOrigin;
-    w_VREvent_t_223 *pEvent;
+    w_VREvent_t_2184 *pEvent;
     uint32_t uncbVREvent;
     TrackedDevicePose_t *pTrackedDevicePose;
     uint64_t *pulOverlayHandle;
@@ -63311,7 +65697,7 @@ struct wow64_IVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays_params
     struct u_iface u_iface;
     int8_t _ret;
     uint32_t eOrigin;
-    W32_PTR(w32_VREvent_t_223 *pEvent, pEvent, w32_VREvent_t_223 *);
+    W32_PTR(w32_VREvent_t_2184 *pEvent, pEvent, w32_VREvent_t_2184 *);
     uint32_t uncbVREvent;
     W32_PTR(TrackedDevicePose_t *pTrackedDevicePose, pTrackedDevicePose, TrackedDevicePose_t *);
     W32_PTR(uint64_t *pulOverlayHandle, pulOverlayHandle, uint64_t *);
@@ -65244,6 +67630,27 @@ enum unix_funcs
     unix_IVRChaperoneSetup_IVRChaperoneSetup_006_ShowWorkingSetPreview,
     unix_IVRChaperoneSetup_IVRChaperoneSetup_006_HideWorkingSetPreview,
     unix_IVRChaperoneSetup_IVRChaperoneSetup_006_RoomSetupStarting,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_CommitWorkingCopy,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_RevertWorkingCopy,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingPlayAreaSize,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingPlayAreaRect,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingCollisionBoundsInfo,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_GetLiveCollisionBoundsInfo,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingSeatedZeroPoseToRawTrackingPose,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingStandingZeroPoseToRawTrackingPose,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingPlayAreaSize,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingCollisionBoundsInfo,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingPerimeter,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingSeatedZeroPoseToRawTrackingPose,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingStandingZeroPoseToRawTrackingPose,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingSetupStandingZeroPoseToRawTrackingPose,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_ReloadFromDisk,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_GetLiveSeatedZeroPoseToRawTrackingPose,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_ExportLiveToBuffer,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_ImportFromBufferToWorking,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_ShowWorkingSetPreview,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_HideWorkingSetPreview,
+    unix_IVRChaperoneSetup_IVRChaperoneSetup_007_RoomSetupStarting,
     unix_IVRChaperone_IVRChaperone_002_GetCalibrationState,
     unix_IVRChaperone_IVRChaperone_002_GetSoftBoundsInfo,
     unix_IVRChaperone_IVRChaperone_002_GetHardBoundsInfo,
@@ -66335,6 +68742,40 @@ enum unix_funcs
     unix_IVRInput_IVRInput_011_IsUsingLegacyInput,
     unix_IVRInput_IVRInput_011_OpenBindingUI,
     unix_IVRInput_IVRInput_011_GetBindingVariant,
+    unix_IVRInput_IVRInput_012_SetActionManifestPath,
+    unix_IVRInput_IVRInput_012_GetActionSetHandle,
+    unix_IVRInput_IVRInput_012_GetActionHandle,
+    unix_IVRInput_IVRInput_012_GetInputSourceHandle,
+    unix_IVRInput_IVRInput_012_UpdateActionState,
+    unix_IVRInput_IVRInput_012_GetDigitalActionData,
+    unix_IVRInput_IVRInput_012_GetAnalogActionData,
+    unix_IVRInput_IVRInput_012_GetPoseActionDataRelativeToNow,
+    unix_IVRInput_IVRInput_012_GetPoseActionDataForNextFrame,
+    unix_IVRInput_IVRInput_012_GetSkeletalActionData,
+    unix_IVRInput_IVRInput_012_GetDominantHand,
+    unix_IVRInput_IVRInput_012_SetDominantHand,
+    unix_IVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow,
+    unix_IVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame,
+    unix_IVRInput_IVRInput_012_GetBoneCount,
+    unix_IVRInput_IVRInput_012_GetBoneHierarchy,
+    unix_IVRInput_IVRInput_012_GetBoneName,
+    unix_IVRInput_IVRInput_012_GetSkeletalReferenceTransforms,
+    unix_IVRInput_IVRInput_012_GetSkeletalTrackingLevel,
+    unix_IVRInput_IVRInput_012_GetSkeletalBoneData,
+    unix_IVRInput_IVRInput_012_GetSkeletalSummaryData,
+    unix_IVRInput_IVRInput_012_GetSkeletalBoneDataCompressed,
+    unix_IVRInput_IVRInput_012_DecompressSkeletalBoneData,
+    unix_IVRInput_IVRInput_012_TriggerHapticVibrationAction,
+    unix_IVRInput_IVRInput_012_GetActionOrigins,
+    unix_IVRInput_IVRInput_012_GetOriginLocalizedName,
+    unix_IVRInput_IVRInput_012_GetOriginTrackedDeviceInfo,
+    unix_IVRInput_IVRInput_012_GetActionBindingInfo,
+    unix_IVRInput_IVRInput_012_ShowActionOrigins,
+    unix_IVRInput_IVRInput_012_ShowBindingsForActionSet,
+    unix_IVRInput_IVRInput_012_GetComponentStateForBinding,
+    unix_IVRInput_IVRInput_012_IsUsingLegacyInput,
+    unix_IVRInput_IVRInput_012_OpenBindingUI,
+    unix_IVRInput_IVRInput_012_GetBindingVariant,
     unix_IVRMailbox_IVRMailbox_001_undoc1,
     unix_IVRMailbox_IVRMailbox_001_undoc2,
     unix_IVRMailbox_IVRMailbox_001_undoc3,
@@ -68063,6 +70504,90 @@ enum unix_funcs
     unix_IVROverlay_IVROverlay_028_SetKeyboardPositionForOverlay,
     unix_IVROverlay_IVROverlay_028_ShowMessageOverlay,
     unix_IVROverlay_IVROverlay_028_CloseMessageOverlay,
+    unix_IVROverlay_IVROverlay_029_FindOverlay,
+    unix_IVROverlay_IVROverlay_029_CreateOverlay,
+    unix_IVROverlay_IVROverlay_029_CreateSubviewOverlay,
+    unix_IVROverlay_IVROverlay_029_DestroyOverlay,
+    unix_IVROverlay_IVROverlay_029_GetOverlayKey,
+    unix_IVROverlay_IVROverlay_029_GetOverlayName,
+    unix_IVROverlay_IVROverlay_029_SetOverlayName,
+    unix_IVROverlay_IVROverlay_029_GetOverlayImageData,
+    unix_IVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum,
+    unix_IVROverlay_IVROverlay_029_SetOverlayRenderingPid,
+    unix_IVROverlay_IVROverlay_029_GetOverlayRenderingPid,
+    unix_IVROverlay_IVROverlay_029_SetOverlayFlag,
+    unix_IVROverlay_IVROverlay_029_GetOverlayFlag,
+    unix_IVROverlay_IVROverlay_029_GetOverlayFlags,
+    unix_IVROverlay_IVROverlay_029_SetOverlayColor,
+    unix_IVROverlay_IVROverlay_029_GetOverlayColor,
+    unix_IVROverlay_IVROverlay_029_SetOverlayAlpha,
+    unix_IVROverlay_IVROverlay_029_GetOverlayAlpha,
+    unix_IVROverlay_IVROverlay_029_SetOverlayTexelAspect,
+    unix_IVROverlay_IVROverlay_029_GetOverlayTexelAspect,
+    unix_IVROverlay_IVROverlay_029_SetOverlaySortOrder,
+    unix_IVROverlay_IVROverlay_029_GetOverlaySortOrder,
+    unix_IVROverlay_IVROverlay_029_SetOverlayWidthInMeters,
+    unix_IVROverlay_IVROverlay_029_GetOverlayWidthInMeters,
+    unix_IVROverlay_IVROverlay_029_SetOverlayCurvature,
+    unix_IVROverlay_IVROverlay_029_GetOverlayCurvature,
+    unix_IVROverlay_IVROverlay_029_SetOverlayPreCurvePitch,
+    unix_IVROverlay_IVROverlay_029_GetOverlayPreCurvePitch,
+    unix_IVROverlay_IVROverlay_029_SetOverlayTextureColorSpace,
+    unix_IVROverlay_IVROverlay_029_GetOverlayTextureColorSpace,
+    unix_IVROverlay_IVROverlay_029_SetOverlayTextureBounds,
+    unix_IVROverlay_IVROverlay_029_GetOverlayTextureBounds,
+    unix_IVROverlay_IVROverlay_029_GetOverlayTransformType,
+    unix_IVROverlay_IVROverlay_029_SetOverlayTransformAbsolute,
+    unix_IVROverlay_IVROverlay_029_GetOverlayTransformAbsolute,
+    unix_IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative,
+    unix_IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative,
+    unix_IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent,
+    unix_IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent,
+    unix_IVROverlay_IVROverlay_029_SetOverlayTransformCursor,
+    unix_IVROverlay_IVROverlay_029_GetOverlayTransformCursor,
+    unix_IVROverlay_IVROverlay_029_SetOverlayTransformProjection,
+    unix_IVROverlay_IVROverlay_029_SetSubviewPosition,
+    unix_IVROverlay_IVROverlay_029_ShowOverlay,
+    unix_IVROverlay_IVROverlay_029_HideOverlay,
+    unix_IVROverlay_IVROverlay_029_IsOverlayVisible,
+    unix_IVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates,
+    unix_IVROverlay_IVROverlay_029_WaitFrameSync,
+    unix_IVROverlay_IVROverlay_029_WaitLatchSync,
+    unix_IVROverlay_IVROverlay_029_PollNextOverlayEvent,
+    unix_IVROverlay_IVROverlay_029_GetOverlayInputMethod,
+    unix_IVROverlay_IVROverlay_029_SetOverlayInputMethod,
+    unix_IVROverlay_IVROverlay_029_GetOverlayMouseScale,
+    unix_IVROverlay_IVROverlay_029_SetOverlayMouseScale,
+    unix_IVROverlay_IVROverlay_029_ComputeOverlayIntersection,
+    unix_IVROverlay_IVROverlay_029_IsHoverTargetOverlay,
+    unix_IVROverlay_IVROverlay_029_SetOverlayIntersectionMask,
+    unix_IVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration,
+    unix_IVROverlay_IVROverlay_029_SetOverlayCursor,
+    unix_IVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride,
+    unix_IVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride,
+    unix_IVROverlay_IVROverlay_029_SetOverlayTexture,
+    unix_IVROverlay_IVROverlay_029_ClearOverlayTexture,
+    unix_IVROverlay_IVROverlay_029_SetOverlayRaw,
+    unix_IVROverlay_IVROverlay_029_SetOverlayFromFile,
+    unix_IVROverlay_IVROverlay_029_GetOverlayTexture,
+    unix_IVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle,
+    unix_IVROverlay_IVROverlay_029_GetOverlayTextureSize,
+    unix_IVROverlay_IVROverlay_029_GetOverlayLatchedTexture,
+    unix_IVROverlay_IVROverlay_029_CreateDashboardOverlay,
+    unix_IVROverlay_IVROverlay_029_IsDashboardVisible,
+    unix_IVROverlay_IVROverlay_029_IsActiveDashboardOverlay,
+    unix_IVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess,
+    unix_IVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess,
+    unix_IVROverlay_IVROverlay_029_ShowDashboard,
+    unix_IVROverlay_IVROverlay_029_GetPrimaryDashboardDevice,
+    unix_IVROverlay_IVROverlay_029_ShowKeyboard,
+    unix_IVROverlay_IVROverlay_029_ShowKeyboardForOverlay,
+    unix_IVROverlay_IVROverlay_029_GetKeyboardText,
+    unix_IVROverlay_IVROverlay_029_HideKeyboard,
+    unix_IVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute,
+    unix_IVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay,
+    unix_IVROverlay_IVROverlay_029_ShowMessageOverlay,
+    unix_IVROverlay_IVROverlay_029_CloseMessageOverlay,
     unix_IVRRenderModels_IVRRenderModels_001_LoadRenderModel,
     unix_IVRRenderModels_IVRRenderModels_001_FreeRenderModel,
     unix_IVRRenderModels_IVRRenderModels_001_GetRenderModelName,
@@ -68137,6 +70662,8 @@ enum unix_funcs
     unix_IVRRenderModels_IVRRenderModels_006_GetRenderModelErrorNameFromEnum,
     unix_IVRResources_IVRResources_001_LoadSharedResource,
     unix_IVRResources_IVRResources_001_GetResourceFullPath,
+    unix_IVRRuntimeInformation_IVRRuntimeInformation_001_GetRequestedVulkanInstanceExtensions,
+    unix_IVRRuntimeInformation_IVRRuntimeInformation_001_GetRequestedVulkanDeviceExtensions,
     unix_IVRScreenshots_IVRScreenshots_001_RequestScreenshot,
     unix_IVRScreenshots_IVRScreenshots_001_HookScreenshot,
     unix_IVRScreenshots_IVRScreenshots_001_GetScreenshotPropertyType,

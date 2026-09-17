@@ -29120,6 +29120,1428 @@ void destroy_winIVROverlay_IVROverlay_028_FnTable(struct w_iface *object)
     HeapFree(GetProcessHeap(), 0, object);
 }
 
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_FindOverlay, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_CreateOverlay, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_CreateSubviewOverlay, 24)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_DestroyOverlay, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayKey, 24)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayName, 24)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayName, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayImageData, 28)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum, 8)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayRenderingPid, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayRenderingPid, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayFlag, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayFlag, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayFlags, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayColor, 24)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayColor, 24)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayAlpha, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayAlpha, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayTexelAspect, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayTexelAspect, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlaySortOrder, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlaySortOrder, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayWidthInMeters, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayWidthInMeters, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayCurvature, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayCurvature, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayPreCurvePitch, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayPreCurvePitch, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayTextureColorSpace, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayTextureColorSpace, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayTextureBounds, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayTextureBounds, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayTransformType, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayTransformAbsolute, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayTransformAbsolute, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent, 24)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayTransformCursor, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayTransformCursor, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayTransformProjection, 28)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetSubviewPosition, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_ShowOverlay, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_HideOverlay, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_IsOverlayVisible, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates, 28)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_WaitFrameSync, 8)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_WaitLatchSync, 8)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_PollNextOverlayEvent, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayInputMethod, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayInputMethod, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayMouseScale, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayMouseScale, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_ComputeOverlayIntersection, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_IsHoverTargetOverlay, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayIntersectionMask, 24)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration, 24)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayCursor, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayTexture, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_ClearOverlayTexture, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayRaw, 28)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetOverlayFromFile, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayTexture, 44)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayTextureSize, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetOverlayLatchedTexture, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_CreateDashboardOverlay, 20)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_IsDashboardVisible, 4)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_IsActiveDashboardOverlay, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess, 16)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_ShowDashboard, 8)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetPrimaryDashboardDevice, 4)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_ShowKeyboard, 36)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_ShowKeyboardForOverlay, 44)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_GetKeyboardText, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_HideKeyboard, 4)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute, 12)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay, 28)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_ShowMessageOverlay, 28)
+DEFINE_THISCALL_WRAPPER(winIVROverlay_IVROverlay_029_CloseMessageOverlay, 4)
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_FindOverlay(struct w_iface *_this, const char *pchOverlayKey, uint64_t *pOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_FindOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchOverlayKey = pchOverlayKey,
+        .pOverlayHandle = pOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_FindOverlay, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_CreateOverlay(struct w_iface *_this, const char *pchOverlayKey, const char *pchOverlayName, uint64_t *pOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_CreateOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchOverlayKey = pchOverlayKey,
+        .pchOverlayName = pchOverlayName,
+        .pOverlayHandle = pOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_CreateOverlay, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_CreateSubviewOverlay(struct w_iface *_this, uint64_t parentOverlayHandle, const char *pchSubviewOverlayKey, const char *pchSubviewOverlayName, uint64_t *pSubviewOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_CreateSubviewOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .parentOverlayHandle = parentOverlayHandle,
+        .pchSubviewOverlayKey = pchSubviewOverlayKey,
+        .pchSubviewOverlayName = pchSubviewOverlayName,
+        .pSubviewOverlayHandle = pSubviewOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_CreateSubviewOverlay, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_DestroyOverlay(struct w_iface *_this, uint64_t ulOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_DestroyOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_DestroyOverlay, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayKey(struct w_iface *_this, uint64_t ulOverlayHandle, char *pchValue, uint32_t unBufferSize, uint32_t *pError)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayKey_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pchValue = pchValue,
+        .unBufferSize = unBufferSize,
+        .pError = pError,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayKey, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayName(struct w_iface *_this, uint64_t ulOverlayHandle, char *pchValue, uint32_t unBufferSize, uint32_t *pError)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayName_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pchValue = pchValue,
+        .unBufferSize = unBufferSize,
+        .pError = pError,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayName, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayName(struct w_iface *_this, uint64_t ulOverlayHandle, const char *pchName)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayName_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pchName = pchName,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayName, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayImageData(struct w_iface *_this, uint64_t ulOverlayHandle, void *pvBuffer, uint32_t unBufferSize, uint32_t *punWidth, uint32_t *punHeight)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayImageData_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pvBuffer = pvBuffer,
+        .unBufferSize = unBufferSize,
+        .punWidth = punWidth,
+        .punHeight = punHeight,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayImageData, &params );
+    return params._ret;
+}
+
+const char * __thiscall winIVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum(struct w_iface *_this, uint32_t error)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum_params params =
+    {
+        .u_iface = _this->u_iface,
+        .error = error,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum, &params );
+    return get_unix_buffer( params._ret );
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayRenderingPid(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t unPID)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayRenderingPid_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .unPID = unPID,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayRenderingPid, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayRenderingPid(struct w_iface *_this, uint64_t ulOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayRenderingPid_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayRenderingPid, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayFlag(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t eOverlayFlag, int8_t bEnabled)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayFlag_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .eOverlayFlag = eOverlayFlag,
+        .bEnabled = bEnabled,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayFlag, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayFlag(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t eOverlayFlag, int8_t *pbEnabled)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayFlag_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .eOverlayFlag = eOverlayFlag,
+        .pbEnabled = pbEnabled,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayFlag, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayFlags(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t *pFlags)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayFlags_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pFlags = pFlags,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayFlags, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayColor(struct w_iface *_this, uint64_t ulOverlayHandle, float fRed, float fGreen, float fBlue)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayColor_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .fRed = fRed,
+        .fGreen = fGreen,
+        .fBlue = fBlue,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayColor, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayColor(struct w_iface *_this, uint64_t ulOverlayHandle, float *pfRed, float *pfGreen, float *pfBlue)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayColor_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pfRed = pfRed,
+        .pfGreen = pfGreen,
+        .pfBlue = pfBlue,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayColor, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayAlpha(struct w_iface *_this, uint64_t ulOverlayHandle, float fAlpha)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayAlpha_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .fAlpha = fAlpha,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayAlpha, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayAlpha(struct w_iface *_this, uint64_t ulOverlayHandle, float *pfAlpha)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayAlpha_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pfAlpha = pfAlpha,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayAlpha, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayTexelAspect(struct w_iface *_this, uint64_t ulOverlayHandle, float fTexelAspect)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayTexelAspect_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .fTexelAspect = fTexelAspect,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayTexelAspect, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayTexelAspect(struct w_iface *_this, uint64_t ulOverlayHandle, float *pfTexelAspect)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayTexelAspect_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pfTexelAspect = pfTexelAspect,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayTexelAspect, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlaySortOrder(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t unSortOrder)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlaySortOrder_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .unSortOrder = unSortOrder,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlaySortOrder, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlaySortOrder(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t *punSortOrder)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlaySortOrder_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .punSortOrder = punSortOrder,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlaySortOrder, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayWidthInMeters(struct w_iface *_this, uint64_t ulOverlayHandle, float fWidthInMeters)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayWidthInMeters_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .fWidthInMeters = fWidthInMeters,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayWidthInMeters, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayWidthInMeters(struct w_iface *_this, uint64_t ulOverlayHandle, float *pfWidthInMeters)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayWidthInMeters_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pfWidthInMeters = pfWidthInMeters,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayWidthInMeters, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayCurvature(struct w_iface *_this, uint64_t ulOverlayHandle, float fCurvature)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayCurvature_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .fCurvature = fCurvature,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayCurvature, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayCurvature(struct w_iface *_this, uint64_t ulOverlayHandle, float *pfCurvature)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayCurvature_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pfCurvature = pfCurvature,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayCurvature, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayPreCurvePitch(struct w_iface *_this, uint64_t ulOverlayHandle, float fRadians)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayPreCurvePitch_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .fRadians = fRadians,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayPreCurvePitch, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayPreCurvePitch(struct w_iface *_this, uint64_t ulOverlayHandle, float *pfRadians)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayPreCurvePitch_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pfRadians = pfRadians,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayPreCurvePitch, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayTextureColorSpace(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t eTextureColorSpace)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayTextureColorSpace_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .eTextureColorSpace = eTextureColorSpace,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayTextureColorSpace, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayTextureColorSpace(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t *peTextureColorSpace)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayTextureColorSpace_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .peTextureColorSpace = peTextureColorSpace,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayTextureColorSpace, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayTextureBounds(struct w_iface *_this, uint64_t ulOverlayHandle, const VRTextureBounds_t *pOverlayTextureBounds)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayTextureBounds_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pOverlayTextureBounds = pOverlayTextureBounds,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayTextureBounds, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayTextureBounds(struct w_iface *_this, uint64_t ulOverlayHandle, VRTextureBounds_t *pOverlayTextureBounds)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayTextureBounds_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pOverlayTextureBounds = pOverlayTextureBounds,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayTextureBounds, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayTransformType(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t *peTransformType)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayTransformType_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .peTransformType = peTransformType,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayTransformType, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayTransformAbsolute(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t eTrackingOrigin, const HmdMatrix34_t *pmatTrackingOriginToOverlayTransform)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayTransformAbsolute_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .eTrackingOrigin = eTrackingOrigin,
+        .pmatTrackingOriginToOverlayTransform = pmatTrackingOriginToOverlayTransform,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayTransformAbsolute, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayTransformAbsolute(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t *peTrackingOrigin, HmdMatrix34_t *pmatTrackingOriginToOverlayTransform)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayTransformAbsolute_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .peTrackingOrigin = peTrackingOrigin,
+        .pmatTrackingOriginToOverlayTransform = pmatTrackingOriginToOverlayTransform,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayTransformAbsolute, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t unTrackedDevice, const HmdMatrix34_t *pmatTrackedDeviceToOverlayTransform)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .unTrackedDevice = unTrackedDevice,
+        .pmatTrackedDeviceToOverlayTransform = pmatTrackedDeviceToOverlayTransform,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t *punTrackedDevice, HmdMatrix34_t *pmatTrackedDeviceToOverlayTransform)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .punTrackedDevice = punTrackedDevice,
+        .pmatTrackedDeviceToOverlayTransform = pmatTrackedDeviceToOverlayTransform,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t unDeviceIndex, const char *pchComponentName)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .unDeviceIndex = unDeviceIndex,
+        .pchComponentName = pchComponentName,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t *punDeviceIndex, char *pchComponentName, uint32_t unComponentNameSize)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .punDeviceIndex = punDeviceIndex,
+        .pchComponentName = pchComponentName,
+        .unComponentNameSize = unComponentNameSize,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayTransformCursor(struct w_iface *_this, uint64_t ulCursorOverlayHandle, const HmdVector2_t *pvHotspot)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayTransformCursor_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulCursorOverlayHandle = ulCursorOverlayHandle,
+        .pvHotspot = pvHotspot,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayTransformCursor, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayTransformCursor(struct w_iface *_this, uint64_t ulOverlayHandle, HmdVector2_t *pvHotspot)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayTransformCursor_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pvHotspot = pvHotspot,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayTransformCursor, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayTransformProjection(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t eTrackingOrigin, const HmdMatrix34_t *pmatTrackingOriginToOverlayTransform, const VROverlayProjection_t *pProjection, uint32_t eEye)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayTransformProjection_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .eTrackingOrigin = eTrackingOrigin,
+        .pmatTrackingOriginToOverlayTransform = pmatTrackingOriginToOverlayTransform,
+        .pProjection = pProjection,
+        .eEye = eEye,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayTransformProjection, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetSubviewPosition(struct w_iface *_this, uint64_t ulOverlayHandle, float fX, float fY)
+{
+    struct IVROverlay_IVROverlay_029_SetSubviewPosition_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .fX = fX,
+        .fY = fY,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetSubviewPosition, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_ShowOverlay(struct w_iface *_this, uint64_t ulOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_ShowOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_ShowOverlay, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_HideOverlay(struct w_iface *_this, uint64_t ulOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_HideOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_HideOverlay, &params );
+    return params._ret;
+}
+
+int8_t __thiscall winIVROverlay_IVROverlay_029_IsOverlayVisible(struct w_iface *_this, uint64_t ulOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_IsOverlayVisible_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_IsOverlayVisible, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t eTrackingOrigin, HmdVector2_t coordinatesInOverlay, HmdMatrix34_t *pmatTransform)
+{
+    struct IVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .eTrackingOrigin = eTrackingOrigin,
+        .coordinatesInOverlay = coordinatesInOverlay,
+        .pmatTransform = pmatTransform,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_WaitFrameSync(struct w_iface *_this, uint32_t nTimeoutMs)
+{
+    struct IVROverlay_IVROverlay_029_WaitFrameSync_params params =
+    {
+        .u_iface = _this->u_iface,
+        .nTimeoutMs = nTimeoutMs,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_WaitFrameSync, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_WaitLatchSync(struct w_iface *_this, uint32_t nTimeoutMs)
+{
+    struct IVROverlay_IVROverlay_029_WaitLatchSync_params params =
+    {
+        .u_iface = _this->u_iface,
+        .nTimeoutMs = nTimeoutMs,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_WaitLatchSync, &params );
+    return params._ret;
+}
+
+int8_t __thiscall winIVROverlay_IVROverlay_029_PollNextOverlayEvent(struct w_iface *_this, uint64_t ulOverlayHandle, w_VREvent_t_2184 *pEvent, uint32_t uncbVREvent)
+{
+    w_VREvent_t_2184 w_pEvent;
+    struct IVROverlay_IVROverlay_029_PollNextOverlayEvent_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pEvent = pEvent ? &w_pEvent : NULL,
+        .uncbVREvent = uncbVREvent,
+    };
+    TRACE("%p\n", _this);
+    uncbVREvent = min( uncbVREvent, sizeof(w_pEvent) );
+    if (pEvent) memcpy( &w_pEvent, pEvent, uncbVREvent );
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_PollNextOverlayEvent, &params );
+    if (pEvent) memcpy( pEvent, &w_pEvent, uncbVREvent );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayInputMethod(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t *peInputMethod)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayInputMethod_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .peInputMethod = peInputMethod,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayInputMethod, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayInputMethod(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t eInputMethod)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayInputMethod_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .eInputMethod = eInputMethod,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayInputMethod, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayMouseScale(struct w_iface *_this, uint64_t ulOverlayHandle, HmdVector2_t *pvecMouseScale)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayMouseScale_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pvecMouseScale = pvecMouseScale,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayMouseScale, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayMouseScale(struct w_iface *_this, uint64_t ulOverlayHandle, const HmdVector2_t *pvecMouseScale)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayMouseScale_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pvecMouseScale = pvecMouseScale,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayMouseScale, &params );
+    return params._ret;
+}
+
+int8_t __thiscall winIVROverlay_IVROverlay_029_ComputeOverlayIntersection(struct w_iface *_this, uint64_t ulOverlayHandle, const VROverlayIntersectionParams_t *pParams, VROverlayIntersectionResults_t *pResults)
+{
+    struct IVROverlay_IVROverlay_029_ComputeOverlayIntersection_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pParams = pParams,
+        .pResults = pResults,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_ComputeOverlayIntersection, &params );
+    return params._ret;
+}
+
+int8_t __thiscall winIVROverlay_IVROverlay_029_IsHoverTargetOverlay(struct w_iface *_this, uint64_t ulOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_IsHoverTargetOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_IsHoverTargetOverlay, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayIntersectionMask(struct w_iface *_this, uint64_t ulOverlayHandle, VROverlayIntersectionMaskPrimitive_t *pMaskPrimitives, uint32_t unNumMaskPrimitives, uint32_t unPrimitiveSize)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayIntersectionMask_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pMaskPrimitives = pMaskPrimitives,
+        .unNumMaskPrimitives = unNumMaskPrimitives,
+        .unPrimitiveSize = unPrimitiveSize,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayIntersectionMask, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration(struct w_iface *_this, uint64_t ulOverlayHandle, float fDurationSeconds, float fFrequency, float fAmplitude)
+{
+    struct IVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .fDurationSeconds = fDurationSeconds,
+        .fFrequency = fFrequency,
+        .fAmplitude = fAmplitude,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayCursor(struct w_iface *_this, uint64_t ulOverlayHandle, uint64_t ulCursorHandle)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayCursor_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .ulCursorHandle = ulCursorHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayCursor, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride(struct w_iface *_this, uint64_t ulOverlayHandle, const HmdVector2_t *pvCursor)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pvCursor = pvCursor,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride(struct w_iface *_this, uint64_t ulOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride, &params );
+    return params._ret;
+}
+
+extern uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayTexture(struct w_iface *_this, uint64_t ulOverlayHandle, const w_Texture_t *pTexture);
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_ClearOverlayTexture(struct w_iface *_this, uint64_t ulOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_ClearOverlayTexture_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_ClearOverlayTexture, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayRaw(struct w_iface *_this, uint64_t ulOverlayHandle, void *pvBuffer, uint32_t unWidth, uint32_t unHeight, uint32_t unBytesPerPixel)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayRaw_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pvBuffer = pvBuffer,
+        .unWidth = unWidth,
+        .unHeight = unHeight,
+        .unBytesPerPixel = unBytesPerPixel,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayRaw, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetOverlayFromFile(struct w_iface *_this, uint64_t ulOverlayHandle, const char *pchFilePath)
+{
+    struct IVROverlay_IVROverlay_029_SetOverlayFromFile_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pchFilePath = pchFilePath,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetOverlayFromFile, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayTexture(struct w_iface *_this, uint64_t ulOverlayHandle, void **pNativeTextureHandle, void *pNativeTextureRef, uint32_t *pWidth, uint32_t *pHeight, uint32_t *pNativeFormat, uint32_t *pAPIType, uint32_t *pColorSpace, VRTextureBounds_t *pTextureBounds)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayTexture_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pNativeTextureHandle = pNativeTextureHandle,
+        .pNativeTextureRef = pNativeTextureRef,
+        .pWidth = pWidth,
+        .pHeight = pHeight,
+        .pNativeFormat = pNativeFormat,
+        .pAPIType = pAPIType,
+        .pColorSpace = pColorSpace,
+        .pTextureBounds = pTextureBounds,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayTexture, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle(struct w_iface *_this, uint64_t ulOverlayHandle, void *pNativeTextureHandle)
+{
+    struct IVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pNativeTextureHandle = pNativeTextureHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayTextureSize(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t *pWidth, uint32_t *pHeight)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayTextureSize_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pWidth = pWidth,
+        .pHeight = pHeight,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayTextureSize, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetOverlayLatchedTexture(struct w_iface *_this, uint64_t ulOverlayHandle, uint64_t *pSharedHandle)
+{
+    struct IVROverlay_IVROverlay_029_GetOverlayLatchedTexture_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .pSharedHandle = pSharedHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetOverlayLatchedTexture, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_CreateDashboardOverlay(struct w_iface *_this, const char *pchOverlayKey, const char *pchOverlayFriendlyName, uint64_t *pMainHandle, uint64_t *pThumbnailHandle)
+{
+    struct IVROverlay_IVROverlay_029_CreateDashboardOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchOverlayKey = pchOverlayKey,
+        .pchOverlayFriendlyName = pchOverlayFriendlyName,
+        .pMainHandle = pMainHandle,
+        .pThumbnailHandle = pThumbnailHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_CreateDashboardOverlay, &params );
+    return params._ret;
+}
+
+int8_t __thiscall winIVROverlay_IVROverlay_029_IsDashboardVisible(struct w_iface *_this)
+{
+    struct IVROverlay_IVROverlay_029_IsDashboardVisible_params params =
+    {
+        .u_iface = _this->u_iface,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_IsDashboardVisible, &params );
+    return params._ret;
+}
+
+int8_t __thiscall winIVROverlay_IVROverlay_029_IsActiveDashboardOverlay(struct w_iface *_this, uint64_t ulOverlayHandle)
+{
+    struct IVROverlay_IVROverlay_029_IsActiveDashboardOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_IsActiveDashboardOverlay, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t unProcessId)
+{
+    struct IVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .unProcessId = unProcessId,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t *punProcessId)
+{
+    struct IVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .punProcessId = punProcessId,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess, &params );
+    return params._ret;
+}
+
+void __thiscall winIVROverlay_IVROverlay_029_ShowDashboard(struct w_iface *_this, const char *pchOverlayToShow)
+{
+    struct IVROverlay_IVROverlay_029_ShowDashboard_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchOverlayToShow = pchOverlayToShow,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_ShowDashboard, &params );
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetPrimaryDashboardDevice(struct w_iface *_this)
+{
+    struct IVROverlay_IVROverlay_029_GetPrimaryDashboardDevice_params params =
+    {
+        .u_iface = _this->u_iface,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetPrimaryDashboardDevice, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_ShowKeyboard(struct w_iface *_this, uint32_t eInputMode, uint32_t eLineInputMode, uint32_t unFlags, const char *pchDescription, uint32_t unCharMax, const char *pchExistingText, uint64_t uUserValue)
+{
+    struct IVROverlay_IVROverlay_029_ShowKeyboard_params params =
+    {
+        .u_iface = _this->u_iface,
+        .eInputMode = eInputMode,
+        .eLineInputMode = eLineInputMode,
+        .unFlags = unFlags,
+        .pchDescription = pchDescription,
+        .unCharMax = unCharMax,
+        .pchExistingText = pchExistingText,
+        .uUserValue = uUserValue,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_ShowKeyboard, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_ShowKeyboardForOverlay(struct w_iface *_this, uint64_t ulOverlayHandle, uint32_t eInputMode, uint32_t eLineInputMode, uint32_t unFlags, const char *pchDescription, uint32_t unCharMax, const char *pchExistingText, uint64_t uUserValue)
+{
+    struct IVROverlay_IVROverlay_029_ShowKeyboardForOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .eInputMode = eInputMode,
+        .eLineInputMode = eLineInputMode,
+        .unFlags = unFlags,
+        .pchDescription = pchDescription,
+        .unCharMax = unCharMax,
+        .pchExistingText = pchExistingText,
+        .uUserValue = uUserValue,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_ShowKeyboardForOverlay, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_GetKeyboardText(struct w_iface *_this, char *pchText, uint32_t cchText)
+{
+    struct IVROverlay_IVROverlay_029_GetKeyboardText_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchText = pchText,
+        .cchText = cchText,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_GetKeyboardText, &params );
+    return params._ret;
+}
+
+void __thiscall winIVROverlay_IVROverlay_029_HideKeyboard(struct w_iface *_this)
+{
+    struct IVROverlay_IVROverlay_029_HideKeyboard_params params =
+    {
+        .u_iface = _this->u_iface,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_HideKeyboard, &params );
+}
+
+void __thiscall winIVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute(struct w_iface *_this, uint32_t eTrackingOrigin, const HmdMatrix34_t *pmatTrackingOriginToKeyboardTransform)
+{
+    struct IVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute_params params =
+    {
+        .u_iface = _this->u_iface,
+        .eTrackingOrigin = eTrackingOrigin,
+        .pmatTrackingOriginToKeyboardTransform = pmatTrackingOriginToKeyboardTransform,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute, &params );
+}
+
+void __thiscall winIVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay(struct w_iface *_this, uint64_t ulOverlayHandle, HmdRect2_t avoidRect)
+{
+    struct IVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulOverlayHandle = ulOverlayHandle,
+        .avoidRect = avoidRect,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay, &params );
+}
+
+uint32_t __thiscall winIVROverlay_IVROverlay_029_ShowMessageOverlay(struct w_iface *_this, const char *pchText, const char *pchCaption, const char *pchButton0Text, const char *pchButton1Text, const char *pchButton2Text, const char *pchButton3Text)
+{
+    struct IVROverlay_IVROverlay_029_ShowMessageOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchText = pchText,
+        .pchCaption = pchCaption,
+        .pchButton0Text = pchButton0Text,
+        .pchButton1Text = pchButton1Text,
+        .pchButton2Text = pchButton2Text,
+        .pchButton3Text = pchButton3Text,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_ShowMessageOverlay, &params );
+    return params._ret;
+}
+
+void __thiscall winIVROverlay_IVROverlay_029_CloseMessageOverlay(struct w_iface *_this)
+{
+    struct IVROverlay_IVROverlay_029_CloseMessageOverlay_params params =
+    {
+        .u_iface = _this->u_iface,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVROverlay_IVROverlay_029_CloseMessageOverlay, &params );
+}
+
+extern vtable_ptr winIVROverlay_IVROverlay_029_vtable;
+
+DEFINE_RTTI_DATA0(winIVROverlay_IVROverlay_029, 0, ".?AVIVROverlay@@")
+
+__ASM_BLOCK_BEGIN(winIVROverlay_IVROverlay_029_vtables)
+    __ASM_VTABLE(winIVROverlay_IVROverlay_029,
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_FindOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_CreateOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_CreateSubviewOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_DestroyOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayKey)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayName)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayName)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayImageData)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayRenderingPid)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayRenderingPid)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayFlag)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayFlag)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayFlags)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayColor)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayColor)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayAlpha)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayAlpha)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayTexelAspect)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayTexelAspect)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlaySortOrder)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlaySortOrder)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayWidthInMeters)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayWidthInMeters)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayCurvature)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayCurvature)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayPreCurvePitch)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayPreCurvePitch)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayTextureColorSpace)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayTextureColorSpace)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayTextureBounds)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayTextureBounds)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayTransformType)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayTransformAbsolute)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayTransformAbsolute)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayTransformCursor)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayTransformCursor)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayTransformProjection)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetSubviewPosition)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_ShowOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_HideOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_IsOverlayVisible)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_WaitFrameSync)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_WaitLatchSync)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_PollNextOverlayEvent)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayInputMethod)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayInputMethod)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayMouseScale)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayMouseScale)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_ComputeOverlayIntersection)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_IsHoverTargetOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayIntersectionMask)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayCursor)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayTexture)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_ClearOverlayTexture)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayRaw)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetOverlayFromFile)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayTexture)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayTextureSize)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetOverlayLatchedTexture)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_CreateDashboardOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_IsDashboardVisible)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_IsActiveDashboardOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_ShowDashboard)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetPrimaryDashboardDevice)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_ShowKeyboard)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_ShowKeyboardForOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_GetKeyboardText)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_HideKeyboard)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_ShowMessageOverlay)
+        VTABLE_ADD_FUNC(winIVROverlay_IVROverlay_029_CloseMessageOverlay)
+    );
+__ASM_BLOCK_END
+
+struct w_iface *create_winIVROverlay_IVROverlay_029( struct u_iface u_iface )
+{
+    struct w_iface *r = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(*r));
+    TRACE("-> %p\n", r);
+    r->vtable = &winIVROverlay_IVROverlay_029_vtable;
+    r->u_iface = u_iface;
+    return r;
+}
+
+void destroy_winIVROverlay_IVROverlay_029(struct w_iface *object)
+{
+    TRACE("%p\n", object);
+    HeapFree(GetProcessHeap(), 0, object);
+}
+
+struct w_iface *create_winIVROverlay_IVROverlay_029_FnTable( struct u_iface u_iface )
+{
+    struct w_iface *r = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(*r));
+    struct thunk *thunks = alloc_thunks(84);
+    struct thunk **vtable = HeapAlloc(GetProcessHeap(), 0, 84 * sizeof(*vtable));
+    int i;
+
+    TRACE("-> %p, vtable %p, thunks %p\n", r, vtable, thunks);
+    init_thunk(&thunks[0], r, winIVROverlay_IVROverlay_029_FindOverlay, 2, FALSE, FALSE);
+    init_thunk(&thunks[1], r, winIVROverlay_IVROverlay_029_CreateOverlay, 3, FALSE, FALSE);
+    init_thunk(&thunks[2], r, winIVROverlay_IVROverlay_029_CreateSubviewOverlay, 4, FALSE, FALSE);
+    init_thunk(&thunks[3], r, winIVROverlay_IVROverlay_029_DestroyOverlay, 1, FALSE, FALSE);
+    init_thunk(&thunks[4], r, winIVROverlay_IVROverlay_029_GetOverlayKey, 4, FALSE, FALSE);
+    init_thunk(&thunks[5], r, winIVROverlay_IVROverlay_029_GetOverlayName, 4, FALSE, FALSE);
+    init_thunk(&thunks[6], r, winIVROverlay_IVROverlay_029_SetOverlayName, 2, FALSE, FALSE);
+    init_thunk(&thunks[7], r, winIVROverlay_IVROverlay_029_GetOverlayImageData, 5, FALSE, FALSE);
+    init_thunk(&thunks[8], r, winIVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum, 1, FALSE, FALSE);
+    init_thunk(&thunks[9], r, winIVROverlay_IVROverlay_029_SetOverlayRenderingPid, 2, FALSE, FALSE);
+    init_thunk(&thunks[10], r, winIVROverlay_IVROverlay_029_GetOverlayRenderingPid, 1, FALSE, FALSE);
+    init_thunk(&thunks[11], r, winIVROverlay_IVROverlay_029_SetOverlayFlag, 3, FALSE, FALSE);
+    init_thunk(&thunks[12], r, winIVROverlay_IVROverlay_029_GetOverlayFlag, 3, FALSE, FALSE);
+    init_thunk(&thunks[13], r, winIVROverlay_IVROverlay_029_GetOverlayFlags, 2, FALSE, FALSE);
+    init_thunk(&thunks[14], r, winIVROverlay_IVROverlay_029_SetOverlayColor, 4, TRUE, TRUE);
+    init_thunk(&thunks[15], r, winIVROverlay_IVROverlay_029_GetOverlayColor, 4, FALSE, FALSE);
+    init_thunk(&thunks[16], r, winIVROverlay_IVROverlay_029_SetOverlayAlpha, 2, TRUE, FALSE);
+    init_thunk(&thunks[17], r, winIVROverlay_IVROverlay_029_GetOverlayAlpha, 2, FALSE, FALSE);
+    init_thunk(&thunks[18], r, winIVROverlay_IVROverlay_029_SetOverlayTexelAspect, 2, TRUE, FALSE);
+    init_thunk(&thunks[19], r, winIVROverlay_IVROverlay_029_GetOverlayTexelAspect, 2, FALSE, FALSE);
+    init_thunk(&thunks[20], r, winIVROverlay_IVROverlay_029_SetOverlaySortOrder, 2, FALSE, FALSE);
+    init_thunk(&thunks[21], r, winIVROverlay_IVROverlay_029_GetOverlaySortOrder, 2, FALSE, FALSE);
+    init_thunk(&thunks[22], r, winIVROverlay_IVROverlay_029_SetOverlayWidthInMeters, 2, TRUE, FALSE);
+    init_thunk(&thunks[23], r, winIVROverlay_IVROverlay_029_GetOverlayWidthInMeters, 2, FALSE, FALSE);
+    init_thunk(&thunks[24], r, winIVROverlay_IVROverlay_029_SetOverlayCurvature, 2, TRUE, FALSE);
+    init_thunk(&thunks[25], r, winIVROverlay_IVROverlay_029_GetOverlayCurvature, 2, FALSE, FALSE);
+    init_thunk(&thunks[26], r, winIVROverlay_IVROverlay_029_SetOverlayPreCurvePitch, 2, TRUE, FALSE);
+    init_thunk(&thunks[27], r, winIVROverlay_IVROverlay_029_GetOverlayPreCurvePitch, 2, FALSE, FALSE);
+    init_thunk(&thunks[28], r, winIVROverlay_IVROverlay_029_SetOverlayTextureColorSpace, 2, FALSE, FALSE);
+    init_thunk(&thunks[29], r, winIVROverlay_IVROverlay_029_GetOverlayTextureColorSpace, 2, FALSE, FALSE);
+    init_thunk(&thunks[30], r, winIVROverlay_IVROverlay_029_SetOverlayTextureBounds, 2, FALSE, FALSE);
+    init_thunk(&thunks[31], r, winIVROverlay_IVROverlay_029_GetOverlayTextureBounds, 2, FALSE, FALSE);
+    init_thunk(&thunks[32], r, winIVROverlay_IVROverlay_029_GetOverlayTransformType, 2, FALSE, FALSE);
+    init_thunk(&thunks[33], r, winIVROverlay_IVROverlay_029_SetOverlayTransformAbsolute, 3, FALSE, FALSE);
+    init_thunk(&thunks[34], r, winIVROverlay_IVROverlay_029_GetOverlayTransformAbsolute, 3, FALSE, FALSE);
+    init_thunk(&thunks[35], r, winIVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative, 3, FALSE, FALSE);
+    init_thunk(&thunks[36], r, winIVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative, 3, FALSE, FALSE);
+    init_thunk(&thunks[37], r, winIVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent, 3, FALSE, FALSE);
+    init_thunk(&thunks[38], r, winIVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent, 4, FALSE, FALSE);
+    init_thunk(&thunks[39], r, winIVROverlay_IVROverlay_029_SetOverlayTransformCursor, 2, FALSE, FALSE);
+    init_thunk(&thunks[40], r, winIVROverlay_IVROverlay_029_GetOverlayTransformCursor, 2, FALSE, FALSE);
+    init_thunk(&thunks[41], r, winIVROverlay_IVROverlay_029_SetOverlayTransformProjection, 5, FALSE, FALSE);
+    init_thunk(&thunks[42], r, winIVROverlay_IVROverlay_029_SetSubviewPosition, 3, TRUE, FALSE);
+    init_thunk(&thunks[43], r, winIVROverlay_IVROverlay_029_ShowOverlay, 1, FALSE, FALSE);
+    init_thunk(&thunks[44], r, winIVROverlay_IVROverlay_029_HideOverlay, 1, FALSE, FALSE);
+    init_thunk(&thunks[45], r, winIVROverlay_IVROverlay_029_IsOverlayVisible, 1, FALSE, FALSE);
+    init_thunk(&thunks[46], r, winIVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates, 4, FALSE, FALSE);
+    init_thunk(&thunks[47], r, winIVROverlay_IVROverlay_029_WaitFrameSync, 1, FALSE, FALSE);
+    init_thunk(&thunks[48], r, winIVROverlay_IVROverlay_029_WaitLatchSync, 1, FALSE, FALSE);
+    init_thunk(&thunks[49], r, winIVROverlay_IVROverlay_029_PollNextOverlayEvent, 3, FALSE, FALSE);
+    init_thunk(&thunks[50], r, winIVROverlay_IVROverlay_029_GetOverlayInputMethod, 2, FALSE, FALSE);
+    init_thunk(&thunks[51], r, winIVROverlay_IVROverlay_029_SetOverlayInputMethod, 2, FALSE, FALSE);
+    init_thunk(&thunks[52], r, winIVROverlay_IVROverlay_029_GetOverlayMouseScale, 2, FALSE, FALSE);
+    init_thunk(&thunks[53], r, winIVROverlay_IVROverlay_029_SetOverlayMouseScale, 2, FALSE, FALSE);
+    init_thunk(&thunks[54], r, winIVROverlay_IVROverlay_029_ComputeOverlayIntersection, 3, FALSE, FALSE);
+    init_thunk(&thunks[55], r, winIVROverlay_IVROverlay_029_IsHoverTargetOverlay, 1, FALSE, FALSE);
+    init_thunk(&thunks[56], r, winIVROverlay_IVROverlay_029_SetOverlayIntersectionMask, 4, FALSE, FALSE);
+    init_thunk(&thunks[57], r, winIVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration, 4, TRUE, TRUE);
+    init_thunk(&thunks[58], r, winIVROverlay_IVROverlay_029_SetOverlayCursor, 2, FALSE, FALSE);
+    init_thunk(&thunks[59], r, winIVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride, 2, FALSE, FALSE);
+    init_thunk(&thunks[60], r, winIVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride, 1, FALSE, FALSE);
+    init_thunk(&thunks[61], r, winIVROverlay_IVROverlay_029_SetOverlayTexture, 2, FALSE, FALSE);
+    init_thunk(&thunks[62], r, winIVROverlay_IVROverlay_029_ClearOverlayTexture, 1, FALSE, FALSE);
+    init_thunk(&thunks[63], r, winIVROverlay_IVROverlay_029_SetOverlayRaw, 5, FALSE, FALSE);
+    init_thunk(&thunks[64], r, winIVROverlay_IVROverlay_029_SetOverlayFromFile, 2, FALSE, FALSE);
+    init_thunk(&thunks[65], r, winIVROverlay_IVROverlay_029_GetOverlayTexture, 9, FALSE, FALSE);
+    init_thunk(&thunks[66], r, winIVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle, 2, FALSE, FALSE);
+    init_thunk(&thunks[67], r, winIVROverlay_IVROverlay_029_GetOverlayTextureSize, 3, FALSE, FALSE);
+    init_thunk(&thunks[68], r, winIVROverlay_IVROverlay_029_GetOverlayLatchedTexture, 2, FALSE, FALSE);
+    init_thunk(&thunks[69], r, winIVROverlay_IVROverlay_029_CreateDashboardOverlay, 4, FALSE, FALSE);
+    init_thunk(&thunks[70], r, winIVROverlay_IVROverlay_029_IsDashboardVisible, 0, FALSE, FALSE);
+    init_thunk(&thunks[71], r, winIVROverlay_IVROverlay_029_IsActiveDashboardOverlay, 1, FALSE, FALSE);
+    init_thunk(&thunks[72], r, winIVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess, 2, FALSE, FALSE);
+    init_thunk(&thunks[73], r, winIVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess, 2, FALSE, FALSE);
+    init_thunk(&thunks[74], r, winIVROverlay_IVROverlay_029_ShowDashboard, 1, FALSE, FALSE);
+    init_thunk(&thunks[75], r, winIVROverlay_IVROverlay_029_GetPrimaryDashboardDevice, 0, FALSE, FALSE);
+    init_thunk(&thunks[76], r, winIVROverlay_IVROverlay_029_ShowKeyboard, 7, FALSE, FALSE);
+    init_thunk(&thunks[77], r, winIVROverlay_IVROverlay_029_ShowKeyboardForOverlay, 8, FALSE, FALSE);
+    init_thunk(&thunks[78], r, winIVROverlay_IVROverlay_029_GetKeyboardText, 2, FALSE, FALSE);
+    init_thunk(&thunks[79], r, winIVROverlay_IVROverlay_029_HideKeyboard, 0, FALSE, FALSE);
+    init_thunk(&thunks[80], r, winIVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute, 2, FALSE, FALSE);
+    init_thunk(&thunks[81], r, winIVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay, 2, FALSE, FALSE);
+    init_thunk(&thunks[82], r, winIVROverlay_IVROverlay_029_ShowMessageOverlay, 6, FALSE, FALSE);
+    init_thunk(&thunks[83], r, winIVROverlay_IVROverlay_029_CloseMessageOverlay, 0, FALSE, FALSE);
+    for (i = 0; i < 84; i++)
+        vtable[i] = &thunks[i];
+    r->u_iface = u_iface;
+    r->vtable = (void *)vtable;
+    return r;
+}
+
+void destroy_winIVROverlay_IVROverlay_029_FnTable(struct w_iface *object)
+{
+    TRACE("%p\n", object);
+    VirtualFree(object->vtable[0], 0, MEM_RELEASE);
+    HeapFree(GetProcessHeap(), 0, object->vtable);
+    HeapFree(GetProcessHeap(), 0, object);
+}
+
 void init_winIVROverlay_rtti( char *base )
 {
 #if defined(__x86_64__) || defined(__aarch64__)
@@ -29148,5 +30570,6 @@ void init_winIVROverlay_rtti( char *base )
     init_winIVROverlay_IVROverlay_026_rtti( base );
     init_winIVROverlay_IVROverlay_027_rtti( base );
     init_winIVROverlay_IVROverlay_028_rtti( base );
+    init_winIVROverlay_IVROverlay_029_rtti( base );
 #endif /* defined(__x86_64__) || defined(__aarch64__) */
 }

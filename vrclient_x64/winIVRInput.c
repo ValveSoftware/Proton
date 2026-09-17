@@ -3220,7 +3220,7 @@ uint32_t __thiscall winIVRInput_IVRInput_011_SetDominantHand(struct w_iface *_th
     return params._ret;
 }
 
-uint32_t __thiscall winIVRInput_IVRInput_011_GetEyeTrackingDataRelativeToNow(struct w_iface *_this, uint64_t action, uint32_t eOrigin, float fPredictedSecondsFromNow, VREyeTrackingData_t *pEyeTrackingData, uint32_t ulEyeTrackingDataSize)
+uint32_t __thiscall winIVRInput_IVRInput_011_GetEyeTrackingDataRelativeToNow(struct w_iface *_this, uint64_t action, uint32_t eOrigin, float fPredictedSecondsFromNow, VREyeTrackingData_t_21214 *pEyeTrackingData, uint32_t ulEyeTrackingDataSize)
 {
     struct IVRInput_IVRInput_011_GetEyeTrackingDataRelativeToNow_params params =
     {
@@ -3236,7 +3236,7 @@ uint32_t __thiscall winIVRInput_IVRInput_011_GetEyeTrackingDataRelativeToNow(str
     return params._ret;
 }
 
-uint32_t __thiscall winIVRInput_IVRInput_011_GetEyeTrackingDataForNextFrame(struct w_iface *_this, uint64_t action, uint32_t eOrigin, VREyeTrackingData_t *pEyeTrackingData, uint32_t ulEyeTrackingDataSize)
+uint32_t __thiscall winIVRInput_IVRInput_011_GetEyeTrackingDataForNextFrame(struct w_iface *_this, uint64_t action, uint32_t eOrigin, VREyeTrackingData_t_21214 *pEyeTrackingData, uint32_t ulEyeTrackingDataSize)
 {
     struct IVRInput_IVRInput_011_GetEyeTrackingDataForNextFrame_params params =
     {
@@ -3665,6 +3665,676 @@ void destroy_winIVRInput_IVRInput_011_FnTable(struct w_iface *object)
     HeapFree(GetProcessHeap(), 0, object);
 }
 
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_SetActionManifestPath, 8)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetActionSetHandle, 12)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetActionHandle, 12)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetInputSourceHandle, 12)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_UpdateActionState, 16)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetDigitalActionData, 28)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetAnalogActionData, 28)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetPoseActionDataRelativeToNow, 36)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetPoseActionDataForNextFrame, 32)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetSkeletalActionData, 20)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetDominantHand, 8)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_SetDominantHand, 8)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow, 28)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame, 24)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetBoneCount, 16)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetBoneHierarchy, 20)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetBoneName, 24)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetSkeletalReferenceTransforms, 28)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetSkeletalTrackingLevel, 16)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetSkeletalBoneData, 28)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetSkeletalSummaryData, 20)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetSkeletalBoneDataCompressed, 28)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_DecompressSkeletalBoneData, 24)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_TriggerHapticVibrationAction, 36)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetActionOrigins, 28)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetOriginLocalizedName, 24)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetOriginTrackedDeviceInfo, 20)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetActionBindingInfo, 28)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_ShowActionOrigins, 20)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_ShowBindingsForActionSet, 24)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetComponentStateForBinding, 28)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_IsUsingLegacyInput, 4)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_OpenBindingUI, 28)
+DEFINE_THISCALL_WRAPPER(winIVRInput_IVRInput_012_GetBindingVariant, 20)
+
+uint32_t __thiscall winIVRInput_IVRInput_012_SetActionManifestPath(struct w_iface *_this, const char *pchActionManifestPath)
+{
+    struct IVRInput_IVRInput_012_SetActionManifestPath_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchActionManifestPath = pchActionManifestPath,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_SetActionManifestPath, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetActionSetHandle(struct w_iface *_this, const char *pchActionSetName, uint64_t *pHandle)
+{
+    struct IVRInput_IVRInput_012_GetActionSetHandle_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchActionSetName = pchActionSetName,
+        .pHandle = pHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetActionSetHandle, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetActionHandle(struct w_iface *_this, const char *pchActionName, uint64_t *pHandle)
+{
+    struct IVRInput_IVRInput_012_GetActionHandle_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchActionName = pchActionName,
+        .pHandle = pHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetActionHandle, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetInputSourceHandle(struct w_iface *_this, const char *pchInputSourcePath, uint64_t *pHandle)
+{
+    struct IVRInput_IVRInput_012_GetInputSourceHandle_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchInputSourcePath = pchInputSourcePath,
+        .pHandle = pHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetInputSourceHandle, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_UpdateActionState(struct w_iface *_this, VRActiveActionSet_t_1016 *pSets, uint32_t unSizeOfVRSelectedActionSet_t, uint32_t unSetCount)
+{
+    struct IVRInput_IVRInput_012_UpdateActionState_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pSets = pSets,
+        .unSizeOfVRSelectedActionSet_t = unSizeOfVRSelectedActionSet_t,
+        .unSetCount = unSetCount,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_UpdateActionState, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetDigitalActionData(struct w_iface *_this, uint64_t action, w_InputDigitalActionData_t *pActionData, uint32_t unActionDataSize, uint64_t ulRestrictToDevice)
+{
+    w_InputDigitalActionData_t w_pActionData;
+    struct IVRInput_IVRInput_012_GetDigitalActionData_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .pActionData = pActionData ? &w_pActionData : NULL,
+        .unActionDataSize = unActionDataSize,
+        .ulRestrictToDevice = ulRestrictToDevice,
+    };
+    TRACE("%p\n", _this);
+    unActionDataSize = min( unActionDataSize, sizeof(w_pActionData) );
+    if (pActionData) memcpy( &w_pActionData, pActionData, unActionDataSize );
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetDigitalActionData, &params );
+    if (pActionData) memcpy( pActionData, &w_pActionData, unActionDataSize );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetAnalogActionData(struct w_iface *_this, uint64_t action, w_InputAnalogActionData_t *pActionData, uint32_t unActionDataSize, uint64_t ulRestrictToDevice)
+{
+    w_InputAnalogActionData_t w_pActionData;
+    struct IVRInput_IVRInput_012_GetAnalogActionData_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .pActionData = pActionData ? &w_pActionData : NULL,
+        .unActionDataSize = unActionDataSize,
+        .ulRestrictToDevice = ulRestrictToDevice,
+    };
+    TRACE("%p\n", _this);
+    unActionDataSize = min( unActionDataSize, sizeof(w_pActionData) );
+    if (pActionData) memcpy( &w_pActionData, pActionData, unActionDataSize );
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetAnalogActionData, &params );
+    if (pActionData) memcpy( pActionData, &w_pActionData, unActionDataSize );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetPoseActionDataRelativeToNow(struct w_iface *_this, uint64_t action, uint32_t eOrigin, float fPredictedSecondsFromNow, w_InputPoseActionData_t *pActionData, uint32_t unActionDataSize, uint64_t ulRestrictToDevice)
+{
+    w_InputPoseActionData_t w_pActionData;
+    struct IVRInput_IVRInput_012_GetPoseActionDataRelativeToNow_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .eOrigin = eOrigin,
+        .fPredictedSecondsFromNow = fPredictedSecondsFromNow,
+        .pActionData = pActionData ? &w_pActionData : NULL,
+        .unActionDataSize = unActionDataSize,
+        .ulRestrictToDevice = ulRestrictToDevice,
+    };
+    TRACE("%p\n", _this);
+    unActionDataSize = min( unActionDataSize, sizeof(w_pActionData) );
+    if (pActionData) memcpy( &w_pActionData, pActionData, unActionDataSize );
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetPoseActionDataRelativeToNow, &params );
+    if (pActionData) memcpy( pActionData, &w_pActionData, unActionDataSize );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetPoseActionDataForNextFrame(struct w_iface *_this, uint64_t action, uint32_t eOrigin, w_InputPoseActionData_t *pActionData, uint32_t unActionDataSize, uint64_t ulRestrictToDevice)
+{
+    w_InputPoseActionData_t w_pActionData;
+    struct IVRInput_IVRInput_012_GetPoseActionDataForNextFrame_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .eOrigin = eOrigin,
+        .pActionData = pActionData ? &w_pActionData : NULL,
+        .unActionDataSize = unActionDataSize,
+        .ulRestrictToDevice = ulRestrictToDevice,
+    };
+    TRACE("%p\n", _this);
+    unActionDataSize = min( unActionDataSize, sizeof(w_pActionData) );
+    if (pActionData) memcpy( &w_pActionData, pActionData, unActionDataSize );
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetPoseActionDataForNextFrame, &params );
+    if (pActionData) memcpy( pActionData, &w_pActionData, unActionDataSize );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetSkeletalActionData(struct w_iface *_this, uint64_t action, w_InputSkeletalActionData_t_113b *pActionData, uint32_t unActionDataSize)
+{
+    w_InputSkeletalActionData_t_113b w_pActionData;
+    struct IVRInput_IVRInput_012_GetSkeletalActionData_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .pActionData = pActionData ? &w_pActionData : NULL,
+        .unActionDataSize = unActionDataSize,
+    };
+    TRACE("%p\n", _this);
+    if (unActionDataSize != sizeof(w_pActionData))
+    {
+        WARN("Unexpected size %u.\n", unActionDataSize);
+        return /* VRInputError_WrongType */ 2;
+    }
+    if (pActionData) memcpy( &w_pActionData, pActionData, unActionDataSize );
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetSkeletalActionData, &params );
+    if (pActionData) memcpy( pActionData, &w_pActionData, unActionDataSize );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetDominantHand(struct w_iface *_this, uint32_t *peDominantHand)
+{
+    struct IVRInput_IVRInput_012_GetDominantHand_params params =
+    {
+        .u_iface = _this->u_iface,
+        .peDominantHand = peDominantHand,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetDominantHand, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_SetDominantHand(struct w_iface *_this, uint32_t eDominantHand)
+{
+    struct IVRInput_IVRInput_012_SetDominantHand_params params =
+    {
+        .u_iface = _this->u_iface,
+        .eDominantHand = eDominantHand,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_SetDominantHand, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow(struct w_iface *_this, uint64_t action, uint32_t eOrigin, float fPredictedSecondsFromNow, VREyeTrackingData_t_2184 *pEyeTrackingData, uint32_t ulEyeTrackingDataSize)
+{
+    struct IVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .eOrigin = eOrigin,
+        .fPredictedSecondsFromNow = fPredictedSecondsFromNow,
+        .pEyeTrackingData = pEyeTrackingData,
+        .ulEyeTrackingDataSize = ulEyeTrackingDataSize,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame(struct w_iface *_this, uint64_t action, uint32_t eOrigin, VREyeTrackingData_t_2184 *pEyeTrackingData, uint32_t ulEyeTrackingDataSize)
+{
+    struct IVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .eOrigin = eOrigin,
+        .pEyeTrackingData = pEyeTrackingData,
+        .ulEyeTrackingDataSize = ulEyeTrackingDataSize,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetBoneCount(struct w_iface *_this, uint64_t action, uint32_t *pBoneCount)
+{
+    struct IVRInput_IVRInput_012_GetBoneCount_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .pBoneCount = pBoneCount,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetBoneCount, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetBoneHierarchy(struct w_iface *_this, uint64_t action, int32_t *pParentIndices, uint32_t unIndexArayCount)
+{
+    struct IVRInput_IVRInput_012_GetBoneHierarchy_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .pParentIndices = pParentIndices,
+        .unIndexArayCount = unIndexArayCount,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetBoneHierarchy, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetBoneName(struct w_iface *_this, uint64_t action, int32_t nBoneIndex, char *pchBoneName, uint32_t unNameBufferSize)
+{
+    struct IVRInput_IVRInput_012_GetBoneName_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .nBoneIndex = nBoneIndex,
+        .pchBoneName = pchBoneName,
+        .unNameBufferSize = unNameBufferSize,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetBoneName, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetSkeletalReferenceTransforms(struct w_iface *_this, uint64_t action, uint32_t eTransformSpace, uint32_t eReferencePose, VRBoneTransform_t *pTransformArray, uint32_t unTransformArrayCount)
+{
+    struct IVRInput_IVRInput_012_GetSkeletalReferenceTransforms_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .eTransformSpace = eTransformSpace,
+        .eReferencePose = eReferencePose,
+        .pTransformArray = pTransformArray,
+        .unTransformArrayCount = unTransformArrayCount,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetSkeletalReferenceTransforms, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetSkeletalTrackingLevel(struct w_iface *_this, uint64_t action, uint32_t *pSkeletalTrackingLevel)
+{
+    struct IVRInput_IVRInput_012_GetSkeletalTrackingLevel_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .pSkeletalTrackingLevel = pSkeletalTrackingLevel,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetSkeletalTrackingLevel, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetSkeletalBoneData(struct w_iface *_this, uint64_t action, uint32_t eTransformSpace, uint32_t eMotionRange, VRBoneTransform_t *pTransformArray, uint32_t unTransformArrayCount)
+{
+    struct IVRInput_IVRInput_012_GetSkeletalBoneData_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .eTransformSpace = eTransformSpace,
+        .eMotionRange = eMotionRange,
+        .pTransformArray = pTransformArray,
+        .unTransformArrayCount = unTransformArrayCount,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetSkeletalBoneData, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetSkeletalSummaryData(struct w_iface *_this, uint64_t action, uint32_t eSummaryType, VRSkeletalSummaryData_t *pSkeletalSummaryData)
+{
+    struct IVRInput_IVRInput_012_GetSkeletalSummaryData_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .eSummaryType = eSummaryType,
+        .pSkeletalSummaryData = pSkeletalSummaryData,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetSkeletalSummaryData, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetSkeletalBoneDataCompressed(struct w_iface *_this, uint64_t action, uint32_t eMotionRange, void *pvCompressedData, uint32_t unCompressedSize, uint32_t *punRequiredCompressedSize)
+{
+    struct IVRInput_IVRInput_012_GetSkeletalBoneDataCompressed_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .eMotionRange = eMotionRange,
+        .pvCompressedData = pvCompressedData,
+        .unCompressedSize = unCompressedSize,
+        .punRequiredCompressedSize = punRequiredCompressedSize,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetSkeletalBoneDataCompressed, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_DecompressSkeletalBoneData(struct w_iface *_this, const void *pvCompressedBuffer, uint32_t unCompressedBufferSize, uint32_t eTransformSpace, VRBoneTransform_t *pTransformArray, uint32_t unTransformArrayCount)
+{
+    struct IVRInput_IVRInput_012_DecompressSkeletalBoneData_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pvCompressedBuffer = pvCompressedBuffer,
+        .unCompressedBufferSize = unCompressedBufferSize,
+        .eTransformSpace = eTransformSpace,
+        .pTransformArray = pTransformArray,
+        .unTransformArrayCount = unTransformArrayCount,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_DecompressSkeletalBoneData, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_TriggerHapticVibrationAction(struct w_iface *_this, uint64_t action, float fStartSecondsFromNow, float fDurationSeconds, float fFrequency, float fAmplitude, uint64_t ulRestrictToDevice)
+{
+    struct IVRInput_IVRInput_012_TriggerHapticVibrationAction_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .fStartSecondsFromNow = fStartSecondsFromNow,
+        .fDurationSeconds = fDurationSeconds,
+        .fFrequency = fFrequency,
+        .fAmplitude = fAmplitude,
+        .ulRestrictToDevice = ulRestrictToDevice,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_TriggerHapticVibrationAction, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetActionOrigins(struct w_iface *_this, uint64_t actionSetHandle, uint64_t digitalActionHandle, uint64_t *originsOut, uint32_t originOutCount)
+{
+    struct IVRInput_IVRInput_012_GetActionOrigins_params params =
+    {
+        .u_iface = _this->u_iface,
+        .actionSetHandle = actionSetHandle,
+        .digitalActionHandle = digitalActionHandle,
+        .originsOut = originsOut,
+        .originOutCount = originOutCount,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetActionOrigins, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetOriginLocalizedName(struct w_iface *_this, uint64_t origin, char *pchNameArray, uint32_t unNameArraySize, int32_t unStringSectionsToInclude)
+{
+    struct IVRInput_IVRInput_012_GetOriginLocalizedName_params params =
+    {
+        .u_iface = _this->u_iface,
+        .origin = origin,
+        .pchNameArray = pchNameArray,
+        .unNameArraySize = unNameArraySize,
+        .unStringSectionsToInclude = unStringSectionsToInclude,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetOriginLocalizedName, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetOriginTrackedDeviceInfo(struct w_iface *_this, uint64_t origin, w_InputOriginInfo_t *pOriginInfo, uint32_t unOriginInfoSize)
+{
+    w_InputOriginInfo_t w_pOriginInfo;
+    struct IVRInput_IVRInput_012_GetOriginTrackedDeviceInfo_params params =
+    {
+        .u_iface = _this->u_iface,
+        .origin = origin,
+        .pOriginInfo = pOriginInfo ? &w_pOriginInfo : NULL,
+        .unOriginInfoSize = unOriginInfoSize,
+    };
+    TRACE("%p\n", _this);
+    unOriginInfoSize = min( unOriginInfoSize, sizeof(w_pOriginInfo) );
+    if (pOriginInfo) memcpy( &w_pOriginInfo, pOriginInfo, unOriginInfoSize );
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetOriginTrackedDeviceInfo, &params );
+    if (pOriginInfo) memcpy( pOriginInfo, &w_pOriginInfo, unOriginInfoSize );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetActionBindingInfo(struct w_iface *_this, uint64_t action, InputBindingInfo_t_11030 *pOriginInfo, uint32_t unBindingInfoSize, uint32_t unBindingInfoCount, uint32_t *punReturnedBindingInfoCount)
+{
+    struct IVRInput_IVRInput_012_GetActionBindingInfo_params params =
+    {
+        .u_iface = _this->u_iface,
+        .action = action,
+        .pOriginInfo = pOriginInfo,
+        .unBindingInfoSize = unBindingInfoSize,
+        .unBindingInfoCount = unBindingInfoCount,
+        .punReturnedBindingInfoCount = punReturnedBindingInfoCount,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetActionBindingInfo, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_ShowActionOrigins(struct w_iface *_this, uint64_t actionSetHandle, uint64_t ulActionHandle)
+{
+    struct IVRInput_IVRInput_012_ShowActionOrigins_params params =
+    {
+        .u_iface = _this->u_iface,
+        .actionSetHandle = actionSetHandle,
+        .ulActionHandle = ulActionHandle,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_ShowActionOrigins, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_ShowBindingsForActionSet(struct w_iface *_this, VRActiveActionSet_t_1016 *pSets, uint32_t unSizeOfVRSelectedActionSet_t, uint32_t unSetCount, uint64_t originToHighlight)
+{
+    struct IVRInput_IVRInput_012_ShowBindingsForActionSet_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pSets = pSets,
+        .unSizeOfVRSelectedActionSet_t = unSizeOfVRSelectedActionSet_t,
+        .unSetCount = unSetCount,
+        .originToHighlight = originToHighlight,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_ShowBindingsForActionSet, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetComponentStateForBinding(struct w_iface *_this, const char *pchRenderModelName, const char *pchComponentName, const InputBindingInfo_t_11030 *pOriginInfo, uint32_t unBindingInfoSize, uint32_t unBindingInfoCount, RenderModel_ComponentState_t *pComponentState)
+{
+    struct IVRInput_IVRInput_012_GetComponentStateForBinding_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchRenderModelName = pchRenderModelName,
+        .pchComponentName = pchComponentName,
+        .pOriginInfo = pOriginInfo,
+        .unBindingInfoSize = unBindingInfoSize,
+        .unBindingInfoCount = unBindingInfoCount,
+        .pComponentState = pComponentState,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetComponentStateForBinding, &params );
+    return params._ret;
+}
+
+int8_t __thiscall winIVRInput_IVRInput_012_IsUsingLegacyInput(struct w_iface *_this)
+{
+    struct IVRInput_IVRInput_012_IsUsingLegacyInput_params params =
+    {
+        .u_iface = _this->u_iface,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_IsUsingLegacyInput, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_OpenBindingUI(struct w_iface *_this, const char *pchAppKey, uint64_t ulActionSetHandle, uint64_t ulDeviceHandle, int8_t bShowOnDesktop)
+{
+    struct IVRInput_IVRInput_012_OpenBindingUI_params params =
+    {
+        .u_iface = _this->u_iface,
+        .pchAppKey = pchAppKey,
+        .ulActionSetHandle = ulActionSetHandle,
+        .ulDeviceHandle = ulDeviceHandle,
+        .bShowOnDesktop = bShowOnDesktop,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_OpenBindingUI, &params );
+    return params._ret;
+}
+
+uint32_t __thiscall winIVRInput_IVRInput_012_GetBindingVariant(struct w_iface *_this, uint64_t ulDevicePath, char *pchVariantArray, uint32_t unVariantArraySize)
+{
+    struct IVRInput_IVRInput_012_GetBindingVariant_params params =
+    {
+        .u_iface = _this->u_iface,
+        .ulDevicePath = ulDevicePath,
+        .pchVariantArray = pchVariantArray,
+        .unVariantArraySize = unVariantArraySize,
+    };
+    TRACE("%p\n", _this);
+    VRCLIENT_CALL( IVRInput_IVRInput_012_GetBindingVariant, &params );
+    return params._ret;
+}
+
+extern vtable_ptr winIVRInput_IVRInput_012_vtable;
+
+DEFINE_RTTI_DATA0(winIVRInput_IVRInput_012, 0, ".?AVIVRInput@@")
+
+__ASM_BLOCK_BEGIN(winIVRInput_IVRInput_012_vtables)
+    __ASM_VTABLE(winIVRInput_IVRInput_012,
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_SetActionManifestPath)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetActionSetHandle)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetActionHandle)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetInputSourceHandle)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_UpdateActionState)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetDigitalActionData)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetAnalogActionData)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetPoseActionDataRelativeToNow)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetPoseActionDataForNextFrame)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetSkeletalActionData)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetDominantHand)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_SetDominantHand)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetBoneCount)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetBoneHierarchy)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetBoneName)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetSkeletalReferenceTransforms)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetSkeletalTrackingLevel)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetSkeletalBoneData)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetSkeletalSummaryData)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetSkeletalBoneDataCompressed)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_DecompressSkeletalBoneData)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_TriggerHapticVibrationAction)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetActionOrigins)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetOriginLocalizedName)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetOriginTrackedDeviceInfo)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetActionBindingInfo)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_ShowActionOrigins)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_ShowBindingsForActionSet)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetComponentStateForBinding)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_IsUsingLegacyInput)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_OpenBindingUI)
+        VTABLE_ADD_FUNC(winIVRInput_IVRInput_012_GetBindingVariant)
+    );
+__ASM_BLOCK_END
+
+struct w_iface *create_winIVRInput_IVRInput_012( struct u_iface u_iface )
+{
+    struct w_iface *r = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(*r));
+    TRACE("-> %p\n", r);
+    r->vtable = &winIVRInput_IVRInput_012_vtable;
+    r->u_iface = u_iface;
+    return r;
+}
+
+void destroy_winIVRInput_IVRInput_012(struct w_iface *object)
+{
+    TRACE("%p\n", object);
+    HeapFree(GetProcessHeap(), 0, object);
+}
+
+struct w_iface *create_winIVRInput_IVRInput_012_FnTable( struct u_iface u_iface )
+{
+    struct w_iface *r = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(*r));
+    struct thunk *thunks = alloc_thunks(34);
+    struct thunk **vtable = HeapAlloc(GetProcessHeap(), 0, 34 * sizeof(*vtable));
+    int i;
+
+    TRACE("-> %p, vtable %p, thunks %p\n", r, vtable, thunks);
+    init_thunk(&thunks[0], r, winIVRInput_IVRInput_012_SetActionManifestPath, 1, FALSE, FALSE);
+    init_thunk(&thunks[1], r, winIVRInput_IVRInput_012_GetActionSetHandle, 2, FALSE, FALSE);
+    init_thunk(&thunks[2], r, winIVRInput_IVRInput_012_GetActionHandle, 2, FALSE, FALSE);
+    init_thunk(&thunks[3], r, winIVRInput_IVRInput_012_GetInputSourceHandle, 2, FALSE, FALSE);
+    init_thunk(&thunks[4], r, winIVRInput_IVRInput_012_UpdateActionState, 3, FALSE, FALSE);
+    init_thunk(&thunks[5], r, winIVRInput_IVRInput_012_GetDigitalActionData, 4, FALSE, FALSE);
+    init_thunk(&thunks[6], r, winIVRInput_IVRInput_012_GetAnalogActionData, 4, FALSE, FALSE);
+    init_thunk(&thunks[7], r, winIVRInput_IVRInput_012_GetPoseActionDataRelativeToNow, 6, TRUE, FALSE);
+    init_thunk(&thunks[8], r, winIVRInput_IVRInput_012_GetPoseActionDataForNextFrame, 5, FALSE, FALSE);
+    init_thunk(&thunks[9], r, winIVRInput_IVRInput_012_GetSkeletalActionData, 3, FALSE, FALSE);
+    init_thunk(&thunks[10], r, winIVRInput_IVRInput_012_GetDominantHand, 1, FALSE, FALSE);
+    init_thunk(&thunks[11], r, winIVRInput_IVRInput_012_SetDominantHand, 1, FALSE, FALSE);
+    init_thunk(&thunks[12], r, winIVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow, 5, TRUE, FALSE);
+    init_thunk(&thunks[13], r, winIVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame, 4, FALSE, FALSE);
+    init_thunk(&thunks[14], r, winIVRInput_IVRInput_012_GetBoneCount, 2, FALSE, FALSE);
+    init_thunk(&thunks[15], r, winIVRInput_IVRInput_012_GetBoneHierarchy, 3, FALSE, FALSE);
+    init_thunk(&thunks[16], r, winIVRInput_IVRInput_012_GetBoneName, 4, FALSE, FALSE);
+    init_thunk(&thunks[17], r, winIVRInput_IVRInput_012_GetSkeletalReferenceTransforms, 5, FALSE, FALSE);
+    init_thunk(&thunks[18], r, winIVRInput_IVRInput_012_GetSkeletalTrackingLevel, 2, FALSE, FALSE);
+    init_thunk(&thunks[19], r, winIVRInput_IVRInput_012_GetSkeletalBoneData, 5, FALSE, FALSE);
+    init_thunk(&thunks[20], r, winIVRInput_IVRInput_012_GetSkeletalSummaryData, 3, FALSE, FALSE);
+    init_thunk(&thunks[21], r, winIVRInput_IVRInput_012_GetSkeletalBoneDataCompressed, 5, FALSE, FALSE);
+    init_thunk(&thunks[22], r, winIVRInput_IVRInput_012_DecompressSkeletalBoneData, 5, FALSE, FALSE);
+    init_thunk(&thunks[23], r, winIVRInput_IVRInput_012_TriggerHapticVibrationAction, 6, TRUE, TRUE);
+    init_thunk(&thunks[24], r, winIVRInput_IVRInput_012_GetActionOrigins, 4, FALSE, FALSE);
+    init_thunk(&thunks[25], r, winIVRInput_IVRInput_012_GetOriginLocalizedName, 4, FALSE, FALSE);
+    init_thunk(&thunks[26], r, winIVRInput_IVRInput_012_GetOriginTrackedDeviceInfo, 3, FALSE, FALSE);
+    init_thunk(&thunks[27], r, winIVRInput_IVRInput_012_GetActionBindingInfo, 5, FALSE, FALSE);
+    init_thunk(&thunks[28], r, winIVRInput_IVRInput_012_ShowActionOrigins, 2, FALSE, FALSE);
+    init_thunk(&thunks[29], r, winIVRInput_IVRInput_012_ShowBindingsForActionSet, 4, FALSE, FALSE);
+    init_thunk(&thunks[30], r, winIVRInput_IVRInput_012_GetComponentStateForBinding, 6, FALSE, FALSE);
+    init_thunk(&thunks[31], r, winIVRInput_IVRInput_012_IsUsingLegacyInput, 0, FALSE, FALSE);
+    init_thunk(&thunks[32], r, winIVRInput_IVRInput_012_OpenBindingUI, 4, FALSE, FALSE);
+    init_thunk(&thunks[33], r, winIVRInput_IVRInput_012_GetBindingVariant, 3, FALSE, FALSE);
+    for (i = 0; i < 34; i++)
+        vtable[i] = &thunks[i];
+    r->u_iface = u_iface;
+    r->vtable = (void *)vtable;
+    return r;
+}
+
+void destroy_winIVRInput_IVRInput_012_FnTable(struct w_iface *object)
+{
+    TRACE("%p\n", object);
+    VirtualFree(object->vtable[0], 0, MEM_RELEASE);
+    HeapFree(GetProcessHeap(), 0, object->vtable);
+    HeapFree(GetProcessHeap(), 0, object);
+}
+
 void init_winIVRInput_rtti( char *base )
 {
 #if defined(__x86_64__) || defined(__aarch64__)
@@ -3675,5 +4345,6 @@ void init_winIVRInput_rtti( char *base )
     init_winIVRInput_IVRInput_007_rtti( base );
     init_winIVRInput_IVRInput_010_rtti( base );
     init_winIVRInput_IVRInput_011_rtti( base );
+    init_winIVRInput_IVRInput_012_rtti( base );
 #endif /* defined(__x86_64__) || defined(__aarch64__) */
 }
