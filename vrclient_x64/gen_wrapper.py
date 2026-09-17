@@ -11,6 +11,7 @@ import os
 import re
 
 SDK_VERSIONS = [
+    "v2.18.4",
     "v2.15.6",
     "v2.12.14",
     "v2.7.1",
@@ -97,6 +98,7 @@ SDK_SOURCES = {
             "IVROverlay",
             "IVRRenderModels",
             "IVRResources",
+            "IVRRuntimeInformation",
             "IVRScreenshots",
             "IVRSettings",
             "IVRSystem",

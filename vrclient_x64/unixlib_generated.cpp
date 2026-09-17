@@ -270,6 +270,27 @@ extern "C" const unixlib_entry_t __wine_unix_call_funcs[] =
     IVRChaperoneSetup_IVRChaperoneSetup_006_ShowWorkingSetPreview,
     IVRChaperoneSetup_IVRChaperoneSetup_006_HideWorkingSetPreview,
     IVRChaperoneSetup_IVRChaperoneSetup_006_RoomSetupStarting,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_CommitWorkingCopy,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_RevertWorkingCopy,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingPlayAreaSize,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingPlayAreaRect,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingCollisionBoundsInfo,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_GetLiveCollisionBoundsInfo,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingSeatedZeroPoseToRawTrackingPose,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingStandingZeroPoseToRawTrackingPose,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingPlayAreaSize,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingCollisionBoundsInfo,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingPerimeter,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingSeatedZeroPoseToRawTrackingPose,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingStandingZeroPoseToRawTrackingPose,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingSetupStandingZeroPoseToRawTrackingPose,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_ReloadFromDisk,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_GetLiveSeatedZeroPoseToRawTrackingPose,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_ExportLiveToBuffer,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_ImportFromBufferToWorking,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_ShowWorkingSetPreview,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_HideWorkingSetPreview,
+    IVRChaperoneSetup_IVRChaperoneSetup_007_RoomSetupStarting,
     IVRChaperone_IVRChaperone_002_GetCalibrationState,
     IVRChaperone_IVRChaperone_002_GetSoftBoundsInfo,
     IVRChaperone_IVRChaperone_002_GetHardBoundsInfo,
@@ -1361,6 +1382,40 @@ extern "C" const unixlib_entry_t __wine_unix_call_funcs[] =
     IVRInput_IVRInput_011_IsUsingLegacyInput,
     IVRInput_IVRInput_011_OpenBindingUI,
     IVRInput_IVRInput_011_GetBindingVariant,
+    IVRInput_IVRInput_012_SetActionManifestPath,
+    IVRInput_IVRInput_012_GetActionSetHandle,
+    IVRInput_IVRInput_012_GetActionHandle,
+    IVRInput_IVRInput_012_GetInputSourceHandle,
+    IVRInput_IVRInput_012_UpdateActionState,
+    IVRInput_IVRInput_012_GetDigitalActionData,
+    IVRInput_IVRInput_012_GetAnalogActionData,
+    IVRInput_IVRInput_012_GetPoseActionDataRelativeToNow,
+    IVRInput_IVRInput_012_GetPoseActionDataForNextFrame,
+    IVRInput_IVRInput_012_GetSkeletalActionData,
+    IVRInput_IVRInput_012_GetDominantHand,
+    IVRInput_IVRInput_012_SetDominantHand,
+    IVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow,
+    IVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame,
+    IVRInput_IVRInput_012_GetBoneCount,
+    IVRInput_IVRInput_012_GetBoneHierarchy,
+    IVRInput_IVRInput_012_GetBoneName,
+    IVRInput_IVRInput_012_GetSkeletalReferenceTransforms,
+    IVRInput_IVRInput_012_GetSkeletalTrackingLevel,
+    IVRInput_IVRInput_012_GetSkeletalBoneData,
+    IVRInput_IVRInput_012_GetSkeletalSummaryData,
+    IVRInput_IVRInput_012_GetSkeletalBoneDataCompressed,
+    IVRInput_IVRInput_012_DecompressSkeletalBoneData,
+    IVRInput_IVRInput_012_TriggerHapticVibrationAction,
+    IVRInput_IVRInput_012_GetActionOrigins,
+    IVRInput_IVRInput_012_GetOriginLocalizedName,
+    IVRInput_IVRInput_012_GetOriginTrackedDeviceInfo,
+    IVRInput_IVRInput_012_GetActionBindingInfo,
+    IVRInput_IVRInput_012_ShowActionOrigins,
+    IVRInput_IVRInput_012_ShowBindingsForActionSet,
+    IVRInput_IVRInput_012_GetComponentStateForBinding,
+    IVRInput_IVRInput_012_IsUsingLegacyInput,
+    IVRInput_IVRInput_012_OpenBindingUI,
+    IVRInput_IVRInput_012_GetBindingVariant,
     IVRMailbox_IVRMailbox_001_undoc1,
     IVRMailbox_IVRMailbox_001_undoc2,
     IVRMailbox_IVRMailbox_001_undoc3,
@@ -3089,6 +3144,90 @@ extern "C" const unixlib_entry_t __wine_unix_call_funcs[] =
     IVROverlay_IVROverlay_028_SetKeyboardPositionForOverlay,
     IVROverlay_IVROverlay_028_ShowMessageOverlay,
     IVROverlay_IVROverlay_028_CloseMessageOverlay,
+    IVROverlay_IVROverlay_029_FindOverlay,
+    IVROverlay_IVROverlay_029_CreateOverlay,
+    IVROverlay_IVROverlay_029_CreateSubviewOverlay,
+    IVROverlay_IVROverlay_029_DestroyOverlay,
+    IVROverlay_IVROverlay_029_GetOverlayKey,
+    IVROverlay_IVROverlay_029_GetOverlayName,
+    IVROverlay_IVROverlay_029_SetOverlayName,
+    IVROverlay_IVROverlay_029_GetOverlayImageData,
+    IVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum,
+    IVROverlay_IVROverlay_029_SetOverlayRenderingPid,
+    IVROverlay_IVROverlay_029_GetOverlayRenderingPid,
+    IVROverlay_IVROverlay_029_SetOverlayFlag,
+    IVROverlay_IVROverlay_029_GetOverlayFlag,
+    IVROverlay_IVROverlay_029_GetOverlayFlags,
+    IVROverlay_IVROverlay_029_SetOverlayColor,
+    IVROverlay_IVROverlay_029_GetOverlayColor,
+    IVROverlay_IVROverlay_029_SetOverlayAlpha,
+    IVROverlay_IVROverlay_029_GetOverlayAlpha,
+    IVROverlay_IVROverlay_029_SetOverlayTexelAspect,
+    IVROverlay_IVROverlay_029_GetOverlayTexelAspect,
+    IVROverlay_IVROverlay_029_SetOverlaySortOrder,
+    IVROverlay_IVROverlay_029_GetOverlaySortOrder,
+    IVROverlay_IVROverlay_029_SetOverlayWidthInMeters,
+    IVROverlay_IVROverlay_029_GetOverlayWidthInMeters,
+    IVROverlay_IVROverlay_029_SetOverlayCurvature,
+    IVROverlay_IVROverlay_029_GetOverlayCurvature,
+    IVROverlay_IVROverlay_029_SetOverlayPreCurvePitch,
+    IVROverlay_IVROverlay_029_GetOverlayPreCurvePitch,
+    IVROverlay_IVROverlay_029_SetOverlayTextureColorSpace,
+    IVROverlay_IVROverlay_029_GetOverlayTextureColorSpace,
+    IVROverlay_IVROverlay_029_SetOverlayTextureBounds,
+    IVROverlay_IVROverlay_029_GetOverlayTextureBounds,
+    IVROverlay_IVROverlay_029_GetOverlayTransformType,
+    IVROverlay_IVROverlay_029_SetOverlayTransformAbsolute,
+    IVROverlay_IVROverlay_029_GetOverlayTransformAbsolute,
+    IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative,
+    IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative,
+    IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent,
+    IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent,
+    IVROverlay_IVROverlay_029_SetOverlayTransformCursor,
+    IVROverlay_IVROverlay_029_GetOverlayTransformCursor,
+    IVROverlay_IVROverlay_029_SetOverlayTransformProjection,
+    IVROverlay_IVROverlay_029_SetSubviewPosition,
+    IVROverlay_IVROverlay_029_ShowOverlay,
+    IVROverlay_IVROverlay_029_HideOverlay,
+    IVROverlay_IVROverlay_029_IsOverlayVisible,
+    IVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates,
+    IVROverlay_IVROverlay_029_WaitFrameSync,
+    IVROverlay_IVROverlay_029_WaitLatchSync,
+    IVROverlay_IVROverlay_029_PollNextOverlayEvent,
+    IVROverlay_IVROverlay_029_GetOverlayInputMethod,
+    IVROverlay_IVROverlay_029_SetOverlayInputMethod,
+    IVROverlay_IVROverlay_029_GetOverlayMouseScale,
+    IVROverlay_IVROverlay_029_SetOverlayMouseScale,
+    IVROverlay_IVROverlay_029_ComputeOverlayIntersection,
+    IVROverlay_IVROverlay_029_IsHoverTargetOverlay,
+    IVROverlay_IVROverlay_029_SetOverlayIntersectionMask,
+    IVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration,
+    IVROverlay_IVROverlay_029_SetOverlayCursor,
+    IVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride,
+    IVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride,
+    IVROverlay_IVROverlay_029_SetOverlayTexture,
+    IVROverlay_IVROverlay_029_ClearOverlayTexture,
+    IVROverlay_IVROverlay_029_SetOverlayRaw,
+    IVROverlay_IVROverlay_029_SetOverlayFromFile,
+    IVROverlay_IVROverlay_029_GetOverlayTexture,
+    IVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle,
+    IVROverlay_IVROverlay_029_GetOverlayTextureSize,
+    IVROverlay_IVROverlay_029_GetOverlayLatchedTexture,
+    IVROverlay_IVROverlay_029_CreateDashboardOverlay,
+    IVROverlay_IVROverlay_029_IsDashboardVisible,
+    IVROverlay_IVROverlay_029_IsActiveDashboardOverlay,
+    IVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess,
+    IVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess,
+    IVROverlay_IVROverlay_029_ShowDashboard,
+    IVROverlay_IVROverlay_029_GetPrimaryDashboardDevice,
+    IVROverlay_IVROverlay_029_ShowKeyboard,
+    IVROverlay_IVROverlay_029_ShowKeyboardForOverlay,
+    IVROverlay_IVROverlay_029_GetKeyboardText,
+    IVROverlay_IVROverlay_029_HideKeyboard,
+    IVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute,
+    IVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay,
+    IVROverlay_IVROverlay_029_ShowMessageOverlay,
+    IVROverlay_IVROverlay_029_CloseMessageOverlay,
     IVRRenderModels_IVRRenderModels_001_LoadRenderModel,
     IVRRenderModels_IVRRenderModels_001_FreeRenderModel,
     IVRRenderModels_IVRRenderModels_001_GetRenderModelName,
@@ -3163,6 +3302,8 @@ extern "C" const unixlib_entry_t __wine_unix_call_funcs[] =
     IVRRenderModels_IVRRenderModels_006_GetRenderModelErrorNameFromEnum,
     IVRResources_IVRResources_001_LoadSharedResource,
     IVRResources_IVRResources_001_GetResourceFullPath,
+    IVRRuntimeInformation_IVRRuntimeInformation_001_GetRequestedVulkanInstanceExtensions,
+    IVRRuntimeInformation_IVRRuntimeInformation_001_GetRequestedVulkanDeviceExtensions,
     IVRScreenshots_IVRScreenshots_001_RequestScreenshot,
     IVRScreenshots_IVRScreenshots_001_HookScreenshot,
     IVRScreenshots_IVRScreenshots_001_GetScreenshotPropertyType,
@@ -4387,6 +4528,27 @@ extern "C" const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
     wow64_IVRChaperoneSetup_IVRChaperoneSetup_006_ShowWorkingSetPreview,
     wow64_IVRChaperoneSetup_IVRChaperoneSetup_006_HideWorkingSetPreview,
     wow64_IVRChaperoneSetup_IVRChaperoneSetup_006_RoomSetupStarting,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_CommitWorkingCopy,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_RevertWorkingCopy,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingPlayAreaSize,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingPlayAreaRect,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingCollisionBoundsInfo,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetLiveCollisionBoundsInfo,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingSeatedZeroPoseToRawTrackingPose,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetWorkingStandingZeroPoseToRawTrackingPose,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingPlayAreaSize,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingCollisionBoundsInfo,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingPerimeter,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingSeatedZeroPoseToRawTrackingPose,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingStandingZeroPoseToRawTrackingPose,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_SetWorkingSetupStandingZeroPoseToRawTrackingPose,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_ReloadFromDisk,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_GetLiveSeatedZeroPoseToRawTrackingPose,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_ExportLiveToBuffer,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_ImportFromBufferToWorking,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_ShowWorkingSetPreview,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_HideWorkingSetPreview,
+    wow64_IVRChaperoneSetup_IVRChaperoneSetup_007_RoomSetupStarting,
     wow64_IVRChaperone_IVRChaperone_002_GetCalibrationState,
     wow64_IVRChaperone_IVRChaperone_002_GetSoftBoundsInfo,
     wow64_IVRChaperone_IVRChaperone_002_GetHardBoundsInfo,
@@ -5478,6 +5640,40 @@ extern "C" const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
     wow64_IVRInput_IVRInput_011_IsUsingLegacyInput,
     wow64_IVRInput_IVRInput_011_OpenBindingUI,
     wow64_IVRInput_IVRInput_011_GetBindingVariant,
+    wow64_IVRInput_IVRInput_012_SetActionManifestPath,
+    wow64_IVRInput_IVRInput_012_GetActionSetHandle,
+    wow64_IVRInput_IVRInput_012_GetActionHandle,
+    wow64_IVRInput_IVRInput_012_GetInputSourceHandle,
+    wow64_IVRInput_IVRInput_012_UpdateActionState,
+    wow64_IVRInput_IVRInput_012_GetDigitalActionData,
+    wow64_IVRInput_IVRInput_012_GetAnalogActionData,
+    wow64_IVRInput_IVRInput_012_GetPoseActionDataRelativeToNow,
+    wow64_IVRInput_IVRInput_012_GetPoseActionDataForNextFrame,
+    wow64_IVRInput_IVRInput_012_GetSkeletalActionData,
+    wow64_IVRInput_IVRInput_012_GetDominantHand,
+    wow64_IVRInput_IVRInput_012_SetDominantHand,
+    wow64_IVRInput_IVRInput_012_GetEyeTrackingDataRelativeToNow,
+    wow64_IVRInput_IVRInput_012_GetEyeTrackingDataForNextFrame,
+    wow64_IVRInput_IVRInput_012_GetBoneCount,
+    wow64_IVRInput_IVRInput_012_GetBoneHierarchy,
+    wow64_IVRInput_IVRInput_012_GetBoneName,
+    wow64_IVRInput_IVRInput_012_GetSkeletalReferenceTransforms,
+    wow64_IVRInput_IVRInput_012_GetSkeletalTrackingLevel,
+    wow64_IVRInput_IVRInput_012_GetSkeletalBoneData,
+    wow64_IVRInput_IVRInput_012_GetSkeletalSummaryData,
+    wow64_IVRInput_IVRInput_012_GetSkeletalBoneDataCompressed,
+    wow64_IVRInput_IVRInput_012_DecompressSkeletalBoneData,
+    wow64_IVRInput_IVRInput_012_TriggerHapticVibrationAction,
+    wow64_IVRInput_IVRInput_012_GetActionOrigins,
+    wow64_IVRInput_IVRInput_012_GetOriginLocalizedName,
+    wow64_IVRInput_IVRInput_012_GetOriginTrackedDeviceInfo,
+    wow64_IVRInput_IVRInput_012_GetActionBindingInfo,
+    wow64_IVRInput_IVRInput_012_ShowActionOrigins,
+    wow64_IVRInput_IVRInput_012_ShowBindingsForActionSet,
+    wow64_IVRInput_IVRInput_012_GetComponentStateForBinding,
+    wow64_IVRInput_IVRInput_012_IsUsingLegacyInput,
+    wow64_IVRInput_IVRInput_012_OpenBindingUI,
+    wow64_IVRInput_IVRInput_012_GetBindingVariant,
     wow64_IVRMailbox_IVRMailbox_001_undoc1,
     wow64_IVRMailbox_IVRMailbox_001_undoc2,
     wow64_IVRMailbox_IVRMailbox_001_undoc3,
@@ -7206,6 +7402,90 @@ extern "C" const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
     wow64_IVROverlay_IVROverlay_028_SetKeyboardPositionForOverlay,
     wow64_IVROverlay_IVROverlay_028_ShowMessageOverlay,
     wow64_IVROverlay_IVROverlay_028_CloseMessageOverlay,
+    wow64_IVROverlay_IVROverlay_029_FindOverlay,
+    wow64_IVROverlay_IVROverlay_029_CreateOverlay,
+    wow64_IVROverlay_IVROverlay_029_CreateSubviewOverlay,
+    wow64_IVROverlay_IVROverlay_029_DestroyOverlay,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayKey,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayName,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayName,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayImageData,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayErrorNameFromEnum,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayRenderingPid,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayRenderingPid,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayFlag,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayFlag,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayFlags,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayColor,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayColor,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayAlpha,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayAlpha,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayTexelAspect,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayTexelAspect,
+    wow64_IVROverlay_IVROverlay_029_SetOverlaySortOrder,
+    wow64_IVROverlay_IVROverlay_029_GetOverlaySortOrder,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayWidthInMeters,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayWidthInMeters,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayCurvature,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayCurvature,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayPreCurvePitch,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayPreCurvePitch,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayTextureColorSpace,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayTextureColorSpace,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayTextureBounds,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayTextureBounds,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayTransformType,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayTransformAbsolute,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayTransformAbsolute,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceRelative,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceRelative,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayTransformTrackedDeviceComponent,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayTransformTrackedDeviceComponent,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayTransformCursor,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayTransformCursor,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayTransformProjection,
+    wow64_IVROverlay_IVROverlay_029_SetSubviewPosition,
+    wow64_IVROverlay_IVROverlay_029_ShowOverlay,
+    wow64_IVROverlay_IVROverlay_029_HideOverlay,
+    wow64_IVROverlay_IVROverlay_029_IsOverlayVisible,
+    wow64_IVROverlay_IVROverlay_029_GetTransformForOverlayCoordinates,
+    wow64_IVROverlay_IVROverlay_029_WaitFrameSync,
+    wow64_IVROverlay_IVROverlay_029_WaitLatchSync,
+    wow64_IVROverlay_IVROverlay_029_PollNextOverlayEvent,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayInputMethod,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayInputMethod,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayMouseScale,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayMouseScale,
+    wow64_IVROverlay_IVROverlay_029_ComputeOverlayIntersection,
+    wow64_IVROverlay_IVROverlay_029_IsHoverTargetOverlay,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayIntersectionMask,
+    wow64_IVROverlay_IVROverlay_029_TriggerLaserMouseHapticVibration,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayCursor,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayCursorPositionOverride,
+    wow64_IVROverlay_IVROverlay_029_ClearOverlayCursorPositionOverride,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayTexture,
+    wow64_IVROverlay_IVROverlay_029_ClearOverlayTexture,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayRaw,
+    wow64_IVROverlay_IVROverlay_029_SetOverlayFromFile,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayTexture,
+    wow64_IVROverlay_IVROverlay_029_ReleaseNativeOverlayHandle,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayTextureSize,
+    wow64_IVROverlay_IVROverlay_029_GetOverlayLatchedTexture,
+    wow64_IVROverlay_IVROverlay_029_CreateDashboardOverlay,
+    wow64_IVROverlay_IVROverlay_029_IsDashboardVisible,
+    wow64_IVROverlay_IVROverlay_029_IsActiveDashboardOverlay,
+    wow64_IVROverlay_IVROverlay_029_SetDashboardOverlaySceneProcess,
+    wow64_IVROverlay_IVROverlay_029_GetDashboardOverlaySceneProcess,
+    wow64_IVROverlay_IVROverlay_029_ShowDashboard,
+    wow64_IVROverlay_IVROverlay_029_GetPrimaryDashboardDevice,
+    wow64_IVROverlay_IVROverlay_029_ShowKeyboard,
+    wow64_IVROverlay_IVROverlay_029_ShowKeyboardForOverlay,
+    wow64_IVROverlay_IVROverlay_029_GetKeyboardText,
+    wow64_IVROverlay_IVROverlay_029_HideKeyboard,
+    wow64_IVROverlay_IVROverlay_029_SetKeyboardTransformAbsolute,
+    wow64_IVROverlay_IVROverlay_029_SetKeyboardPositionForOverlay,
+    wow64_IVROverlay_IVROverlay_029_ShowMessageOverlay,
+    wow64_IVROverlay_IVROverlay_029_CloseMessageOverlay,
     wow64_IVRRenderModels_IVRRenderModels_001_LoadRenderModel,
     wow64_IVRRenderModels_IVRRenderModels_001_FreeRenderModel,
     wow64_IVRRenderModels_IVRRenderModels_001_GetRenderModelName,
@@ -7280,6 +7560,8 @@ extern "C" const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
     wow64_IVRRenderModels_IVRRenderModels_006_GetRenderModelErrorNameFromEnum,
     wow64_IVRResources_IVRResources_001_LoadSharedResource,
     wow64_IVRResources_IVRResources_001_GetResourceFullPath,
+    wow64_IVRRuntimeInformation_IVRRuntimeInformation_001_GetRequestedVulkanInstanceExtensions,
+    wow64_IVRRuntimeInformation_IVRRuntimeInformation_001_GetRequestedVulkanDeviceExtensions,
     wow64_IVRScreenshots_IVRScreenshots_001_RequestScreenshot,
     wow64_IVRScreenshots_IVRScreenshots_001_HookScreenshot,
     wow64_IVRScreenshots_IVRScreenshots_001_GetScreenshotPropertyType,
@@ -8252,6 +8534,12 @@ C_ASSERT( sizeof(VREvent_AudioVolumeControl_t) >= 4 );
 C_ASSERT( offsetof(VREvent_AudioVolumeControl_t, fVolumeLevel) == 0 );
 C_ASSERT( sizeof(VREvent_AudioVolumeControl_t().fVolumeLevel) >= 4 );
 
+C_ASSERT( sizeof(VREvent_Capabilities_t) >= 2 );
+C_ASSERT( offsetof(VREvent_Capabilities_t, bLocalChanged) == 0 );
+C_ASSERT( sizeof(VREvent_Capabilities_t().bLocalChanged) >= 1 );
+C_ASSERT( offsetof(VREvent_Capabilities_t, bRemoteChanged) == 1 );
+C_ASSERT( sizeof(VREvent_Capabilities_t().bRemoteChanged) >= 1 );
+
 C_ASSERT( sizeof(VREvent_Chaperone_t) >= 16 );
 C_ASSERT( offsetof(VREvent_Chaperone_t, m_nPreviousUniverse_deprecated) == 0 );
 C_ASSERT( sizeof(VREvent_Chaperone_t().m_nPreviousUniverse_deprecated) >= 8 );
@@ -8530,9 +8818,15 @@ C_ASSERT( sizeof(VREvent_Scroll_t_0915().ydelta) >= 4 );
 C_ASSERT( offsetof(VREvent_Scroll_t_0915, repeatCount) == 8 );
 C_ASSERT( sizeof(VREvent_Scroll_t_0915().repeatCount) >= 4 );
 
-C_ASSERT( sizeof(VREvent_SeatedZeroPoseReset_t) >= 1 );
-C_ASSERT( offsetof(VREvent_SeatedZeroPoseReset_t, bResetBySystemMenu) == 0 );
-C_ASSERT( sizeof(VREvent_SeatedZeroPoseReset_t().bResetBySystemMenu) >= 1 );
+C_ASSERT( sizeof(VREvent_SeatedZeroPoseReset_t_2184) >= 2 );
+C_ASSERT( offsetof(VREvent_SeatedZeroPoseReset_t_2184, bResetBySystemMenu) == 0 );
+C_ASSERT( sizeof(VREvent_SeatedZeroPoseReset_t_2184().bResetBySystemMenu) >= 1 );
+C_ASSERT( offsetof(VREvent_SeatedZeroPoseReset_t_2184, bResetManually) == 1 );
+C_ASSERT( sizeof(VREvent_SeatedZeroPoseReset_t_2184().bResetManually) >= 1 );
+
+C_ASSERT( sizeof(VREvent_SeatedZeroPoseReset_t_0918) >= 1 );
+C_ASSERT( offsetof(VREvent_SeatedZeroPoseReset_t_0918, bResetBySystemMenu) == 0 );
+C_ASSERT( sizeof(VREvent_SeatedZeroPoseReset_t_0918().bResetBySystemMenu) >= 1 );
 
 C_ASSERT( sizeof(VREvent_ShowDevTools_t) >= 4 );
 C_ASSERT( offsetof(VREvent_ShowDevTools_t, nBrowserIdentifier) == 0 );
@@ -8545,6 +8839,10 @@ C_ASSERT( sizeof(VREvent_ShowUI_t().eType) >= 4 );
 C_ASSERT( sizeof(VREvent_SpatialAnchor_t) >= 4 );
 C_ASSERT( offsetof(VREvent_SpatialAnchor_t, unHandle) == 0 );
 C_ASSERT( sizeof(VREvent_SpatialAnchor_t().unHandle) >= 4 );
+
+C_ASSERT( sizeof(VREvent_StandingZeroPoseReset_t) >= 1 );
+C_ASSERT( offsetof(VREvent_StandingZeroPoseReset_t, bResetManually) == 0 );
+C_ASSERT( sizeof(VREvent_StandingZeroPoseReset_t().bResetManually) >= 1 );
 
 C_ASSERT( sizeof(VREvent_Status_t) >= 4 );
 C_ASSERT( offsetof(VREvent_Status_t, statusState) == 0 );
@@ -8581,6 +8879,74 @@ C_ASSERT( offsetof(TrackedDevicePose_t, bPoseIsValid) == 76 );
 C_ASSERT( sizeof(TrackedDevicePose_t().bPoseIsValid) >= 1 );
 C_ASSERT( offsetof(TrackedDevicePose_t, bDeviceIsConnected) == 77 );
 C_ASSERT( sizeof(TrackedDevicePose_t().bDeviceIsConnected) >= 1 );
+
+C_ASSERT( sizeof(VREvent_Data_t_2184) >= 48 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, reserved) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().reserved) >= 48 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, controller) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().controller) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, mouse) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().mouse) >= 16 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, scroll) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().scroll) >= 20 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, process) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().process) >= 12 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, notification) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().notification) >= 16 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, overlay) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().overlay) >= 32 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, status) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().status) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, keyboard) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().keyboard) >= 24 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, ipd) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().ipd) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, chaperone) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().chaperone) >= 16 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, performanceTest) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().performanceTest) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, touchPadMove) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().touchPadMove) >= 24 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, seatedZeroPoseReset) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().seatedZeroPoseReset) >= 2 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, standingZeroPoseReset) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().standingZeroPoseReset) >= 1 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, screenshot) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().screenshot) >= 8 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, screenshotProgress) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().screenshotProgress) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, applicationLaunch) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().applicationLaunch) >= 8 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, cameraSurface) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().cameraSurface) >= 16 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, messageOverlay) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().messageOverlay) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, property) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().property) >= 16 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, hapticVibration) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().hapticVibration) >= 32 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, webConsole) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().webConsole) >= 8 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, inputBinding) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().inputBinding) >= 32 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, actionManifest) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().actionManifest) >= 32 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, spatialAnchor) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().spatialAnchor) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, progressUpdate) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().progressUpdate) >= 48 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, showUi) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().showUi) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, showDevTools) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().showDevTools) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, hdcpError) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().hdcpError) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, audioVolumeControl) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().audioVolumeControl) >= 4 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, audioMuteControl) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().audioMuteControl) >= 1 );
+C_ASSERT( offsetof(VREvent_Data_t_2184, capabilities) == 0 );
+C_ASSERT( sizeof(VREvent_Data_t_2184().capabilities) >= 2 );
 
 C_ASSERT( sizeof(VREvent_Data_t_223) >= 48 );
 C_ASSERT( offsetof(VREvent_Data_t_223, reserved) == 0 );
@@ -10004,17 +10370,33 @@ C_ASSERT( sizeof(VRControllerAxis_t().x) >= 4 );
 C_ASSERT( offsetof(VRControllerAxis_t, y) == 4 );
 C_ASSERT( sizeof(VRControllerAxis_t().y) >= 4 );
 
-C_ASSERT( sizeof(VREyeTrackingData_t) >= 28 );
-C_ASSERT( offsetof(VREyeTrackingData_t, bActive) == 0 );
-C_ASSERT( sizeof(VREyeTrackingData_t().bActive) >= 1 );
-C_ASSERT( offsetof(VREyeTrackingData_t, bValid) == 1 );
-C_ASSERT( sizeof(VREyeTrackingData_t().bValid) >= 1 );
-C_ASSERT( offsetof(VREyeTrackingData_t, bTracked) == 2 );
-C_ASSERT( sizeof(VREyeTrackingData_t().bTracked) >= 1 );
-C_ASSERT( offsetof(VREyeTrackingData_t, vGazeOrigin) == 4 );
-C_ASSERT( sizeof(VREyeTrackingData_t().vGazeOrigin) >= 12 );
-C_ASSERT( offsetof(VREyeTrackingData_t, vGazeTarget) == 16 );
-C_ASSERT( sizeof(VREyeTrackingData_t().vGazeTarget) >= 12 );
+C_ASSERT( sizeof(VREyeTrackingData_t_2184) >= 40 );
+C_ASSERT( offsetof(VREyeTrackingData_t_2184, bActive) == 0 );
+C_ASSERT( sizeof(VREyeTrackingData_t_2184().bActive) >= 1 );
+C_ASSERT( offsetof(VREyeTrackingData_t_2184, bValid) == 1 );
+C_ASSERT( sizeof(VREyeTrackingData_t_2184().bValid) >= 1 );
+C_ASSERT( offsetof(VREyeTrackingData_t_2184, bTracked) == 2 );
+C_ASSERT( sizeof(VREyeTrackingData_t_2184().bTracked) >= 1 );
+C_ASSERT( offsetof(VREyeTrackingData_t_2184, vGazeOrigin) == 4 );
+C_ASSERT( sizeof(VREyeTrackingData_t_2184().vGazeOrigin) >= 12 );
+C_ASSERT( offsetof(VREyeTrackingData_t_2184, vGazeTarget) == 16 );
+C_ASSERT( sizeof(VREyeTrackingData_t_2184().vGazeTarget) >= 12 );
+C_ASSERT( offsetof(VREyeTrackingData_t_2184, flEyeOpenness) == 28 );
+C_ASSERT( sizeof(VREyeTrackingData_t_2184().flEyeOpenness) >= 8 );
+C_ASSERT( offsetof(VREyeTrackingData_t_2184, bEyeOpennessValid) == 36 );
+C_ASSERT( sizeof(VREyeTrackingData_t_2184().bEyeOpennessValid) >= 1 );
+
+C_ASSERT( sizeof(VREyeTrackingData_t_21214) >= 28 );
+C_ASSERT( offsetof(VREyeTrackingData_t_21214, bActive) == 0 );
+C_ASSERT( sizeof(VREyeTrackingData_t_21214().bActive) >= 1 );
+C_ASSERT( offsetof(VREyeTrackingData_t_21214, bValid) == 1 );
+C_ASSERT( sizeof(VREyeTrackingData_t_21214().bValid) >= 1 );
+C_ASSERT( offsetof(VREyeTrackingData_t_21214, bTracked) == 2 );
+C_ASSERT( sizeof(VREyeTrackingData_t_21214().bTracked) >= 1 );
+C_ASSERT( offsetof(VREyeTrackingData_t_21214, vGazeOrigin) == 4 );
+C_ASSERT( sizeof(VREyeTrackingData_t_21214().vGazeOrigin) >= 12 );
+C_ASSERT( offsetof(VREyeTrackingData_t_21214, vGazeTarget) == 16 );
+C_ASSERT( sizeof(VREyeTrackingData_t_21214().vGazeTarget) >= 12 );
 
 C_ASSERT( sizeof(VROverlayIntersectionMaskPrimitive_t) >= 20 );
 C_ASSERT( offsetof(VROverlayIntersectionMaskPrimitive_t, m_nPrimitiveType) == 0 );
@@ -10356,29 +10738,29 @@ u64_VRTextureDepthInfo_t::operator w32_VRTextureDepthInfo_t() const
 }
 #endif
 
-C_ASSERT( sizeof(w64_VRTextureMotionInfo_t) >= 72 );
+C_ASSERT( sizeof(w64_VRTextureMotionInfo_t) >= 56 );
 C_ASSERT( offsetof(w64_VRTextureMotionInfo_t, handle) == 0 );
 C_ASSERT( sizeof(w64_VRTextureMotionInfo_t().handle) >= 8 );
 C_ASSERT( offsetof(w64_VRTextureMotionInfo_t, mDeltaPose) == 8 );
-C_ASSERT( sizeof(w64_VRTextureMotionInfo_t().mDeltaPose) >= 64 );
+C_ASSERT( sizeof(w64_VRTextureMotionInfo_t().mDeltaPose) >= 48 );
 
-C_ASSERT( sizeof(u64_VRTextureMotionInfo_t) >= 72 );
+C_ASSERT( sizeof(u64_VRTextureMotionInfo_t) >= 56 );
 C_ASSERT( offsetof(u64_VRTextureMotionInfo_t, handle) == 0 );
 C_ASSERT( sizeof(u64_VRTextureMotionInfo_t().handle) >= 8 );
 C_ASSERT( offsetof(u64_VRTextureMotionInfo_t, mDeltaPose) == 8 );
-C_ASSERT( sizeof(u64_VRTextureMotionInfo_t().mDeltaPose) >= 64 );
+C_ASSERT( sizeof(u64_VRTextureMotionInfo_t().mDeltaPose) >= 48 );
 
-C_ASSERT( sizeof(w32_VRTextureMotionInfo_t) >= 68 );
+C_ASSERT( sizeof(w32_VRTextureMotionInfo_t) >= 52 );
 C_ASSERT( offsetof(w32_VRTextureMotionInfo_t, handle) == 0 );
 C_ASSERT( sizeof(w32_VRTextureMotionInfo_t().handle) >= 4 );
 C_ASSERT( offsetof(w32_VRTextureMotionInfo_t, mDeltaPose) == 4 );
-C_ASSERT( sizeof(w32_VRTextureMotionInfo_t().mDeltaPose) >= 64 );
+C_ASSERT( sizeof(w32_VRTextureMotionInfo_t().mDeltaPose) >= 48 );
 
-C_ASSERT( sizeof(u32_VRTextureMotionInfo_t) >= 68 );
+C_ASSERT( sizeof(u32_VRTextureMotionInfo_t) >= 52 );
 C_ASSERT( offsetof(u32_VRTextureMotionInfo_t, handle) == 0 );
 C_ASSERT( sizeof(u32_VRTextureMotionInfo_t().handle) >= 4 );
 C_ASSERT( offsetof(u32_VRTextureMotionInfo_t, mDeltaPose) == 4 );
-C_ASSERT( sizeof(u32_VRTextureMotionInfo_t().mDeltaPose) >= 64 );
+C_ASSERT( sizeof(u32_VRTextureMotionInfo_t().mDeltaPose) >= 48 );
 
 #if defined(__x86_64__) || defined(__aarch64__)
 w32_VRTextureMotionInfo_t::operator u64_VRTextureMotionInfo_t() const
@@ -10443,6 +10825,190 @@ u64_AppOverrideKeys_t::operator w32_AppOverrideKeys_t() const
     return ret;
 }
 #endif
+
+C_ASSERT( sizeof(w64_COpenVRContext_2184) >= 176 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRSystem) == 0 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRSystem) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRChaperone) == 8 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRChaperone) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRChaperoneSetup) == 16 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRChaperoneSetup) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRCompositor) == 24 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRCompositor) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRHeadsetView) == 32 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRHeadsetView) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVROverlay) == 40 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVROverlay) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVROverlayView) == 48 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVROverlayView) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRResources) == 56 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRResources) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRRenderModels) == 64 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRRenderModels) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRExtendedDisplay) == 72 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRExtendedDisplay) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRSettings) == 80 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRSettings) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRApplications) == 88 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRApplications) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRTrackedCamera) == 96 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRTrackedCamera) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRScreenshots) == 104 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRScreenshots) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRDriverManager) == 112 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRDriverManager) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRInput) == 120 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRInput) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRIOBuffer) == 128 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRIOBuffer) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRSpatialAnchors) == 136 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRSpatialAnchors) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRDebug) == 144 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRDebug) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRNotifications) == 152 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRNotifications) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRIPCResourceManagerClient) == 160 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRIPCResourceManagerClient) >= 8 );
+C_ASSERT( offsetof(w64_COpenVRContext_2184, m_pVRRuntimeInformation) == 168 );
+C_ASSERT( sizeof(w64_COpenVRContext_2184().m_pVRRuntimeInformation) >= 8 );
+
+C_ASSERT( sizeof(u64_COpenVRContext_2184) >= 176 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRSystem) == 0 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRSystem) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRChaperone) == 8 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRChaperone) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRChaperoneSetup) == 16 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRChaperoneSetup) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRCompositor) == 24 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRCompositor) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRHeadsetView) == 32 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRHeadsetView) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVROverlay) == 40 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVROverlay) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVROverlayView) == 48 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVROverlayView) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRResources) == 56 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRResources) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRRenderModels) == 64 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRRenderModels) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRExtendedDisplay) == 72 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRExtendedDisplay) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRSettings) == 80 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRSettings) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRApplications) == 88 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRApplications) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRTrackedCamera) == 96 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRTrackedCamera) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRScreenshots) == 104 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRScreenshots) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRDriverManager) == 112 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRDriverManager) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRInput) == 120 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRInput) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRIOBuffer) == 128 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRIOBuffer) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRSpatialAnchors) == 136 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRSpatialAnchors) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRDebug) == 144 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRDebug) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRNotifications) == 152 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRNotifications) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRIPCResourceManagerClient) == 160 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRIPCResourceManagerClient) >= 8 );
+C_ASSERT( offsetof(u64_COpenVRContext_2184, m_pVRRuntimeInformation) == 168 );
+C_ASSERT( sizeof(u64_COpenVRContext_2184().m_pVRRuntimeInformation) >= 8 );
+
+C_ASSERT( sizeof(w32_COpenVRContext_2184) >= 88 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRSystem) == 0 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRSystem) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRChaperone) == 4 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRChaperone) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRChaperoneSetup) == 8 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRChaperoneSetup) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRCompositor) == 12 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRCompositor) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRHeadsetView) == 16 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRHeadsetView) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVROverlay) == 20 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVROverlay) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVROverlayView) == 24 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVROverlayView) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRResources) == 28 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRResources) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRRenderModels) == 32 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRRenderModels) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRExtendedDisplay) == 36 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRExtendedDisplay) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRSettings) == 40 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRSettings) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRApplications) == 44 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRApplications) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRTrackedCamera) == 48 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRTrackedCamera) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRScreenshots) == 52 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRScreenshots) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRDriverManager) == 56 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRDriverManager) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRInput) == 60 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRInput) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRIOBuffer) == 64 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRIOBuffer) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRSpatialAnchors) == 68 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRSpatialAnchors) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRDebug) == 72 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRDebug) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRNotifications) == 76 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRNotifications) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRIPCResourceManagerClient) == 80 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRIPCResourceManagerClient) >= 4 );
+C_ASSERT( offsetof(w32_COpenVRContext_2184, m_pVRRuntimeInformation) == 84 );
+C_ASSERT( sizeof(w32_COpenVRContext_2184().m_pVRRuntimeInformation) >= 4 );
+
+C_ASSERT( sizeof(u32_COpenVRContext_2184) >= 88 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRSystem) == 0 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRSystem) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRChaperone) == 4 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRChaperone) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRChaperoneSetup) == 8 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRChaperoneSetup) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRCompositor) == 12 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRCompositor) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRHeadsetView) == 16 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRHeadsetView) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVROverlay) == 20 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVROverlay) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVROverlayView) == 24 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVROverlayView) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRResources) == 28 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRResources) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRRenderModels) == 32 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRRenderModels) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRExtendedDisplay) == 36 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRExtendedDisplay) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRSettings) == 40 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRSettings) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRApplications) == 44 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRApplications) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRTrackedCamera) == 48 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRTrackedCamera) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRScreenshots) == 52 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRScreenshots) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRDriverManager) == 56 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRDriverManager) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRInput) == 60 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRInput) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRIOBuffer) == 64 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRIOBuffer) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRSpatialAnchors) == 68 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRSpatialAnchors) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRDebug) == 72 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRDebug) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRNotifications) == 76 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRNotifications) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRIPCResourceManagerClient) == 80 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRIPCResourceManagerClient) >= 4 );
+C_ASSERT( offsetof(u32_COpenVRContext_2184, m_pVRRuntimeInformation) == 84 );
+C_ASSERT( sizeof(u32_COpenVRContext_2184().m_pVRRuntimeInformation) >= 4 );
 
 C_ASSERT( sizeof(w64_COpenVRContext_271) >= 168 );
 C_ASSERT( offsetof(w64_COpenVRContext_271, m_pVRSystem) == 0 );
@@ -16942,6 +17508,46 @@ u64_VRControllerState001_t::operator w32_VRControllerState001_t() const
 }
 #endif
 
+C_ASSERT( sizeof(w64_VREvent_t_2184) >= 64 );
+C_ASSERT( offsetof(w64_VREvent_t_2184, eventType) == 0 );
+C_ASSERT( sizeof(w64_VREvent_t_2184().eventType) >= 4 );
+C_ASSERT( offsetof(w64_VREvent_t_2184, trackedDeviceIndex) == 4 );
+C_ASSERT( sizeof(w64_VREvent_t_2184().trackedDeviceIndex) >= 4 );
+C_ASSERT( offsetof(w64_VREvent_t_2184, eventAgeSeconds) == 8 );
+C_ASSERT( sizeof(w64_VREvent_t_2184().eventAgeSeconds) >= 4 );
+C_ASSERT( offsetof(w64_VREvent_t_2184, data) == 16 );
+C_ASSERT( sizeof(w64_VREvent_t_2184().data) >= 48 );
+
+C_ASSERT( sizeof(u64_VREvent_t_2184) >= 60 );
+C_ASSERT( offsetof(u64_VREvent_t_2184, eventType) == 0 );
+C_ASSERT( sizeof(u64_VREvent_t_2184().eventType) >= 4 );
+C_ASSERT( offsetof(u64_VREvent_t_2184, trackedDeviceIndex) == 4 );
+C_ASSERT( sizeof(u64_VREvent_t_2184().trackedDeviceIndex) >= 4 );
+C_ASSERT( offsetof(u64_VREvent_t_2184, eventAgeSeconds) == 8 );
+C_ASSERT( sizeof(u64_VREvent_t_2184().eventAgeSeconds) >= 4 );
+C_ASSERT( offsetof(u64_VREvent_t_2184, data) == 12 );
+C_ASSERT( sizeof(u64_VREvent_t_2184().data) >= 48 );
+
+C_ASSERT( sizeof(w32_VREvent_t_2184) >= 64 );
+C_ASSERT( offsetof(w32_VREvent_t_2184, eventType) == 0 );
+C_ASSERT( sizeof(w32_VREvent_t_2184().eventType) >= 4 );
+C_ASSERT( offsetof(w32_VREvent_t_2184, trackedDeviceIndex) == 4 );
+C_ASSERT( sizeof(w32_VREvent_t_2184().trackedDeviceIndex) >= 4 );
+C_ASSERT( offsetof(w32_VREvent_t_2184, eventAgeSeconds) == 8 );
+C_ASSERT( sizeof(w32_VREvent_t_2184().eventAgeSeconds) >= 4 );
+C_ASSERT( offsetof(w32_VREvent_t_2184, data) == 16 );
+C_ASSERT( sizeof(w32_VREvent_t_2184().data) >= 48 );
+
+C_ASSERT( sizeof(u32_VREvent_t_2184) >= 60 );
+C_ASSERT( offsetof(u32_VREvent_t_2184, eventType) == 0 );
+C_ASSERT( sizeof(u32_VREvent_t_2184().eventType) >= 4 );
+C_ASSERT( offsetof(u32_VREvent_t_2184, trackedDeviceIndex) == 4 );
+C_ASSERT( sizeof(u32_VREvent_t_2184().trackedDeviceIndex) >= 4 );
+C_ASSERT( offsetof(u32_VREvent_t_2184, eventAgeSeconds) == 8 );
+C_ASSERT( sizeof(u32_VREvent_t_2184().eventAgeSeconds) >= 4 );
+C_ASSERT( offsetof(u32_VREvent_t_2184, data) == 12 );
+C_ASSERT( sizeof(u32_VREvent_t_2184().data) >= 48 );
+
 C_ASSERT( sizeof(w64_VREvent_t_223) >= 64 );
 C_ASSERT( offsetof(w64_VREvent_t_223, eventType) == 0 );
 C_ASSERT( sizeof(w64_VREvent_t_223().eventType) >= 4 );
@@ -18061,6 +18667,78 @@ C_ASSERT( offsetof(u32_VREvent_t_090, data) == 8 );
 C_ASSERT( sizeof(u32_VREvent_t_090().data) >= 16 );
 C_ASSERT( offsetof(u32_VREvent_t_090, eventAgeSeconds) == 24 );
 C_ASSERT( sizeof(u32_VREvent_t_090().eventAgeSeconds) >= 4 );
+
+#if defined(__x86_64__) || defined(__aarch64__)
+w64_VREvent_t_2184::operator u64_VREvent_t_2184() const
+{
+    u64_VREvent_t_2184 ret;
+    ret.eventType = this->eventType;
+    ret.trackedDeviceIndex = this->trackedDeviceIndex;
+    ret.eventAgeSeconds = this->eventAgeSeconds;
+    ret.data = this->data;
+    return ret;
+}
+#endif
+
+#if defined(__x86_64__) || defined(__aarch64__)
+u64_VREvent_t_2184::operator w64_VREvent_t_2184() const
+{
+    w64_VREvent_t_2184 ret;
+    ret.eventType = this->eventType;
+    ret.trackedDeviceIndex = this->trackedDeviceIndex;
+    ret.eventAgeSeconds = this->eventAgeSeconds;
+    ret.data = this->data;
+    return ret;
+}
+#endif
+
+#ifdef __i386__
+w32_VREvent_t_2184::operator u32_VREvent_t_2184() const
+{
+    u32_VREvent_t_2184 ret;
+    ret.eventType = this->eventType;
+    ret.trackedDeviceIndex = this->trackedDeviceIndex;
+    ret.eventAgeSeconds = this->eventAgeSeconds;
+    ret.data = this->data;
+    return ret;
+}
+#endif
+
+#ifdef __i386__
+u32_VREvent_t_2184::operator w32_VREvent_t_2184() const
+{
+    w32_VREvent_t_2184 ret;
+    ret.eventType = this->eventType;
+    ret.trackedDeviceIndex = this->trackedDeviceIndex;
+    ret.eventAgeSeconds = this->eventAgeSeconds;
+    ret.data = this->data;
+    return ret;
+}
+#endif
+
+#if defined(__x86_64__) || defined(__aarch64__)
+w32_VREvent_t_2184::operator u64_VREvent_t_2184() const
+{
+    u64_VREvent_t_2184 ret;
+    ret.eventType = this->eventType;
+    ret.trackedDeviceIndex = this->trackedDeviceIndex;
+    ret.eventAgeSeconds = this->eventAgeSeconds;
+    ret.data = this->data;
+    return ret;
+}
+#endif
+
+#if defined(__x86_64__) || defined(__aarch64__)
+u64_VREvent_t_2184::operator w32_VREvent_t_2184() const
+{
+    w32_VREvent_t_2184 ret;
+    ret.eventType = this->eventType;
+    ret.trackedDeviceIndex = this->trackedDeviceIndex;
+    ret.eventAgeSeconds = this->eventAgeSeconds;
+    ret.data = this->data;
+    return ret;
+}
+#endif
 
 #if defined(__x86_64__) || defined(__aarch64__)
 w64_VREvent_t_223::operator u64_VREvent_t_223() const
@@ -20262,7 +20940,7 @@ u64_VRTextureWithDepth_t::operator w32_VRTextureWithDepth_t() const
 }
 #endif
 
-C_ASSERT( sizeof(w64_VRTextureWithMotion_t) >= 216 );
+C_ASSERT( sizeof(w64_VRTextureWithMotion_t) >= 200 );
 C_ASSERT( offsetof(w64_VRTextureWithMotion_t, handle) == 0 );
 C_ASSERT( sizeof(w64_VRTextureWithMotion_t().handle) >= 8 );
 C_ASSERT( offsetof(w64_VRTextureWithMotion_t, eType) == 8 );
@@ -20274,9 +20952,9 @@ C_ASSERT( sizeof(w64_VRTextureWithMotion_t().mDeviceToAbsoluteTracking) >= 48 );
 C_ASSERT( offsetof(w64_VRTextureWithMotion_t, depth) == 64 );
 C_ASSERT( sizeof(w64_VRTextureWithMotion_t().depth) >= 80 );
 C_ASSERT( offsetof(w64_VRTextureWithMotion_t, motion) == 144 );
-C_ASSERT( sizeof(w64_VRTextureWithMotion_t().motion) >= 72 );
+C_ASSERT( sizeof(w64_VRTextureWithMotion_t().motion) >= 56 );
 
-C_ASSERT( sizeof(u64_VRTextureWithMotion_t) >= 216 );
+C_ASSERT( sizeof(u64_VRTextureWithMotion_t) >= 200 );
 C_ASSERT( offsetof(u64_VRTextureWithMotion_t, handle) == 0 );
 C_ASSERT( sizeof(u64_VRTextureWithMotion_t().handle) >= 8 );
 C_ASSERT( offsetof(u64_VRTextureWithMotion_t, eType) == 8 );
@@ -20288,9 +20966,9 @@ C_ASSERT( sizeof(u64_VRTextureWithMotion_t().mDeviceToAbsoluteTracking) >= 48 );
 C_ASSERT( offsetof(u64_VRTextureWithMotion_t, depth) == 64 );
 C_ASSERT( sizeof(u64_VRTextureWithMotion_t().depth) >= 80 );
 C_ASSERT( offsetof(u64_VRTextureWithMotion_t, motion) == 144 );
-C_ASSERT( sizeof(u64_VRTextureWithMotion_t().motion) >= 72 );
+C_ASSERT( sizeof(u64_VRTextureWithMotion_t().motion) >= 56 );
 
-C_ASSERT( sizeof(w32_VRTextureWithMotion_t) >= 204 );
+C_ASSERT( sizeof(w32_VRTextureWithMotion_t) >= 188 );
 C_ASSERT( offsetof(w32_VRTextureWithMotion_t, handle) == 0 );
 C_ASSERT( sizeof(w32_VRTextureWithMotion_t().handle) >= 4 );
 C_ASSERT( offsetof(w32_VRTextureWithMotion_t, eType) == 4 );
@@ -20302,9 +20980,9 @@ C_ASSERT( sizeof(w32_VRTextureWithMotion_t().mDeviceToAbsoluteTracking) >= 48 );
 C_ASSERT( offsetof(w32_VRTextureWithMotion_t, depth) == 60 );
 C_ASSERT( sizeof(w32_VRTextureWithMotion_t().depth) >= 76 );
 C_ASSERT( offsetof(w32_VRTextureWithMotion_t, motion) == 136 );
-C_ASSERT( sizeof(w32_VRTextureWithMotion_t().motion) >= 68 );
+C_ASSERT( sizeof(w32_VRTextureWithMotion_t().motion) >= 52 );
 
-C_ASSERT( sizeof(u32_VRTextureWithMotion_t) >= 204 );
+C_ASSERT( sizeof(u32_VRTextureWithMotion_t) >= 188 );
 C_ASSERT( offsetof(u32_VRTextureWithMotion_t, handle) == 0 );
 C_ASSERT( sizeof(u32_VRTextureWithMotion_t().handle) >= 4 );
 C_ASSERT( offsetof(u32_VRTextureWithMotion_t, eType) == 4 );
@@ -20316,7 +20994,7 @@ C_ASSERT( sizeof(u32_VRTextureWithMotion_t().mDeviceToAbsoluteTracking) >= 48 );
 C_ASSERT( offsetof(u32_VRTextureWithMotion_t, depth) == 60 );
 C_ASSERT( sizeof(u32_VRTextureWithMotion_t().depth) >= 76 );
 C_ASSERT( offsetof(u32_VRTextureWithMotion_t, motion) == 136 );
-C_ASSERT( sizeof(u32_VRTextureWithMotion_t().motion) >= 68 );
+C_ASSERT( sizeof(u32_VRTextureWithMotion_t().motion) >= 52 );
 
 #if defined(__x86_64__) || defined(__aarch64__)
 w32_VRTextureWithMotion_t::operator u64_VRTextureWithMotion_t() const

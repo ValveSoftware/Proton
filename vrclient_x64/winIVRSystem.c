@@ -13712,9 +13712,9 @@ const char * __thiscall winIVRSystem_IVRSystem_026_GetPropErrorNameFromEnum(stru
     return get_unix_buffer( params._ret );
 }
 
-int8_t __thiscall winIVRSystem_IVRSystem_026_PollNextEvent(struct w_iface *_this, w_VREvent_t_223 *pEvent, uint32_t uncbVREvent)
+int8_t __thiscall winIVRSystem_IVRSystem_026_PollNextEvent(struct w_iface *_this, w_VREvent_t_2184 *pEvent, uint32_t uncbVREvent)
 {
-    w_VREvent_t_223 w_pEvent;
+    w_VREvent_t_2184 w_pEvent;
     struct IVRSystem_IVRSystem_026_PollNextEvent_params params =
     {
         .u_iface = _this->u_iface,
@@ -13729,9 +13729,9 @@ int8_t __thiscall winIVRSystem_IVRSystem_026_PollNextEvent(struct w_iface *_this
     return params._ret;
 }
 
-int8_t __thiscall winIVRSystem_IVRSystem_026_PollNextEventWithPose(struct w_iface *_this, uint32_t eOrigin, w_VREvent_t_223 *pEvent, uint32_t uncbVREvent, TrackedDevicePose_t *pTrackedDevicePose)
+int8_t __thiscall winIVRSystem_IVRSystem_026_PollNextEventWithPose(struct w_iface *_this, uint32_t eOrigin, w_VREvent_t_2184 *pEvent, uint32_t uncbVREvent, TrackedDevicePose_t *pTrackedDevicePose)
 {
-    w_VREvent_t_223 w_pEvent;
+    w_VREvent_t_2184 w_pEvent;
     struct IVRSystem_IVRSystem_026_PollNextEventWithPose_params params =
     {
         .u_iface = _this->u_iface,
@@ -13748,9 +13748,9 @@ int8_t __thiscall winIVRSystem_IVRSystem_026_PollNextEventWithPose(struct w_ifac
     return params._ret;
 }
 
-int8_t __thiscall winIVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays(struct w_iface *_this, uint32_t eOrigin, w_VREvent_t_223 *pEvent, uint32_t uncbVREvent, TrackedDevicePose_t *pTrackedDevicePose, uint64_t *pulOverlayHandle)
+int8_t __thiscall winIVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays(struct w_iface *_this, uint32_t eOrigin, w_VREvent_t_2184 *pEvent, uint32_t uncbVREvent, TrackedDevicePose_t *pTrackedDevicePose, uint64_t *pulOverlayHandle)
 {
-    w_VREvent_t_223 w_pEvent;
+    w_VREvent_t_2184 w_pEvent;
     struct IVRSystem_IVRSystem_026_PollNextEventWithPoseAndOverlays_params params =
     {
         .u_iface = _this->u_iface,

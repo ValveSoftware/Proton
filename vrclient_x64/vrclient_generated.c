@@ -26,6 +26,8 @@ static const struct { const char *iface_version; iface_constructor ctor; } const
     {"FnTable:IVRChaperoneSetup_005", create_winIVRChaperoneSetup_IVRChaperoneSetup_005_FnTable},
     {"IVRChaperoneSetup_006", create_winIVRChaperoneSetup_IVRChaperoneSetup_006},
     {"FnTable:IVRChaperoneSetup_006", create_winIVRChaperoneSetup_IVRChaperoneSetup_006_FnTable},
+    {"IVRChaperoneSetup_007", create_winIVRChaperoneSetup_IVRChaperoneSetup_007},
+    {"FnTable:IVRChaperoneSetup_007", create_winIVRChaperoneSetup_IVRChaperoneSetup_007_FnTable},
     {"IVRChaperone_002", create_winIVRChaperone_IVRChaperone_002},
     {"FnTable:IVRChaperone_002", create_winIVRChaperone_IVRChaperone_002_FnTable},
     {"IVRChaperone_003", create_winIVRChaperone_IVRChaperone_003},
@@ -108,6 +110,8 @@ static const struct { const char *iface_version; iface_constructor ctor; } const
     {"FnTable:IVRInput_010", create_winIVRInput_IVRInput_010_FnTable},
     {"IVRInput_011", create_winIVRInput_IVRInput_011},
     {"FnTable:IVRInput_011", create_winIVRInput_IVRInput_011_FnTable},
+    {"IVRInput_012", create_winIVRInput_IVRInput_012},
+    {"FnTable:IVRInput_012", create_winIVRInput_IVRInput_012_FnTable},
     {"IVRMailbox_001", create_winIVRMailbox_IVRMailbox_001},
     {"FnTable:IVRMailbox_001", create_winIVRMailbox_IVRMailbox_001_FnTable},
     {"IVRNotifications_001", create_winIVRNotifications_IVRNotifications_001},
@@ -166,6 +170,8 @@ static const struct { const char *iface_version; iface_constructor ctor; } const
     {"FnTable:IVROverlay_027", create_winIVROverlay_IVROverlay_027_FnTable},
     {"IVROverlay_028", create_winIVROverlay_IVROverlay_028},
     {"FnTable:IVROverlay_028", create_winIVROverlay_IVROverlay_028_FnTable},
+    {"IVROverlay_029", create_winIVROverlay_IVROverlay_029},
+    {"FnTable:IVROverlay_029", create_winIVROverlay_IVROverlay_029_FnTable},
     {"IVRRenderModels_001", create_winIVRRenderModels_IVRRenderModels_001},
     {"FnTable:IVRRenderModels_001", create_winIVRRenderModels_IVRRenderModels_001_FnTable},
     {"IVRRenderModels_002", create_winIVRRenderModels_IVRRenderModels_002},
@@ -178,6 +184,8 @@ static const struct { const char *iface_version; iface_constructor ctor; } const
     {"FnTable:IVRRenderModels_006", create_winIVRRenderModels_IVRRenderModels_006_FnTable},
     {"IVRResources_001", create_winIVRResources_IVRResources_001},
     {"FnTable:IVRResources_001", create_winIVRResources_IVRResources_001_FnTable},
+    {"IVRRuntimeInformation_001", create_winIVRRuntimeInformation_IVRRuntimeInformation_001},
+    {"FnTable:IVRRuntimeInformation_001", create_winIVRRuntimeInformation_IVRRuntimeInformation_001_FnTable},
     {"IVRScreenshots_001", create_winIVRScreenshots_IVRScreenshots_001},
     {"FnTable:IVRScreenshots_001", create_winIVRScreenshots_IVRScreenshots_001_FnTable},
     {"IVRSettings_001", create_winIVRSettings_IVRSettings_001},
@@ -271,6 +279,8 @@ static const struct { const char *iface_version; iface_destructor dtor; } destru
     {"FnTable:IVRChaperoneSetup_005", destroy_winIVRChaperoneSetup_IVRChaperoneSetup_005_FnTable},
     {"IVRChaperoneSetup_006", destroy_winIVRChaperoneSetup_IVRChaperoneSetup_006},
     {"FnTable:IVRChaperoneSetup_006", destroy_winIVRChaperoneSetup_IVRChaperoneSetup_006_FnTable},
+    {"IVRChaperoneSetup_007", destroy_winIVRChaperoneSetup_IVRChaperoneSetup_007},
+    {"FnTable:IVRChaperoneSetup_007", destroy_winIVRChaperoneSetup_IVRChaperoneSetup_007_FnTable},
     {"IVRChaperone_002", destroy_winIVRChaperone_IVRChaperone_002},
     {"FnTable:IVRChaperone_002", destroy_winIVRChaperone_IVRChaperone_002_FnTable},
     {"IVRChaperone_003", destroy_winIVRChaperone_IVRChaperone_003},
@@ -353,6 +363,8 @@ static const struct { const char *iface_version; iface_destructor dtor; } destru
     {"FnTable:IVRInput_010", destroy_winIVRInput_IVRInput_010_FnTable},
     {"IVRInput_011", destroy_winIVRInput_IVRInput_011},
     {"FnTable:IVRInput_011", destroy_winIVRInput_IVRInput_011_FnTable},
+    {"IVRInput_012", destroy_winIVRInput_IVRInput_012},
+    {"FnTable:IVRInput_012", destroy_winIVRInput_IVRInput_012_FnTable},
     {"IVRMailbox_001", destroy_winIVRMailbox_IVRMailbox_001},
     {"FnTable:IVRMailbox_001", destroy_winIVRMailbox_IVRMailbox_001_FnTable},
     {"IVRNotifications_001", destroy_winIVRNotifications_IVRNotifications_001},
@@ -411,6 +423,8 @@ static const struct { const char *iface_version; iface_destructor dtor; } destru
     {"FnTable:IVROverlay_027", destroy_winIVROverlay_IVROverlay_027_FnTable},
     {"IVROverlay_028", destroy_winIVROverlay_IVROverlay_028},
     {"FnTable:IVROverlay_028", destroy_winIVROverlay_IVROverlay_028_FnTable},
+    {"IVROverlay_029", destroy_winIVROverlay_IVROverlay_029},
+    {"FnTable:IVROverlay_029", destroy_winIVROverlay_IVROverlay_029_FnTable},
     {"IVRRenderModels_001", destroy_winIVRRenderModels_IVRRenderModels_001},
     {"FnTable:IVRRenderModels_001", destroy_winIVRRenderModels_IVRRenderModels_001_FnTable},
     {"IVRRenderModels_002", destroy_winIVRRenderModels_IVRRenderModels_002},
@@ -423,6 +437,8 @@ static const struct { const char *iface_version; iface_destructor dtor; } destru
     {"FnTable:IVRRenderModels_006", destroy_winIVRRenderModels_IVRRenderModels_006_FnTable},
     {"IVRResources_001", destroy_winIVRResources_IVRResources_001},
     {"FnTable:IVRResources_001", destroy_winIVRResources_IVRResources_001_FnTable},
+    {"IVRRuntimeInformation_001", destroy_winIVRRuntimeInformation_IVRRuntimeInformation_001},
+    {"FnTable:IVRRuntimeInformation_001", destroy_winIVRRuntimeInformation_IVRRuntimeInformation_001_FnTable},
     {"IVRScreenshots_001", destroy_winIVRScreenshots_IVRScreenshots_001},
     {"FnTable:IVRScreenshots_001", destroy_winIVRScreenshots_IVRScreenshots_001_FnTable},
     {"IVRSettings_001", destroy_winIVRSettings_IVRSettings_001},
@@ -509,6 +525,7 @@ extern void init_winIVROverlay_rtti( char * );
 extern void init_winIVROverlayView_rtti( char * );
 extern void init_winIVRRenderModels_rtti( char * );
 extern void init_winIVRResources_rtti( char * );
+extern void init_winIVRRuntimeInformation_rtti( char * );
 extern void init_winIVRScreenshots_rtti( char * );
 extern void init_winIVRSettings_rtti( char * );
 extern void init_winIVRSystem_rtti( char * );
@@ -533,6 +550,7 @@ void init_rtti( char *base )
     init_winIVROverlayView_rtti( base );
     init_winIVRRenderModels_rtti( base );
     init_winIVRResources_rtti( base );
+    init_winIVRRuntimeInformation_rtti( base );
     init_winIVRScreenshots_rtti( base );
     init_winIVRSettings_rtti( base );
     init_winIVRSystem_rtti( base );
