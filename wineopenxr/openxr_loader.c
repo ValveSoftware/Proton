@@ -214,7 +214,7 @@ static XrResult wine_openxr_init_once(void) {
   return XR_SUCCESS;
 }
 
-static int get_extensions(char **ret_instance_extensions, char **ret_device_extensions,
+static int get_extensions(HKEY vr_key, char **ret_instance_extensions, char **ret_device_extensions,
                           uint32_t *ret_physdev_vid, uint32_t *ret_physdev_pid) {
   PFN_xrGetVulkanInstanceExtensionsKHR pxrGetVulkanInstanceExtensionsKHR;
   PFN_xrGetSystem pxrGetSystem;
@@ -232,6 +232,9 @@ static int get_extensions(char **ret_instance_extensions, char **ret_device_exte
   VkPhysicalDevice vk_physdev;
   VkPhysicalDeviceProperties vk_dev_props;
   struct xrGetVulkanDeviceExtensionsKHR_params params;
+  LSTATUS status;
+  char str[256];
+  DWORD size;
 
   static const char *xr_extensions[] = {
       "XR_KHR_vulkan_enable",
@@ -286,6 +289,45 @@ static int get_extensions(char **ret_instance_extensions, char **ret_device_exte
   if (!wine_openxr_unix_init_once()) {
     WARN("unixlib initialization failed.\n");
     return XR_ERROR_INITIALIZATION_FAILED;
+  }
+
+  size = sizeof(str);
+  if (!(status = RegQueryValueExA(vr_key, "best_guess_vr_device", NULL, NULL, (BYTE *)str, &size)))
+  {
+    /* OpenVR was initialized without compositor running, use OpenVR registry info and don't attempt to initialize XR
+     * (avoid forcefully bringing compositor up). */
+    if (sscanf(str, "unmapped_PCIID:%04x:%04x", ret_physdev_vid, ret_physdev_pid ) != 2)
+    {
+      ERR("unexpected best_guess_vr_device %s.\n", debugstr_a(str));
+      return XR_ERROR_INITIALIZATION_FAILED;
+    }
+    TRACE("best_guess_vr_device %04x:%04x.\n", *ret_physdev_vid, *ret_physdev_pid);
+    if ((status = RegQueryValueExA(vr_key, str, NULL, NULL, NULL, &size)))
+    {
+      ERR( "%s not found.\n", debugstr_a(str));
+      return XR_ERROR_INITIALIZATION_FAILED;
+    }
+    *ret_device_extensions = malloc(size);
+    if ((status = RegQueryValueExA(vr_key, str, NULL, NULL, (BYTE *)*ret_device_extensions, &size)))
+    {
+      ERR( "%s not found.\n", debugstr_a(str));
+      return XR_ERROR_INITIALIZATION_FAILED;
+    }
+    TRACE("device extensions: %s.\n", debugstr_a(*ret_device_extensions));
+
+    if ((status = RegQueryValueExA(vr_key, "unmapped_openvr_vulkan_instance_extensions", NULL, NULL, NULL, &size)))
+    {
+      ERR( "%s not found.\n", debugstr_a(str));
+      return XR_ERROR_INITIALIZATION_FAILED;
+    }
+    *ret_instance_extensions = malloc(size);
+    if ((status = RegQueryValueExA(vr_key, "unmapped_openvr_vulkan_instance_extensions", NULL, NULL, (BYTE *)*ret_instance_extensions, &size)))
+    {
+      ERR( "%s not found.\n", debugstr_a(str));
+      return XR_ERROR_INITIALIZATION_FAILED;
+    }
+    TRACE("instance extensions: %s.\n", debugstr_a(*ret_instance_extensions));
+    return XR_SUCCESS;
   }
 
   strcpy(xrCreateInfo.applicationInfo.applicationName, "wineopenxr test instance");
@@ -1970,7 +2012,7 @@ BOOL CDECL wineopenxr_init_registry(void)
         return FALSE;
     }
 
-    if (!get_extensions( &xr_inst_ext, &xr_dev_ext, &vid, &pid ))
+    if (!get_extensions( vr_key, &xr_inst_ext, &xr_dev_ext, &vid, &pid ))
     {
         TRACE( "Got XR extensions.\n" );
         if ((status = RegSetValueExA( vr_key, "openxr_vulkan_instance_extensions", 0, REG_SZ,

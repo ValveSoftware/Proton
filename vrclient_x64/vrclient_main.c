@@ -300,12 +300,13 @@ static DWORD WINAPI initialize_vr_data( void *arg )
     struct vrclient_init_registry_params params = {.vr_key = arg};
     HKEY vr_key = arg;
     HMODULE openxr;
+    NTSTATUS status;
 
-    VRCLIENT_CALL( vrclient_init_registry, &params );
+    status = WINE_UNIX_CALL( unix_vrclient_init_registry, &params );
 
-    if (!params._ret)
+    if (status || !params._ret)
     {
-        ERR( "Failed to initialize VR info.\n" );
+        ERR( "Failed to initialize VR info, status %#lx, ret %d.\n", status, params._ret );
         set_vr_status( vr_key, -1 );
     }
     else
