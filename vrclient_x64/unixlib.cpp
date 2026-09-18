@@ -21,6 +21,9 @@ static PFN_vkCreateInstance p_vkCreateInstance;
 static PFN_vkDestroyInstance p_vkDestroyInstance;
 static PFN_vkEnumeratePhysicalDevices p_vkEnumeratePhysicalDevices;
 PFN_vkGetPhysicalDeviceProperties p_vkGetPhysicalDeviceProperties;
+PFN_vkEnumerateDeviceExtensionProperties p_vkEnumerateDeviceExtensionProperties;
+PFN_vkEnumerateInstanceExtensionProperties p_vkEnumerateInstanceExtensionProperties;
+
 static void *vulkan;
 
 BOOL load_vulkan(void)
@@ -46,6 +49,8 @@ BOOL load_vulkan(void)
     LOAD_FUNC( vkDestroyInstance )
     LOAD_FUNC( vkEnumeratePhysicalDevices )
     LOAD_FUNC( vkGetPhysicalDeviceProperties )
+    LOAD_FUNC( vkEnumerateDeviceExtensionProperties )
+    LOAD_FUNC( vkEnumerateInstanceExtensionProperties )
 
 #undef LOAD_FUNC
 
@@ -104,7 +109,27 @@ static int parse_extensions( const char *extensions, char ***list )
     return count;
 }
 
-static void map_device_extensions( char **exts )
+static void filter_extensions( char **exts, unsigned int *ext_count, VkExtensionProperties *supported_exts,
+                               uint32_t supported_ext_count )
+{
+    unsigned int i, j;
+
+    for (i = 0; i < *ext_count; ++i)
+    {
+        for (j = 0; j < supported_ext_count; ++j)
+        {
+            if (!strcasecmp(supported_exts[j].extensionName, exts[i])) break;
+        }
+        if (j < supported_ext_count) continue;
+
+        WARN( "Extension %s is not supported, skipping.\n", debugstr_a(exts[i]) );
+        --*ext_count;
+        memmove( &exts[i], &exts[i + 1], (*ext_count - i) * sizeof(exts[i]) );
+        --i;
+    }
+}
+
+static void map_extensions( char **buffer, char **exts, unsigned int ext_count, bool map = true )
 {
     static struct
     {
@@ -117,24 +142,42 @@ static void map_device_extensions( char **exts )
         { "VK_KHR_external_semaphore_fd", "VK_KHR_external_semaphore_win32" },
         { "VK_KHR_external_fence_fd", "VK_KHR_external_fence_win32" },
     };
-    int i, j, count;
-    char **list, *p;
+    int i, j, len;
+    char *p;
+    const char *mapped_ext;
 
-    count = parse_extensions( *exts, &list );
-    p = *exts = (char *)calloc( 1, strlen( *exts ) + 1 + ARRAY_SIZE(map_extensions) * 10 );
-    for (i = 0; i < count; ++i)
+    len = strlen( *buffer );
+    free( *buffer );
+    p = *buffer = (char *)calloc( 1, len + 1 + ARRAY_SIZE(map_extensions) * 10 );
+    for (i = 0; i < ext_count; ++i)
     {
-        TRACE("%s\n", list[i]);
-        for (j = 0; j < ARRAY_SIZE(map_extensions); ++j)
+        TRACE("%s\n", exts[i]);
+        mapped_ext = exts[i];
+        if (map)
         {
-            if (!strcmp( list[i], map_extensions[j].unix_ext )) break;
+            for (j = 0; j < ARRAY_SIZE(map_extensions); ++j)
+            {
+                if (!strcasecmp( exts[i], map_extensions[j].unix_ext ))
+                {
+                    mapped_ext = map_extensions[j].win32_ext;
+                    break;
+                }
+            }
         }
         if (i) *p++ = ' ';
-        strcpy( p, j == ARRAY_SIZE(map_extensions) ? list[i] : map_extensions[j].win32_ext );
+        strcpy( p, mapped_ext );
         p += strlen( p );
     }
-    if (list) free( list[0] );
-    free( list );
+}
+
+static int vk_device_rank( VkPhysicalDeviceType type )
+{
+    switch (type)
+    {
+        case VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU: return 3;
+        case VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU: return 2;
+        default: return 0;
+    }
 }
 
 template< typename Params >
@@ -155,16 +198,15 @@ static NTSTATUS vrclient_init_registry( Params *params, bool wow64 )
         .pApplicationInfo = &app_info,
     };
 
-    uint32_t error, instance_extensions_count, device_count;
-    u_IVRClientCore_IVRClientCore_003 *client_core;
-    u_IVRCompositor_IVRCompositor_028 *compositor;
+    u_IVRRuntimeInformation_IVRRuntimeInformation_001 *runtime_info = nullptr;
+    uint32_t error, device_count;
+    u_IVRClientCore_IVRClientCore_003 *client_core = nullptr;
+    u_IVRCompositor_IVRCompositor_028 *compositor = nullptr;
     VkPhysicalDevice *phys_devices = NULL;
     VkPhysicalDeviceProperties prop = {};
     char *buffer = NULL, *new_buffer, *p;
-    char *xr_inst_ext, *xr_dev_ext;
     VkInstance vk_instance = NULL;
     BOOL vr_initialized = FALSE;
-    char **instance_extensions;
     HMODULE hvulkan = NULL;
     DWORD vr_status = ~0u;
     unsigned int length;
@@ -175,6 +217,10 @@ static NTSTATUS vrclient_init_registry( Params *params, bool wow64 )
     int return_code;
     unsigned int i;
     VkResult res;
+    uint32_t supported_ext_count, ext_count;
+    VkExtensionProperties *supported_exts;
+    char **list, *list_ptr;
+    int best_device_rank;
 
     TRACE( "Starting VR info initialization.\n" );
 
@@ -191,32 +237,77 @@ static NTSTATUS vrclient_init_registry( Params *params, bool wow64 )
     {
         if (error == VRInitError_Init_NoServerForBackgroundApp) TRACE( "VR server is not available.\n" );
         else ERR( "VR init failed, error %u.\n", error );
-        client_core = NULL;
-        goto failed;
+        if ((runtime_info = (u_IVRRuntimeInformation_IVRRuntimeInformation_001 *)client_core->GetGenericInterface( "IVRRuntimeInformation_001", &error )))
+            TRACE( "Got IVRRuntimeInformation.\n" );
+        else
+            goto failed;
     }
 
     hmd_present = !!client_core->BIsHmdPresent();
     TRACE( "hmd_present %#x.\n", hmd_present );
     set_reg_ascii_dword( params->vr_key, "is_hmd_present", hmd_present );
 
-    if (!(compositor = (u_IVRCompositor_IVRCompositor_028 *)client_core->GetGenericInterface( "IVRCompositor_028", &error )))
+    if (!runtime_info && !(compositor = (u_IVRCompositor_IVRCompositor_028 *)client_core->GetGenericInterface( "IVRCompositor_028", &error )))
     {
         ERR( "Could not get compositor, error %u.\n", error );
         goto failed;
     }
 
-    length = compositor->GetVulkanInstanceExtensionsRequired( nullptr, 0 );
-    if (!(buffer = (char *)malloc( length ))) goto failed;
-    *buffer = 0;
-    compositor->GetVulkanInstanceExtensionsRequired( buffer, length );
+    if (compositor)
+    {
+        length = compositor->GetVulkanInstanceExtensionsRequired( nullptr, 0 );
+        if (!(buffer = (char *)malloc( length ))) goto failed;
+        *buffer = 0;
+        compositor->GetVulkanInstanceExtensionsRequired( buffer, length );
+    }
+    else
+    {
+        length = 4096;
+        buffer = (char *)malloc( length );
+        *buffer = 0;
+        if (runtime_info->GetRequestedVulkanInstanceExtensions( 0, length, buffer, &length ))
+        {
+            TRACE( "GetRequestedVulkanInstanceExtensions(0) buffer %s, length %u.\n", debugstr_a(buffer), length );
+            if (0 && runtime_info->GetRequestedVulkanInstanceExtensions( 1, 0, NULL, &length ) && length > 1)
+            {
+                strcat( buffer, " " );
+                length = strlen( buffer );
+                runtime_info->GetRequestedVulkanInstanceExtensions( 1, 4096 - length - 1, buffer + length, &length );
+                TRACE( "GetRequestedVulkanInstanceExtensions(1) buffer %s, length %u.\n", debugstr_a(buffer), length );
+            }
+        }
+        else
+        {
+            ERR( "GetRequestedVulkanInstanceExtensions(0) failed.\n" );
+            free( buffer );
+            goto failed;
+        }
+    }
+
+    supported_ext_count = 0;
+    if (p_vkEnumerateInstanceExtensionProperties( NULL, &supported_ext_count, NULL)) goto failed;
+    supported_exts = (VkExtensionProperties *)malloc( supported_ext_count * sizeof(*supported_exts) );
+    if (p_vkEnumerateInstanceExtensionProperties( NULL, &supported_ext_count, supported_exts)) goto failed;
+
+    list_ptr = NULL;
+    ext_count = parse_extensions( buffer, &list );
+    if (list) list_ptr = list[0];
+    filter_extensions( list, &ext_count, supported_exts, supported_ext_count );
+
+    inst_info.enabledExtensionCount = ext_count;
+    inst_info.ppEnabledExtensionNames = list;
+    res = p_vkCreateInstance( &inst_info, NULL, &vk_instance );
+
+    map_extensions( &buffer, list, ext_count, false );
+    set_reg_ascii_str( params->vr_key, "unmapped_openvr_vulkan_instance_extensions", buffer );
+    map_extensions( &buffer, list, ext_count );
+
     TRACE( "Instance extensions %s.\n", buffer );
     set_reg_ascii_str( params->vr_key, "openvr_vulkan_instance_extensions", buffer );
 
-    inst_info.enabledExtensionCount = parse_extensions( buffer, &instance_extensions );
-    inst_info.ppEnabledExtensionNames = instance_extensions;
-    res = p_vkCreateInstance( &inst_info, NULL, &vk_instance );
-    if (instance_extensions) free( instance_extensions[0] );
-    free( instance_extensions );
+    free( list_ptr );
+    free( list );
+    free( supported_exts );
     free( buffer );
 
     if (res != VK_SUCCESS)
@@ -237,9 +328,11 @@ static NTSTATUS vrclient_init_registry( Params *params, bool wow64 )
         goto failed;
     }
 
+    best_device_rank = 0;
     for (i = 0; i < device_count; ++i)
     {
         char name[256], *buffer;
+        int device_rank;
 
         p_vkGetPhysicalDeviceProperties( phys_devices[i], &prop );
         if (prop.apiVersion < VK_MAKE_VERSION( 1, 1, 0 ))
@@ -248,16 +341,65 @@ static NTSTATUS vrclient_init_registry( Params *params, bool wow64 )
             continue;
         }
 
-        length = compositor->GetVulkanDeviceExtensionsRequired( phys_devices[i], nullptr, 0 );
-        if (!(buffer = (char *)malloc( length ))) goto failed;
-        *buffer = 0;
-        compositor->GetVulkanDeviceExtensionsRequired( phys_devices[i], buffer, length );
-        map_device_extensions( &buffer );
+        supported_ext_count = 0;
+        if (p_vkEnumerateDeviceExtensionProperties( phys_devices[i], NULL, &supported_ext_count, NULL)) goto failed;
+        supported_exts = (VkExtensionProperties *)malloc( supported_ext_count * sizeof(*supported_exts) );
+        if (p_vkEnumerateDeviceExtensionProperties( phys_devices[i], NULL, &supported_ext_count, supported_exts)) goto failed;
+
+        if (compositor)
+        {
+            length = compositor->GetVulkanDeviceExtensionsRequired( phys_devices[i], nullptr, 0 );
+            if (!(buffer = (char *)malloc( length ))) goto failed;
+            *buffer = 0;
+            compositor->GetVulkanDeviceExtensionsRequired( phys_devices[i], buffer, length );
+        }
+        else
+        {
+            length = 4096;
+            buffer = (char *)malloc( length );
+
+            *buffer = 0;
+            if (runtime_info->GetRequestedVulkanDeviceExtensions( 0, length, buffer, &length ))
+            {
+                TRACE( "GetRequestedVulkanDeviceExtensions(0) buffer %s, length %u.\n", debugstr_a(buffer), length );
+                if (runtime_info->GetRequestedVulkanDeviceExtensions( 1, 0, NULL, &length ) && length > 1)
+                {
+                    strcat( buffer, " " );
+                    length = strlen( buffer );
+                    runtime_info->GetRequestedVulkanDeviceExtensions( 1, 4096 - length - 1, buffer + length, &length );
+                    TRACE( "GetRequestedVulkanDeviceExtensions(1) buffer %s, length %u.\n", debugstr_a(buffer), length );
+                }
+            }
+            else
+            {
+                ERR( "GetRequestedVulkanDeviceExtensions(0) failed.\n" );
+                free( buffer );
+                continue;
+            }
+        }
+        list_ptr = NULL;
+        ext_count = parse_extensions( buffer, &list );
+        if (list) list_ptr = list[0];
+        filter_extensions( list, &ext_count, supported_exts, supported_ext_count );
+        if (!compositor && (device_rank = vk_device_rank( prop.deviceType )) > best_device_rank)
+        {
+            /* if compositor is not running and we are getting extensions through runtime_info, set the values for
+             * wineopenxr. */
+            sprintf( name, "unmapped_PCIID:%04x:%04x", prop.vendorID, (uint16_t)prop.deviceID );
+            set_reg_ascii_str( params->vr_key, "best_guess_vr_device", name );
+            map_extensions( &buffer, list, ext_count, false );
+            set_reg_ascii_str( params->vr_key, name, buffer );
+            best_device_rank = device_rank;
+        }
+        map_extensions( &buffer, list, ext_count );
 
         sprintf( name, "PCIID:%04x:%04x", prop.vendorID, (uint16_t)prop.deviceID );
         TRACE( "%s: %s.\n", name, buffer );
         set_reg_ascii_str( params->vr_key, name, buffer );
 
+        free( list_ptr );
+        free( list );
+        free( supported_exts );
         free( buffer );
     }
 
