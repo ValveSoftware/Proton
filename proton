@@ -1319,8 +1319,6 @@ def default_compat_config():
             ret.add("nomfdxgiman")
 
         if appid in [
-                # OPWR may be causing text input delays in login windows in these games on Wayland due to
-                # blit happening before presentation
                 "1172620", #Sea of Thieves
                 "962130", #Grounded
                 "495420", #State of Decay 2: Juggernaut Edition
@@ -1342,11 +1340,12 @@ def default_compat_config():
                 "1180660", #Tell Me Why
                 "1238430", #Tell Me Why Chapter 2
                 "1266670", #Tell Me Why Chapter 3
-                # Other issues arising from OWPR code path in apps, e. g., hitting unimplemented bits in
-                # d3dcompiler.
                 "230410", #Warframe
                 "3513350", #Wuthering Waves
                 "3728370",
+                "4520000",
+                "5187730",
+                "5270630", 
                 ]:
             ret.add("noopwr")
 
