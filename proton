@@ -1376,6 +1376,7 @@ def default_compat_config():
                 "789910", #Planet of the Apes: Last Frontier
                 "1183470", #Imperiums: Greek Wars
                 "876340", #VR Slots 3D
+                "813780", #Age of Empires II: Definitive Edition
                 ]:
             ret.add("heapdelayfree")
 
