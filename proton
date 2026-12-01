@@ -1491,6 +1491,7 @@ default_cpu_limit = {
     "115320"    :  "8",   # Prototype 2
     "65540"     :  "16",  # Gothic 1 Classic
     "1038250"   :  "P",   # DIRT 5
+    "607890"    :  "16",  # Sword Art Online: Hollow Realization Deluxe Edition
 }
 
 fex_application_profiles = {
