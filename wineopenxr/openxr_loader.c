@@ -1530,59 +1530,102 @@ XrResult WINAPI xrCreateVulkanInstanceKHR(XrInstance instance,
   return context.ret;
 }
 
-/* Little Nightmares VR (Unity OpenXR) was seen passing a VkDeviceCreateInfo whose
- * queue create infos add up to ~4 billion queues, crashing winevulkan.  Dump what
- * we get, and optionally (WINEOPENXR_SANITIZE_QUEUES=1) drop/clamp invalid entries. */
-static VkDeviceQueueCreateInfo *check_queue_create_infos(VkPhysicalDevice phys_dev, VkDeviceCreateInfo *info)
+/* Some applications pass a VkDeviceCreateInfo to xrCreateVulkanDeviceKHR() whose
+ * pQueueCreateInfos points to stale stack memory (seen with the Unity OpenXR plugin in
+ * Little Nightmares VR: Altered Echoes, where it held a VkFenceCreateInfo and a
+ * queueCount of ~4 billion by the time it was read).  On Windows the stale memory
+ * usually still holds the intended data.  Valid queue create infos are passed through
+ * untouched; invalid entries are dropped or clamped, falling back to a single graphics
+ * queue if nothing valid is left. */
+static const float default_queue_priority = 1.0f;
+
+static BOOL queue_create_info_valid(const VkDeviceQueueCreateInfo *q, const VkQueueFamilyProperties *props,
+                                    uint32_t family_count)
 {
-  VkQueueFamilyProperties props[32];
-  uint32_t family_count = ARRAY_SIZE(props), i, j, n = 0, limit;
-  const char *env = getenv("WINEOPENXR_SANITIZE_QUEUES");
-  BOOL sanitize = env && *env && *env != '0';
-  VkDeviceQueueCreateInfo *out;
+  return q->sType == VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO && q->queueFamilyIndex < family_count &&
+         !(q->flags & ~VK_DEVICE_QUEUE_CREATE_PROTECTED_BIT) && q->pQueuePriorities;
+}
 
-  ERR("physdev %p, flags %#x, pNext %p, queueCreateInfoCount %u, pQueueCreateInfos %p, enabledExtensionCount %u, "
-      "pEnabledFeatures %p.\n", phys_dev, info->flags, info->pNext, info->queueCreateInfoCount,
-      info->pQueueCreateInfos, info->enabledExtensionCount, info->pEnabledFeatures);
+static VkDeviceQueueCreateInfo *sanitize_queue_create_infos(VkPhysicalDevice phys_dev, VkDeviceCreateInfo *info)
+{
+  VkDeviceQueueCreateInfo *out = NULL;
+  VkQueueFamilyProperties *props;
+  uint32_t family_count = 0, count, i, j, n = 0;
+  BOOL invalid;
 
-  vkGetPhysicalDeviceQueueFamilyProperties(phys_dev, &family_count, props);
-  for (i = 0; i < family_count; i++)
-    ERR("  family[%u]: flags %#x, queueCount %u.\n", i, props[i].queueFlags, props[i].queueCount);
-
-  limit = min(info->queueCreateInfoCount, 16);
-  for (i = 0; i < limit; i++) {
-    const VkDeviceQueueCreateInfo *q = &info->pQueueCreateInfos[i];
-    ERR("  queue[%u]: sType %u, pNext %p, flags %#x, family %u, queueCount %u, pQueuePriorities %p.\n", i, q->sType,
-        q->pNext, q->flags, q->queueFamilyIndex, q->queueCount, q->pQueuePriorities);
-  }
-
-  if (!sanitize || !(out = malloc(family_count * sizeof(*out))))
+  if (!info->queueCreateInfoCount)
     return NULL;
 
-  for (i = 0; i < limit && n < family_count; i++) {
+  vkGetPhysicalDeviceQueueFamilyProperties(phys_dev, &family_count, NULL);
+  if (!family_count || !(props = malloc(family_count * sizeof(*props))))
+    return NULL;
+  vkGetPhysicalDeviceQueueFamilyProperties(phys_dev, &family_count, props);
+
+  /* Each family may appear at most twice: once protected-capable, once not. */
+  count = info->queueCreateInfoCount;
+  invalid = count > 2 * family_count || !info->pQueueCreateInfos;
+  if (!info->pQueueCreateInfos)
+    count = 0;
+  count = min(count, 2 * family_count);
+
+  for (i = 0; i < count && !invalid; i++) {
+    const VkDeviceQueueCreateInfo *q = &info->pQueueCreateInfos[i];
+
+    TRACE("queue[%u]: sType %u, flags %#x, family %u, queueCount %u.\n", i, q->sType, q->flags,
+          q->queueFamilyIndex, q->queueCount);
+    if (!queue_create_info_valid(q, props, family_count) || !q->queueCount ||
+        q->queueCount > props[q->queueFamilyIndex].queueCount)
+      invalid = TRUE;
+    for (j = 0; j < i && !invalid; j++)
+      if (info->pQueueCreateInfos[j].queueFamilyIndex == q->queueFamilyIndex &&
+          info->pQueueCreateInfos[j].flags == q->flags)
+        invalid = TRUE;
+  }
+
+  if (!invalid || !(out = malloc((count + 1) * sizeof(*out)))) {
+    free(props);
+    return NULL;
+  }
+
+  for (i = 0; i < count; i++) {
     VkDeviceQueueCreateInfo q = info->pQueueCreateInfos[i];
 
-    if (q.sType != VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO || q.queueFamilyIndex >= family_count ||
-        !q.pQueuePriorities) {
-      ERR("  dropping queue[%u].\n", i);
+    if (!queue_create_info_valid(&q, props, family_count)) {
+      FIXME("Dropping invalid queue create info %u (sType %u, flags %#x, family %u, queueCount %u).\n", i,
+            q.sType, q.flags, q.queueFamilyIndex, q.queueCount);
       continue;
     }
     for (j = 0; j < n; j++)
-      if (out[j].queueFamilyIndex == q.queueFamilyIndex) break;
+      if (out[j].queueFamilyIndex == q.queueFamilyIndex && out[j].flags == q.flags) break;
     if (j < n) {
-      ERR("  dropping duplicate queue[%u] (family %u).\n", i, q.queueFamilyIndex);
+      FIXME("Dropping duplicate queue create info %u (family %u).\n", i, q.queueFamilyIndex);
       continue;
     }
     if (!q.queueCount || q.queueCount > props[q.queueFamilyIndex].queueCount) {
-      ERR("  clamping queue[%u] queueCount %u -> 1.\n", i, q.queueCount);
+      FIXME("Clamping queue create info %u queueCount %u to 1.\n", i, q.queueCount);
       q.queueCount = 1;
     }
     out[n++] = q;
   }
 
-  ERR("sanitized queueCreateInfoCount %u -> %u.\n", info->queueCreateInfoCount, n);
+  if (!n) {
+    for (i = 0; i < family_count; i++)
+      if (props[i].queueFlags & VK_QUEUE_GRAPHICS_BIT) break;
+    if (i == family_count) i = 0;
+    FIXME("No valid queue create infos left, using one queue of family %u.\n", i);
+    out[0].sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO;
+    out[0].pNext = NULL;
+    out[0].flags = 0;
+    out[0].queueFamilyIndex = i;
+    out[0].queueCount = 1;
+    out[0].pQueuePriorities = &default_queue_priority;
+    n = 1;
+  }
+
+  FIXME("Sanitized invalid queue create infos, count %u -> %u.\n", info->queueCreateInfoCount, n);
   info->queueCreateInfoCount = n;
   info->pQueueCreateInfos = out;
+  free(props);
   return out;
 }
 
@@ -1609,7 +1652,7 @@ XrResult WINAPI xrCreateVulkanDeviceKHR(XrInstance instance,
   *vulkanDevice = VK_NULL_HANDLE;
 
   vulkan_create_info = *createInfo->vulkanCreateInfo;
-  sanitized_queues = check_queue_create_infos(createInfo->vulkanPhysicalDevice, &vulkan_create_info);
+  sanitized_queues = sanitize_queue_create_infos(createInfo->vulkanPhysicalDevice, &vulkan_create_info);
   callback.sType = VK_STRUCTURE_TYPE_CREATE_INFO_WINE_DEVICE_CALLBACK;
   callback.native_create_callback = g_vk_create_device_callback;
   callback.context = (ULONG_PTR)&context;
