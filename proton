@@ -1572,6 +1572,8 @@ class Session:
             if self.env["SteamGameId"] in [
                     "747920",
                     "4005300",
+                    "518920",
+                    "457420",
                     ]:
                 self.env["PROTON_USE_WOW64"] = "1"
 
