@@ -212,7 +212,7 @@ uint32_t __thiscall winIVROverlay_IVROverlay_006_SetOverlayTexture( struct w_ifa
     params.eTextureType = state.texture.eType;
     params.pTexture = state.texture.handle;
     VRCLIENT_CALL( IVROverlay_IVROverlay_006_SetOverlayTexture, &params );
-    free_unix_overlay_texture( state.texture.eType, &state );
+    free_unix_overlay_texture( eTextureType, &state );
 
     return params._ret;
 }
