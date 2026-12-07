@@ -1506,6 +1506,9 @@ XrResult WINAPI xrCreateVulkanInstanceKHR(XrInstance instance,
 
   context.wine_instance = instance;
   context.create_info = (ULONG_PTR)createInfo;
+  /* Only set by the native callback; winevulkan may fail before reaching it. */
+  context.ret = XR_ERROR_RUNTIME_FAILURE;
+  *vulkanInstance = VK_NULL_HANDLE;
 
   vulkan_create_info = *createInfo->vulkanCreateInfo;
   callback.sType = VK_STRUCTURE_TYPE_CREATE_INFO_WINE_INSTANCE_CALLBACK;
@@ -1516,12 +1519,71 @@ XrResult WINAPI xrCreateVulkanInstanceKHR(XrInstance instance,
 
   *vulkanResult = vkCreateInstance(&vulkan_create_info, createInfo->vulkanAllocator, vulkanInstance);
 
+  if (*vulkanResult != VK_SUCCESS)
+    ERR("vkCreateInstance failed: vk result %d, xr result %d.\n", *vulkanResult, context.ret);
+
   if (context.ret == XR_SUCCESS && *vulkanResult != VK_SUCCESS) {
     WARN("winevulkan instance creation failed after native xrCreateVulkanInstanceKHR() success.\n");
   }
 
   TRACE("result %d, vk result %d.\n", context.ret, *vulkanResult);
   return context.ret;
+}
+
+/* Little Nightmares VR (Unity OpenXR) was seen passing a VkDeviceCreateInfo whose
+ * queue create infos add up to ~4 billion queues, crashing winevulkan.  Dump what
+ * we get, and optionally (WINEOPENXR_SANITIZE_QUEUES=1) drop/clamp invalid entries. */
+static VkDeviceQueueCreateInfo *check_queue_create_infos(VkPhysicalDevice phys_dev, VkDeviceCreateInfo *info)
+{
+  VkQueueFamilyProperties props[32];
+  uint32_t family_count = ARRAY_SIZE(props), i, j, n = 0, limit;
+  const char *env = getenv("WINEOPENXR_SANITIZE_QUEUES");
+  BOOL sanitize = env && *env && *env != '0';
+  VkDeviceQueueCreateInfo *out;
+
+  ERR("physdev %p, flags %#x, pNext %p, queueCreateInfoCount %u, pQueueCreateInfos %p, enabledExtensionCount %u, "
+      "pEnabledFeatures %p.\n", phys_dev, info->flags, info->pNext, info->queueCreateInfoCount,
+      info->pQueueCreateInfos, info->enabledExtensionCount, info->pEnabledFeatures);
+
+  vkGetPhysicalDeviceQueueFamilyProperties(phys_dev, &family_count, props);
+  for (i = 0; i < family_count; i++)
+    ERR("  family[%u]: flags %#x, queueCount %u.\n", i, props[i].queueFlags, props[i].queueCount);
+
+  limit = min(info->queueCreateInfoCount, 16);
+  for (i = 0; i < limit; i++) {
+    const VkDeviceQueueCreateInfo *q = &info->pQueueCreateInfos[i];
+    ERR("  queue[%u]: sType %u, pNext %p, flags %#x, family %u, queueCount %u, pQueuePriorities %p.\n", i, q->sType,
+        q->pNext, q->flags, q->queueFamilyIndex, q->queueCount, q->pQueuePriorities);
+  }
+
+  if (!sanitize || !(out = malloc(family_count * sizeof(*out))))
+    return NULL;
+
+  for (i = 0; i < limit && n < family_count; i++) {
+    VkDeviceQueueCreateInfo q = info->pQueueCreateInfos[i];
+
+    if (q.sType != VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO || q.queueFamilyIndex >= family_count ||
+        !q.pQueuePriorities) {
+      ERR("  dropping queue[%u].\n", i);
+      continue;
+    }
+    for (j = 0; j < n; j++)
+      if (out[j].queueFamilyIndex == q.queueFamilyIndex) break;
+    if (j < n) {
+      ERR("  dropping duplicate queue[%u] (family %u).\n", i, q.queueFamilyIndex);
+      continue;
+    }
+    if (!q.queueCount || q.queueCount > props[q.queueFamilyIndex].queueCount) {
+      ERR("  clamping queue[%u] queueCount %u -> 1.\n", i, q.queueCount);
+      q.queueCount = 1;
+    }
+    out[n++] = q;
+  }
+
+  ERR("sanitized queueCreateInfoCount %u -> %u.\n", info->queueCreateInfoCount, n);
+  info->queueCreateInfoCount = n;
+  info->pQueueCreateInfos = out;
+  return out;
 }
 
 XrResult WINAPI xrCreateVulkanDeviceKHR(XrInstance instance,
@@ -1531,6 +1593,7 @@ XrResult WINAPI xrCreateVulkanDeviceKHR(XrInstance instance,
   struct vk_create_callback_context context;
   VkCreateInfoWineDeviceCallback callback;
   VkDeviceCreateInfo vulkan_create_info;
+  VkDeviceQueueCreateInfo *sanitized_queues;
 
   TRACE("instance %#I64x, createInfo %p, vulkanDevice %p, vulkanResult %p.\n", (ULONG64)instance, createInfo, vulkanDevice,
         vulkanResult);
@@ -1541,8 +1604,12 @@ XrResult WINAPI xrCreateVulkanDeviceKHR(XrInstance instance,
 
   context.wine_instance = instance;
   context.create_info = (ULONG_PTR)createInfo;
+  /* Only set by the native callback; winevulkan may fail before reaching it. */
+  context.ret = XR_ERROR_RUNTIME_FAILURE;
+  *vulkanDevice = VK_NULL_HANDLE;
 
   vulkan_create_info = *createInfo->vulkanCreateInfo;
+  sanitized_queues = check_queue_create_infos(createInfo->vulkanPhysicalDevice, &vulkan_create_info);
   callback.sType = VK_STRUCTURE_TYPE_CREATE_INFO_WINE_DEVICE_CALLBACK;
   callback.native_create_callback = g_vk_create_device_callback;
   callback.context = (ULONG_PTR)&context;
@@ -1551,6 +1618,10 @@ XrResult WINAPI xrCreateVulkanDeviceKHR(XrInstance instance,
 
   *vulkanResult =
       vkCreateDevice(createInfo->vulkanPhysicalDevice, &vulkan_create_info, createInfo->vulkanAllocator, vulkanDevice);
+
+  free(sanitized_queues);
+  if (*vulkanResult != VK_SUCCESS)
+    ERR("vkCreateDevice failed: vk result %d, xr result %d.\n", *vulkanResult, context.ret);
 
   if (context.ret == XR_SUCCESS && *vulkanResult != VK_SUCCESS) {
     WARN("winevulkan instance creation failed after native xrCreateVulkanInstanceKHR() success.\n");
