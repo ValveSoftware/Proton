@@ -198,6 +198,7 @@ static NTSTATUS vrclient_init_registry( Params *params, bool wow64 )
         .pApplicationInfo = &app_info,
     };
 
+    static const unsigned int ext_bufsize = 4096;
     u_IVRRuntimeInformation_IVRRuntimeInformation_001 *runtime_info = nullptr;
     uint32_t error, device_count;
     u_IVRClientCore_IVRClientCore_003 *client_core = nullptr;
@@ -262,17 +263,17 @@ static NTSTATUS vrclient_init_registry( Params *params, bool wow64 )
     }
     else
     {
-        length = 4096;
+        length = ext_bufsize;
         buffer = (char *)malloc( length );
         *buffer = 0;
         if (runtime_info->GetRequestedVulkanInstanceExtensions( 0, length, buffer, &length ))
         {
             TRACE( "GetRequestedVulkanInstanceExtensions(0) buffer %s, length %u.\n", debugstr_a(buffer), length );
-            if (0 && runtime_info->GetRequestedVulkanInstanceExtensions( 1, 0, NULL, &length ) && length > 1)
+            if (length < ext_bufsize - 1 && runtime_info->GetRequestedVulkanInstanceExtensions( 1, 0, NULL, &length ) && length > 1)
             {
                 strcat( buffer, " " );
                 length = strlen( buffer );
-                runtime_info->GetRequestedVulkanInstanceExtensions( 1, 4096 - length - 1, buffer + length, &length );
+                runtime_info->GetRequestedVulkanInstanceExtensions( 1, ext_bufsize - length - 1, buffer + length, &length );
                 TRACE( "GetRequestedVulkanInstanceExtensions(1) buffer %s, length %u.\n", debugstr_a(buffer), length );
             }
         }
@@ -355,18 +356,18 @@ static NTSTATUS vrclient_init_registry( Params *params, bool wow64 )
         }
         else
         {
-            length = 4096;
+            length = ext_bufsize;
             buffer = (char *)malloc( length );
 
             *buffer = 0;
             if (runtime_info->GetRequestedVulkanDeviceExtensions( 0, length, buffer, &length ))
             {
                 TRACE( "GetRequestedVulkanDeviceExtensions(0) buffer %s, length %u.\n", debugstr_a(buffer), length );
-                if (runtime_info->GetRequestedVulkanDeviceExtensions( 1, 0, NULL, &length ) && length > 1)
+                if (length < ext_bufsize - 1 && runtime_info->GetRequestedVulkanDeviceExtensions( 1, 0, NULL, &length ) && length > 1)
                 {
                     strcat( buffer, " " );
                     length = strlen( buffer );
-                    runtime_info->GetRequestedVulkanDeviceExtensions( 1, 4096 - length - 1, buffer + length, &length );
+                    runtime_info->GetRequestedVulkanDeviceExtensions( 1, ext_bufsize - length - 1, buffer + length, &length );
                     TRACE( "GetRequestedVulkanDeviceExtensions(1) buffer %s, length %u.\n", debugstr_a(buffer), length );
                 }
             }
