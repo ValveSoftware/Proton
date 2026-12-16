@@ -503,6 +503,24 @@ static NTSTATUS ISteamMatchmakingServers_RefreshServer( Iface *iface, Params *pa
     return 0;
 }
 
+template< typename Iface, typename Params >
+static NTSTATUS ISteamParties_GetAvailableBeaconLocations( Iface *iface, Params *params, bool wow64 )
+{
+    u_SteamPartyBeaconLocation_t *u_pLocationList = new u_SteamPartyBeaconLocation_t[params->uMaxNumLocations];
+    uint32_t i, count = 0;
+
+    if (!iface->GetNumAvailableBeaconLocations( &count )) ERR( "GetNumAvailableBeaconLocations failed.\n" );
+    TRACE( "count %u, uMaxNumLocations %u.\n", count, params->uMaxNumLocations );
+    params->_ret = iface->GetAvailableBeaconLocations( u_pLocationList, params->uMaxNumLocations );
+    if (params->_ret)
+    {
+        for (i = 0; i < std::min( params->uMaxNumLocations, count ); ++i)
+            params->pLocationList[i] = u_pLocationList[i];
+    }
+    delete u_pLocationList;
+    return 0;
+}
+
 LSTEAMCLIENT_UNIX_IMPL( ISteamMatchmakingServers, SteamMatchMakingServers001, RequestInternetServerList );
 LSTEAMCLIENT_UNIX_IMPL( ISteamMatchmakingServers, SteamMatchMakingServers001, RequestLANServerList );
 LSTEAMCLIENT_UNIX_IMPL( ISteamMatchmakingServers, SteamMatchMakingServers001, RequestFriendsServerList );
@@ -547,3 +565,5 @@ LSTEAMCLIENT_UNIX_IMPL( ISteamMatchmakingServers, SteamMatchMakingServers003, Re
 LSTEAMCLIENT_UNIX_IMPL( ISteamMatchmakingServers, SteamMatchMakingServers003, IsRefreshing );
 LSTEAMCLIENT_UNIX_IMPL( ISteamMatchmakingServers, SteamMatchMakingServers003, GetServerCount );
 LSTEAMCLIENT_UNIX_IMPL( ISteamMatchmakingServers, SteamMatchMakingServers003, RefreshServer );
+
+LSTEAMCLIENT_UNIX_IMPL( ISteamParties, SteamParties002, GetAvailableBeaconLocations );
