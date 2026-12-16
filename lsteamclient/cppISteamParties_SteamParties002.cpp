@@ -99,28 +99,6 @@ NTSTATUS wow64_ISteamParties_SteamParties002_GetNumAvailableBeaconLocations( voi
 }
 #endif
 
-NTSTATUS ISteamParties_SteamParties002_GetAvailableBeaconLocations( void *args )
-{
-    struct ISteamParties_SteamParties002_GetAvailableBeaconLocations_params *params = (struct ISteamParties_SteamParties002_GetAvailableBeaconLocations_params *)args;
-    struct u_ISteamParties_SteamParties002 *iface = (struct u_ISteamParties_SteamParties002 *)params->u_iface;
-    u_SteamPartyBeaconLocation_t u_pLocationList = *params->pLocationList;
-    params->_ret = iface->GetAvailableBeaconLocations( &u_pLocationList, params->uMaxNumLocations );
-    *params->pLocationList = u_pLocationList;
-    return 0;
-}
-
-#if defined(__x86_64__) || defined(__aarch64__)
-NTSTATUS wow64_ISteamParties_SteamParties002_GetAvailableBeaconLocations( void *args )
-{
-    struct wow64_ISteamParties_SteamParties002_GetAvailableBeaconLocations_params *params = (struct wow64_ISteamParties_SteamParties002_GetAvailableBeaconLocations_params *)args;
-    struct u_ISteamParties_SteamParties002 *iface = (struct u_ISteamParties_SteamParties002 *)params->u_iface;
-    u_SteamPartyBeaconLocation_t u_pLocationList = *params->pLocationList;
-    params->_ret = iface->GetAvailableBeaconLocations( &u_pLocationList, params->uMaxNumLocations );
-    *params->pLocationList = u_pLocationList;
-    return 0;
-}
-#endif
-
 NTSTATUS ISteamParties_SteamParties002_CreateBeacon( void *args )
 {
     struct ISteamParties_SteamParties002_CreateBeacon_params *params = (struct ISteamParties_SteamParties002_CreateBeacon_params *)args;
