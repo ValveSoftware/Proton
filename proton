@@ -1358,6 +1358,8 @@ def default_compat_config():
                 "789910", #Planet of the Apes: Last Frontier
                 "1183470", #Imperiums: Greek Wars
                 "876340", #VR Slots 3D
+                "373420", #Divinity: Original Sin - Enhanced Edition
+                "435150", #Divinity: Original Sin 2 - Definitive Edition
                 ]:
             ret.add("heapdelayfree")
 
