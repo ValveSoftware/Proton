@@ -1360,6 +1360,7 @@ def default_compat_config():
                 "876340", #VR Slots 3D
                 "373420", #Divinity: Original Sin - Enhanced Edition
                 "435150", #Divinity: Original Sin 2 - Definitive Edition
+                "470220", #UNO
                 ]:
             ret.add("heapdelayfree")
 
