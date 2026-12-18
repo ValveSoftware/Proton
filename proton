@@ -1362,6 +1362,7 @@ def default_compat_config():
                 "435150", #Divinity: Original Sin 2 - Definitive Edition
                 "470220", #UNO
                 "1157390", #King Arthur: Knight's Tale
+                "1281630", #Anno 1404 - History Edition
                 ]:
             ret.add("heapdelayfree")
 
