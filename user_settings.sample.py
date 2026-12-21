@@ -41,7 +41,7 @@ user_settings = {
     #Enable DXVK's HUD
 #    "DXVK_HUD": "devinfo,fps",
 
-    #Use OpenGL-based wined3d for d3d11, d3d10, and d3d9 instead of Vulkan-based DXVK
+    #Use OpenGL-based wined3d for d3d11, d3d10, d3d9, and d3d8 instead of Vulkan-based DXVK
 #    "PROTON_USE_WINED3D": "1",
 
     #Disable d3d11 entirely
