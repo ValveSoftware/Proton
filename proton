@@ -1352,9 +1352,12 @@ class CompatData:
                                  track_file=tracked_files,
                                  link_debug=True)
 
+                # igdext64.dll must sit next to igd10iumd64.dll, which wine.inf installs into
+                # DriverStore/FileRepository (also the path returned by the setupapi hack and used by DXVK).
+                # Undo 121d1b64, which moved it into a separate lowercase directory on case-sensitive filesystems.
                 remove_file_and_empty_parent_dirs(os.path.join(self.prefix_dir,
-                                                               "drive_c/windows/system32/DriverStore/FileRepository/igd_faux.inf_1/igdext64.dll"))
-                intc_store = "drive_c/windows/system32/driverstore/filerepository/igd_faux.inf_1"
+                                                               "drive_c/windows/system32/driverstore/filerepository/igd_faux.inf_1/igdext64.dll"))
+                intc_store = "drive_c/windows/system32/DriverStore/FileRepository/igd_faux.inf_1"
                 makedirs(os.path.join(self.prefix_dir, intc_store))
                 try_copy(g_proton.arch_pe_dir("wine/igdext", False) + "igdext64.dll",
                          intc_store,
